@@ -1,0 +1,37 @@
+# Git常用命令
+Keep Updating...
+## 新建仓库
+- 在当前目录新建一个Git代码库  
+`$ git init`
+- 下载一个项目和它的整个代码历史  
+`$ git clone [url]`
+## 添加/删除文件
+- 添加指定文件到暂存区  
+`$ git add [file1] [file2] ...`
+- 添加指定目录到暂存区，包括子目录  
+`$ git add [dir]`
+- 添加当前目录的所有文件到暂存区  
+`$ git add .`
+- 从暂存区移除指定文件  
+`$ git reset HEAD [file1] [file2] ...`
+- 从缓存区移除指定目录，包括子目录  
+`$ git reset HEAD [dir]`
+## 代码提交
+- 提交暂存区到仓库区  
+`$ git commit -m [message]`
+- 提交暂存区的指定文件到仓库区  
+`$ git commit [file1] [file2] ... -m [message]`
+## 状态及日志
+- 显示有变更的文件  
+`$ git status`
+- 显示当前分支的版本历史  
+`$ git log`
+## 远程同步
+- 显示所有远程仓库  
+`$ git remote -v`
+- 下载远程仓库的所有变动  
+`$ git fetch [remote]`
+- 上传本地指定分支到远程仓库  
+`$ git push [remote] [branch]`
+- 强行推送当前分支到远程仓库，即使有冲突  
+`$ git push [remote] --force`
