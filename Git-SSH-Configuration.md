@@ -13,15 +13,16 @@ Waiting for editing...
 4. 测试是否可用  
 `$ ssh -T git@github.com`  
 看到以下提示说明SSH已经可用：  
-`Warning: Permanently added the RSA host key for IP address '192.30.255.113' to the list of known hosts.`  
-`Hi tenji! You've successfully authenticated, but GitHub does not provide shell access.`
+> Warning: Permanently added the RSA host key for IP address '192.30.255.113' to the list of known hosts.  
+> Hi tenji! You've successfully authenticated, but GitHub does not provide shell access.
 5. 修改已有HTTPS工程的URL  
 修改**.git**文件夹下**config**中的**url**  
 修改前：  
-> [remote "origin"]
->     url = https://github.com/tenji/ks.git
->     fetch = +refs/heads/*:refs/remotes/origin/*
-修改后：  
-> [remote "origin"]
->     url = git@github.com:tenji/ks.git
->     fetch = +refs/heads/*:refs/remotes/origin/*
+> [remote "origin"]  
+> 　url = https://github.com/tenji/ks.git  
+> 　fetch = +refs/heads/*:refs/remotes/origin/*
+  
+　　修改后：  
+> [remote "origin"]  
+> 　url = git@github.com:tenji/ks.git  
+> 　fetch = +refs/heads/*:refs/remotes/origin/*
