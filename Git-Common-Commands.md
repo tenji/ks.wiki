@@ -21,8 +21,10 @@ Keep Updating...
 `$ git reset HEAD [file1] [file2] ...`
 - 从缓存区移除指定目录，包括子目录  
 `$ git reset HEAD [dir]`
-- 丢弃工作区的文件修改  
+- 丢弃工作区修改的指定文件  
 `$ git checkout -- [file] ...`
+- 丢弃工作区修改的所有文件
+`$ git checkout -- .`
 ## 代码提交
 - 提交暂存区到仓库区  
 `$ git commit -m [message]`
@@ -33,11 +35,28 @@ Keep Updating...
 `$ git status`
 - 显示当前分支的版本历史  
 `$ git log`
+## 分支
+- 列出本地所有分支  
+`$ git branch`
+- 列出远程所有分支  
+`$ git branch -r`
+- 切换到指定分支，并更新工作区  
+`$ git checkout [branch-name]`
+- 新建一个分支，并停留在当前分支  
+`$ git branch [branch-name]`
+- 新建一个分支，并切换到该分支  
+`$ git checkout -b [branch-name]`
+- 新建一个分支，与指定的远程分支建立追踪关系  
+`$ git branch --track [branch] [remote-branch]`
+- 删除分支  
+`$ git branch -d [branch-name]`
 ## 远程同步
 - 显示所有远程仓库  
 `$ git remote -v`
 - 下载远程仓库的所有变动  
 `$ git fetch [remote]`
+- 取回远程仓库的变化，并与本地分支合并  
+`$ git pull [remote] [branch]`
 - 上传本地指定分支到远程仓库  
 `$ git push [remote] [branch]`
 - 强行推送当前分支到远程仓库，即使有冲突  
