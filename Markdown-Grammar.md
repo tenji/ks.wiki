@@ -12,6 +12,7 @@ Markdown 语法说明
     *   [列表](#列表)
     *   [分隔线](#分隔线)
 *   [区段元素](#区段元素)
+*	[Markdown 免费编辑器](#markdown-免费编辑器)
 
 <h2 id="概述">概述</h2>
 <h3 id="宗旨">宗旨</h3>
@@ -307,3 +308,29 @@ Markdown 支持有序列表和无序列表。
 * * *
 
 <h2 id="区段元素">区段元素</h2>
+
+<h2 id="markdown-免费编辑器">Markdown 免费编辑器</h2>
+
+Windows 平台
+
+* [LiteIDE](http://sourceforge.net/projects/liteide/files)
+* [MarkdownPad](http://markdownpad.com/)
+* [MarkPad](http://code52.org/DownmarkerWPF/)
+
+Linux 平台
+
+* [ReText](http://sourceforge.net/p/retext/home/ReText/)
+
+Mac 平台
+
+* [Mou](http://mouapp.com/)
+* [MacDown](https://macdown.uranusjr.com/)
+
+在线编辑器
+
+* [Markable.in](http://markable.in/)
+* [Dillinger.io](http://dillinger.io/)
+
+浏览器插件
+
+* [MaDe](https://chrome.google.com/webstore/detail/oknndfeeopgpibecfjljjfanledpbkog) (Chrome)
