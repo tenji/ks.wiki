@@ -61,5 +61,10 @@ Keep Updating...
 `$ git push [remote] [branch]`
 - 强行推送当前分支到远程仓库，即使有冲突  
 `$ git push [remote] --force`
+## 其它
+- 设置当前分支代码提交模板  
+`$ git config [template-file-path]`
+- 设置全局代码提交模板  
+`$ git config --config [template-file-path]`
 ## 参考链接
 [Git常用命令](http://www.ruanyifeng.com/blog/2015/12/git-cheat-sheet.html)
