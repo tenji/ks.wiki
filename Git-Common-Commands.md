@@ -61,3 +61,5 @@ Keep Updating...
 `$ git push [remote] [branch]`
 - 强行推送当前分支到远程仓库，即使有冲突  
 `$ git push [remote] --force`
+## 参考链接
+[Git常用命令](http://www.ruanyifeng.com/blog/2015/12/git-cheat-sheet.html)
