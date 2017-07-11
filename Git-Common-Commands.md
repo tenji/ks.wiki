@@ -1,10 +1,10 @@
 # Git常用命令
 Keep Updating...
 ## 专业术语
-> - Workspace：工作区
-> - Index/Stage：暂存区
-> - Repository：仓库区（本地仓库）
-> - Remote：远程仓库
+    - Workspace：工作区
+    - Index/Stage：暂存区
+    - Repository：仓库区（本地仓库）
+    - Remote：远程仓库
 ## 新建仓库
 - 在当前目录新建一个Git代码库  
 `$ git init`
