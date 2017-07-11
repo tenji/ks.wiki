@@ -1,5 +1,10 @@
 # Git常用命令
 Keep Updating...
+## 专业术语
+> - Workspace：工作区
+> - Index/Stage：暂存区
+> - Repository：仓库区（本地仓库）
+> - Remote：远程仓库
 ## 新建仓库
 - 在当前目录新建一个Git代码库  
 `$ git init`
@@ -16,6 +21,8 @@ Keep Updating...
 `$ git reset HEAD [file1] [file2] ...`
 - 从缓存区移除指定目录，包括子目录  
 `$ git reset HEAD [dir]`
+- 丢弃工作区的文件修改  
+`$ git checkout -- [file] ...`
 ## 代码提交
 - 提交暂存区到仓库区  
 `$ git commit -m [message]`
