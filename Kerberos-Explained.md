@@ -23,6 +23,8 @@
 
 Kerberos是一种计算机网络授权协议，用来在非安全网路中，对个人通信以安全的手段进行身份认证。Kerberos这一名词来源于希腊神话“三个头的狗——地狱之门守护者”，Kerberos的三个头分别代表密钥分配中心、客户端用户和需要认证的服务。KDC作为Domain Controller扮演了两个功能角色：Authentication Service和Ticket-Granting Service。
 ## 交互流程
+
+![](https://github.com/tenji/ks/blob/master/wiki/security%20and%20encryption/Kerberos%20Explained/kerb01.gif)
 <h4 id="AS">1. AS Exchange</h4>
 
 用户需要提供合法的用户名和密码给同域内KDC的AS部分认证以获得访问权限，认证成功之后，用户将获得一个在本域内有效的TGT。TGT的默认生命周期为10小时，并且可能在整个用户的登录会话期间更新，而不需要用户重新输入密码。TGT存储在本机的易失性存储器空间（Volatile Memory Space），用于和网络中需要访问的服务建立会话（Session）。
