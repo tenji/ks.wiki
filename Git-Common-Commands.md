@@ -23,7 +23,7 @@ Keep Updating...
 `$ git reset HEAD [dir]`
 - 丢弃工作区修改的指定文件  
 `$ git checkout -- [file] ...`
-- 丢弃工作区修改的所有文件
+- 丢弃工作区修改的所有文件  
 `$ git checkout -- .`
 ## 代码提交
 - 提交暂存区到仓库区  
