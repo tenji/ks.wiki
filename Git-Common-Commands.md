@@ -63,6 +63,13 @@ Keep Updating...
 `$ git push [remote] [branch]`
 - 强行推送当前分支到远程仓库，即使有冲突  
 `$ git push [remote] --force`
+## 代理设置
+- 设置HTTP代理  
+`$ git config --global http.proxy http://127.0.0.1:3128`
+- 设置HTTPS代理  
+`$ git config --global https.proxy https://127.0.0.1:3128`
+- 忽略SSL证书错误  
+`$ git config --global https.proxy https://127.0.0.1:3128`
 ## 其它
 - 设置当前分支代码提交模板  
 `$ git config [template-file-path]`
