@@ -30,15 +30,16 @@ Kerberos是一种计算机网络授权协议，用来在非安全网路中，对
 
 用户需要提供合法的用户名和密码给同域内KDC的AS部分认证以获得访问权限，认证成功之后，用户将获得一个在本域内有效的TGT。TGT的默认生命周期为10小时，并且可能在整个用户的登录会话期间更新，而不需要用户重新输入密码。TGT存储在本机的易失性存储器空间（Volatile Memory Space），用于和网络中需要访问的服务建立会话（Session）。
 
-如果KDC允许客户端获取TGT的请求，则响应（称为AS响应）将包括两部分：**使用只有KDC (TGS)可以解密的密钥加密的TGT**和**用用户密码哈希值加密的会话密钥**（此密钥之后将用来处理与KDC的通信）。因为客户端系统无法读取TGT内容，所以客户端必须向TGS提供TGT来换取ST。TGT包括**生命周期参数**，**授权数据**，**与客户端通信时使用的会话密钥**。
+如果客户端获取TGT的请求通过了KDC的验证，则响应（称为AS响应）将包括两部分：**使用只有KDC (TGS)可以解密的密钥加密的TGT**和**用用户密码哈希值加密的会话密钥**（此密钥之后将用来处理与KDC的通信）。因为客户端系统无法读取TGT内容，所以客户端必须向TGS提供TGT来换取ST。TGT包括**生命周期参数**，**授权数据**，**与客户端通信时使用的会话密钥**。
 > - AS Exchange响应中包含：加密后的TGT + 用户密码哈希值加密过的KDC/Client Key
 > - TGT中包含：声明周期参数 + 授权数据 + KDC/Client Key
 <h4 id="TGS">2. TGS Exchange</h4>
 
 当需要访问某一个服务器的服务时，用户将TGT提供给KDC的TGS，TGT通过TGS的验证之后，将生成票据（Ticket）和供客户端和服务端使用的会话密钥（Session Key），这个信息就是所谓的服务票据（Service Ticket），被存储在客户端的机器。
 
-TGS收到客户端的TGT并使用自己的密钥读取它。如果TGS通过了客户端的请求认证，则为客户端和目标服务器生成服务票证（Service Ticket）。客户端使用早先从AS响应中获取的TGS会话密钥读取它可以识别的部分。在接下来的Client/Server通信中，客户端将TGS回复给Server的部分呈现给目标Server。
-
+TGS收到客户端的TGT并使用自己的密钥读取它。如果TGS通过了客户端的请求认证，则为客户端和目标服务器生成服务票证（Service Ticket）。客户端使用早先从AS响应中获取的TGS会话密钥读取它可以识别的部分。在接下来的Client/Server通信中，客户端将TGS回复给Server的部分发送给目标Server。
+> - TGS Exchange响应中包含：ST
+> - ST中包含：加密后的Client/Server Key（客户端使用） + 加密后的Ticket信息（服务端使用）
 <h4 id="CSE">3. Client/Server (CS) Exchange</h4>
 
 一旦客户端用户拥有Client/Server Service Ticket，他就可以与Server Service建立会话。服务器可以使用与KDC协议好的长期密钥来解密从TGS间接发送过来的信息（也就是客户端直接发送过来的消息）。然后，Service Ticket用于对客户端用户进行身份验证，并在服务器和客户端之间建立服务会话。当票据过期之后，必须对Service Ticket进行续订才能继续使用服务。
