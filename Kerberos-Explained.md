@@ -7,7 +7,6 @@
     *   [TGS Exchange](#2-tgs-exchange)
     *   [Client/Server (CS) Exchange](#3-clientserver-cs-exchange)
     *   [Client/Server Exchange Detail](#4-clientserver-exchange-detail)
-*   [Kerberos主要进程](#主要进程)
 *   [JAAS](#jaas-java-authentication-and-authorization-service)
 <h2 id="专业术语">专业术语</h2>
 
@@ -32,23 +31,20 @@ Kerberos是一种计算机网络授权协议，用来在非安全网路中，对
 
 如果客户端获取TGT的请求通过了KDC的验证，则响应（称为AS响应）将包括两部分：**使用只有KDC (TGS)可以解密的密钥加密的TGT**和**用用户密码哈希值加密的会话密钥**（此密钥之后将用来处理与KDC的通信）。因为客户端系统无法读取TGT内容，所以客户端必须向TGS提供TGT来换取ST。TGT包括**生命周期参数**，**授权数据**，**与客户端通信时使用的会话密钥**。
 > - AS Exchange响应中包含：加密后的TGT + 用户密码哈希值加密过的KDC/Client Key
-> - TGT中包含：声明周期参数 + 授权数据 + KDC/Client Key
+> - TGT中包含：生命周期参数 + 授权数据 + KDC/Client Key
 <h4 id="TGS">2. TGS Exchange</h4>
 
 当需要访问某一个服务器的服务时，用户将TGT提供给KDC的TGS，TGT通过TGS的验证之后，将生成票据（Ticket）和供客户端和服务端使用的会话密钥（Session Key），这个信息就是所谓的服务票据（Service Ticket），被存储在客户端的机器。
 
 TGS收到客户端的TGT并使用自己的密钥读取它。如果TGS通过了客户端的请求认证，则为客户端和目标服务器生成服务票证（Service Ticket）。客户端使用早先从AS响应中获取的TGS会话密钥读取它可以识别的部分。在接下来的Client/Server通信中，客户端将TGS回复给Server的部分发送给目标Server。
-> - TGS Exchange响应中包含：ST
-> - ST中包含：加密后的Client/Server Key（客户端使用） + 加密后的Ticket信息（服务端使用）
+> - TGS Exchange响应中包含：加密后的Client/Server Key（客户端使用） + 加密后的Service Ticket信息（服务端使用）
+> - ST中包含：生命周期参数 + 授权数据 + Client/Server Key
 <h4 id="CSE">3. Client/Server (CS) Exchange</h4>
 
 一旦客户端用户拥有Client/Server Service Ticket，他就可以与Server Service建立会话。服务器可以使用与KDC协议好的长期密钥来解密从TGS间接发送过来的信息（也就是客户端直接发送过来的消息）。然后，Service Ticket用于对客户端用户进行身份验证，并在服务器和客户端之间建立服务会话。当票据过期之后，必须对Service Ticket进行续订才能继续使用服务。
 <h4 id="CSED">4. Client/Server Exchange Detail</h4>
 
 客户端在Client/Server请求中将Service Ticket中给服务端的那部分发送给服务端，尝试建立Client/Server会话。如果启用了双向认证，则目标服务器返回使用Service Ticket会话密钥加密的时间戳。如果时间戳正确解密，则不仅客户端通过了服务器身份验证，而且服务器通过了客户端的身份验证。目标服务器不必直接与KDC进行通信。这可以减少KDC的停机时间和压力。
-<h2 id="主要进程">主要进程</h2>
-
-Wait for Editing...
 <h2 id="jaas">JAAS (JAVA Authentication and Authorization Service)</h2>
 
 Wait for Editing...
