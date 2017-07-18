@@ -1,6 +1,6 @@
 # ZooKeeper文件系统
 ## Terminologies
-> Znode：在ZooKeeper中，节点也称为Znode。和文件系统一样，我们能够自由的增加、删除Znode，在一个Znode下增加、删除子Znode。  
+> Znode：在ZooKeeper中，节点也称为Znode。我们能够自由的增加、删除Znode，在一个Znode下增加、删除子Znode。  
 > Ensemble and Quorum：
 ## Znode类型
 ## 主要模块
