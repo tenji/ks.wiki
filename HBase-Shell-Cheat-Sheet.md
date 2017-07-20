@@ -1,6 +1,36 @@
 # HBase Shell常用命令
 ## 表管理
+- 查看有哪些表  
+`$ hbase(main)> list`
+- 创建表  
+`# 语法：create <table>, {NAME => <family>, VERSIONS => <VERSIONS>}`  
+`# 例如：创建表t1，有两个family name：f1，f2，且版本数均为2`  
+`$ hbase(main)> create 't1',{NAME => 'f1', VERSIONS => 2},{NAME => 'f2', VERSIONS => 2}`
+- 删除表  
+`# 分两步：首先disable，然后drop`  
+`$ hbase(main)> disable 't1'`  
+`$ hbase(main)> drop 't1'`
 ## 表数据管理
+### 添加数据
+`$ hbase(main)> put 'stream','rowkey001','f1:col1','value01'`
+### 查询数据
+#### 1. 查询某行数据
+#### 2. 扫描表
+- STARTROW
+- TIMERANGE
+- FILTER
+  - ValueFilter  
+`$ hbase(main)> scan 'test1', FILTER=>"ValueFilter(=,'binary:sku188')"`
+#### 3. 查询表中的数据行数
+### 删除数据
+- 删除行中某列  
+`# 语法：delete <table>, <rowkey>,  <family:column>, <timestamp>，必须指定列名`  
+`$ hbase(main)> delete 'stream','rowkey001','f1:col1'`
+- 删除行  
+`# 语法：deleteall <table>, <rowkey>,  <family:column>, <timestamp>，可以不指定列名，删除整行数据`  
+`$ hbase(main)> deleteall 'stream','rowkey001'`
+- 删除表中所有数据  
+`# 具体过程：disable table -> drop table -> create table`  
+`$ hbase(main)> truncate 'stream'`
 ## 权限管理
-## Region管理
 ## 配置管理
