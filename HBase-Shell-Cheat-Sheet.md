@@ -16,11 +16,20 @@
 ### 查询数据
 #### 1. 查询某行数据
 #### 2. 扫描表
+以stream表为例，stream表的表结构如下：
+
+
 - STARTROW
 - TIMERANGE
 - FILTER
-  - ValueFilter  
+  - ValueFilter
+    - 谁的值=sku188  
 `$ hbase(main)> scan 'test1', FILTER=>"ValueFilter(=,'binary:sku188')"`
+    - 谁的值包含88  
+`$ scan 'test1', FILTER=>"ValueFilter(=,'substring:88')"`
+  - ColumnPrefixFilter
+  - PrefixFilter
+  - FirstKeyOnlyFilter
 #### 3. 查询表中的数据行数
 ### 删除数据
 - 删除行中某列  
