@@ -43,3 +43,5 @@
 `$ hbase(main)> truncate 'stream'`
 ## 权限管理
 ## 配置管理
+## 参考链接
+[HBase Shell Commands in Practice](http://hadooptutorial.info/hbase-shell-commands-in-practice/)
