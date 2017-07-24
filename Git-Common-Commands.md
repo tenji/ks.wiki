@@ -52,7 +52,11 @@ Keep Updating...
 `$ git branch --track [branch] [remote-branch]`
 - 删除分支  
 `$ git branch -d [branch-name]`
+- 新增远程仓库  
+`git remote add [branch-name] [branch-url]`
 ## 远程同步
+- 下载远程仓库的所有变动  
+`$ git fetch [remote]`
 - 显示所有远程仓库  
 `$ git remote -v`
 - 下载远程仓库的所有变动  
