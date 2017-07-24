@@ -1,4 +1,8 @@
 # JVM内存模型
+Java虚拟机在执行Java程序的过程中会把它管理的内存划分为若干个不同的数据区域。
+
+
+![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/jvm-memory-model.jpg)
 ## 程序计数器（Program Counter Register）
 ## 虚拟机栈（VM Stack）
 ## 本地方法栈（Native Method Stack）
