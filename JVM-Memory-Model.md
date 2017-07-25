@@ -13,6 +13,8 @@ Java虚拟机在执行Java程序的过程中会把它管理的内存划分为若
        Java虚拟机规范中唯一一个没有规定任何OutOfMemoryError情况的区域。
 ## 虚拟机栈（JAVA VM Stack）
 Java虚拟机栈描述的是Java方法执行的内存模型：每个方法执行的同时会创建一个栈帧，栈帧用于存储局部变量表、操作数栈、动态链接、方法出口等信息。每个方法从调用直至执行完成的过程，就对应着一个栈帧在虚拟机栈中入栈到出栈的过程。
+
+
 ![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/stack-frame.png)
 ## 本地方法栈（Native Method Stack）
 ## 堆（Heap）
