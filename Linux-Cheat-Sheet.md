@@ -1,5 +1,8 @@
 # Linux常用命令
 ## 磁盘
+- 查看当前目录下所有文件和目录大小（-s, --summarize; -h, --human-readable）  
+`$ du -sh * `
+- 
 ## 搜索
 #### 1. find
 find命令的作用是在目录中根据*文件名*搜索文件。
