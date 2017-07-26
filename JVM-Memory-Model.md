@@ -27,7 +27,7 @@ Java虚拟机栈描述的是Java方法执行的内存模型：每个方法执行
 
 > 如果线程请求的栈深度大于虚拟机所允许的深度，将抛出StackOverflowError 异常，比如方法递归没有终止条件。
 
-> 如果虚拟机栈可以动态扩展，如果扩展时无法申请到足够的内存，就会抛出OutOfMemoryError异常，比如启动了过多的线程。
+> 如果虚拟机栈可以动态扩展且扩展时无法申请到足够的内存，就会抛出OutOfMemoryError异常，比如启动了过多的线程。
 ## 本地方法栈（Native Method Stack）
 ## 堆（Heap）
 ## 方法区（Method Area）
