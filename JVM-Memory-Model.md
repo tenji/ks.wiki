@@ -35,6 +35,9 @@ Java虚拟机规范对本地方法栈使用的语言、使用方法与数据结�
 
 > 跟虚拟机栈相同，Java虚拟机规范对这个区域也规定了两种异常情况StackOverflowError和OutOfMemoryError异常。
 ## 堆（Heap）
+![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/Heap-Memory-Model-450x186.png)
+
+
 - 年轻代（Young Generation）
   - Eden Memory
   - Survivor Memory
