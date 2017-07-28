@@ -55,7 +55,7 @@ Java虚拟机规范对本地方法栈使用的语言、使用方法与数据结�
         }
     }
 
-通过如下的命令运行上面的代码：
+通过如下的命令运行上面的代码（可使用`-XX:+PrintGCDetails`打出更详细的日志）：
 
 `$ java -verbose:gc -Xmn10M -Xms20M -Xmx20M -XX:+PrintGC OOMTest`
 
