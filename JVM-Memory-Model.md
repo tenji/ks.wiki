@@ -68,7 +68,7 @@ Java虚拟机规范对本地方法栈使用的语言、使用方法与数据结�
             at OOMTest.main(OOMTest.java:7)
 
 
-## 方法区（Method Area）和运行时常量池（Runtime Constant Pool）
+## 方法区（Method Area）和运行时常量池
 方法区也是被所有的线程共享的一块内存区域。它用于存储已被虚拟机加载的类信息、常量、静态变量、即时编译器编译后的代码等数据。
 
 在HotSpot虚拟机上，方法区就是用永久代实现的，但是不是绝对的，部分虚拟机（如BEA JRockit等）不存在永久代的概念。
@@ -83,7 +83,7 @@ Java虚拟机规范对方法区的限制非常宽松，除了和Java堆一样 �
 - 一些第三方框架，比如spring, hibernate都通过字节码生成技术（比如CGLib）来实现一些增强的功能，这种情况可能需要更大的方法区来存储动态生成的Class文件。
 
 ### 常量池
-运行时常量池是方法区的一部分。Class文件中除了有类的版本、字段、方法、接口等描述信息外，还有一项信息是常量池（Constant Pool Table），用于存放编译期生成的各种字面量（Interned Strings）和符号引用（Symbol Reference），这部分内容将在类加载后进入方法区的运行时常量池中存放。
+运行时常量池（Runtime Constant Pool）是方法区的一部分。Class文件中除了有类的版本、字段、方法、接口等描述信息外，还有一项信息是常量池（Constant Pool Table），用于存放编译期生成的各种字面量（Interned Strings）和符号引用（Symbol Reference），这部分内容将在类加载后进入方法区的运行时常量池中存放。
 
 一般来说，除了保存Class文件中描述的符号引用外，还会把翻译出来的直接引用也存储在运行时常量池中。
 
@@ -110,6 +110,14 @@ Java虚拟机规范对方法区的限制非常宽松，除了和Java堆一样 �
     Exception in thread "main" java.lang.OutOfMemoryError: PermGen space
             at java.lang.String.intern(Native Method)
             at OOMTest.main(OOMTest.java:8)
+## 元空间（Metaspace）
+元空间的本质和永久代类似，都是对JVM规范中方法区的实现。不过元空间与永久代之间最大的区别在于：**元空间并不在虚拟机中，而是使用本地内存**。因此，默认情况下，元空间的大小仅受本地内存限制，但可以通过以下参数来指定元空间的大小：
+
+    -XX:MetaspaceSize，初始空间大小，达到该值就会触发垃圾收集进行类型卸载，同时GC会对该值进行调整：如果释放了大量的空间，就适当降低该值；如果释放了很少的空间，那么在不超过MaxMetaspaceSize时，适当提高该值。
+    -XX:MaxMetaspaceSize，最大空间，默认是没有限制的。
+
+### 元空间溢出模拟
+
 ## 直接内存（Direct Memory）
 直接内存并不是虚拟机运行时数据区的一部分，也不是JAVA虚拟机规范中定义的内存区域，但是这部分内存被频繁地使用，而且也可能导致OutOfMemoryError异常出现。
 
