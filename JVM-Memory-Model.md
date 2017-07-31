@@ -88,7 +88,7 @@ Java虚拟机规范对方法区的限制非常宽松，除了和Java堆一样 �
 一般来说，除了保存Class文件中描述的符号引用外，还会把翻译出来的直接引用也存储在运行时常量池中。
 
 运行时常量池相对于Class文件常量池的另外一个重要特征是具备动态性，Java语言并不要求常量一定只有编译期才能产生，也就是并非预置入Class文件中常量池的内容才能进入方法区运行时常量池，运行期间也可能将新的常量放入池中，这种特性被开发人员利用比较多的就是`String`类的`intern()`方法。
-### 常量池溢出模拟
+#### 常量池溢出模拟
     import java.util.*;
     import java.lang.*;
     public class OOMTest {
@@ -123,12 +123,19 @@ Java虚拟机规范对方法区的限制非常宽松，除了和Java堆一样 �
 
 直接内存的分配不会受到JAVA堆大小的限制，但是会受到本机总内存的大小及处理器寻址空间的限制。
 ## 减少内存占用的编码建议
+##### 1. 使用StringBuilder代替字符串相加
+##### 2. 避免过深的类层次结构和过深的方法调用
+这两者都是非常占用内存的，特别是方法调用更是堆栈空间的消耗大户。
+##### 3. 尽量避免使用static变量，类内私有常量可以用final来代替
+static变量属于类变量，存放于方法区（Method Area）；而final变量仍然属于实例变量，存放于堆（Heap）中。
 ## 参考链接
 [深入理解JVM（1） : Java内存区域划分](http://www.jianshu.com/p/7ebbe102c1ae "简书")
 
 [JVM Memory Model / Structure and Components](http://howtodoinjava.com/core-java/garbage-collection/jvm-memory-model-structure-and-components/ "HowToDoInJava")
 
 [Java (JVM) Memory Model – Memory Management in Java](http://www.journaldev.com/2856/java-jvm-memory-model-memory-management-in-java "JournalDev")
+
+[Java Virtual Machine Run-Time Data Areas](http://java8.in/java-virtual-machine-run-time-data-areas/)
 
 [Java常见内存溢出异常分析](http://www.importnew.com/14604.html)
 
