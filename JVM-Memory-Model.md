@@ -2,7 +2,7 @@
 Java虚拟机在执行Java程序的过程中会把它管理的内存划分为若干个不同的数据区域。
 
 
-![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/jvm-memory-model.jpg)
+![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/JVM_Structure.png)
 ## 程序计数器（Program Counter Register）
 每个JVM线程都有自己的程序计数器。 在任何时候，每个JVM线程正在执行一个方法的代码，即该线程的当前方法。在JVM的概念模型里，字节码解释器工作时就是通过改变这个计数器的值来选取下一条需要执行的字节码指令。
 
