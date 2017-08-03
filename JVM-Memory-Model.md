@@ -1,9 +1,19 @@
 # JVM内存模型
+*   [程序计数器](#程序计数器)
+*   [虚拟机栈](#虚拟机栈)
+    *   [栈溢出模拟](#栈溢出模拟)
+*   [本地方法栈](#本地方法栈)
+*   [堆](#堆)
+    *   [堆溢出模拟](#堆溢出模拟)
+*   [方法区和运行时常量池](#方法区和运行时常量池)
+    *   [永久代溢出的场景](#永久代溢出的场景)
+    *   [常量池](#常量池)
+
 Java虚拟机在执行Java程序的过程中会把它管理的内存划分为若干个不同的数据区域。
 
 
 ![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/JVM_Structure.png)
-## 程序计数器（Program Counter Register）
+<h2 id="程序计数器">程序计数器（Program Counter Register）</h2>
 每个JVM线程都有自己的程序计数器。 在任何时候，每个JVM线程正在执行一个方法的代码，即该线程的当前方法。在JVM的概念模型里，字节码解释器工作时就是通过改变这个计数器的值来选取下一条需要执行的字节码指令。
 
 由于JVM的多线程是通过线程轮流切换并分配处理器执行时间的方式来实现的，为了在线程切换后能恢复到正确的执行位置，每条线程都需要有一个独立的程序计数器，独立存储，互不影响。所以，程序计数器是**线程私有**的内存区域。
@@ -11,7 +21,7 @@ Java虚拟机在执行Java程序的过程中会把它管理的内存划分为若
 由于Java应用程序可以包含一些Native代码（例如，使用Native库），因此Native和非Native方法计数器的存储内容不停。如果线程执行的是一个Java方法，计数器记录的是正在执行的虚拟机字节码指令的地址；如果线程执行的是一个Native方法，计数器的值为空。
 
 > Java虚拟机规范中唯一一个没有规定任何OutOfMemoryError情况的区域。
-## 虚拟机栈（JAVA VM Stack）
+<h2 id="虚拟机栈">虚拟机栈（JAVA VM Stack）</h2>
 Java虚拟机栈描述的是Java方法执行的内存模型：每个方法执行的同时会创建一个栈帧（Stack Frame），栈帧用于存储局部变量表、操作数栈、动态链接、方法出口等信息。每个方法从调用直至执行完成的过程，就对应着一个栈帧在虚拟机栈中入栈到出栈的过程。
 
 
@@ -28,13 +38,33 @@ Java虚拟机栈描述的是Java方法执行的内存模型：每个方法执行
 > 如果线程请求的栈深度大于虚拟机所允许的深度，将抛出StackOverflowError 异常，比如方法递归没有终止条件。
 
 > 如果虚拟机栈可以动态扩展且扩展时无法申请到足够的内存，就会抛出OutOfMemoryError异常，比如启动了过多的线程。
-## 本地方法栈（Native Method Stack）
+### 栈溢出模拟
+    import java.util.*;
+    import java.lang.*;
+    public class OOMTest {
+        public void stackOverFlowMethod() {
+            stackOverFlowMethod();
+        }
+        public static void main(String... args) {
+            OOMTest oom = new OOMTest();
+            oom.stackOverFlowMethod();
+        }
+    }
+
+运行上面的代码，会出现以下的异常：
+
+    Exception in thread "main" java.lang.StackOverflowError
+            at OOMTest.stackOverFlowMethod(OOMTest.java:6)
+
+以上就是通过构造一个死循环来构造**线程请求的栈深度大于虚拟机所允许深度**的场景。
+<h2 id="本地方法栈">本地方法栈（Native Method Stack）</h2>
 本地方法栈与虚拟机栈所发挥的作用是非常相似的，它们之间的区别不过是虚拟机栈为虚拟机执行Java方法服务（也就是字节码），而本地方法栈为虚拟机使用到的Native方法服务。
 
 Java虚拟机规范对本地方法栈使用的语言、使用方法与数据结构并没有强制规定，因此可以由虚拟机自由实现。例如：HotSpot虚拟机直接将本地方法栈和虚拟机栈合二为一。
 
 > 跟虚拟机栈相同，Java虚拟机规范对这个区域也规定了两种异常情况StackOverflowError和OutOfMemoryError异常。
-## 堆（Heap）
+<h2 id="堆">堆（Heap）</h2>
+
 ![JVM堆内存结构](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/Heap-Memory-Model-450x186.png)
 
 
@@ -67,8 +97,12 @@ Java虚拟机规范对本地方法栈使用的语言、使用方法与数据结�
     Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
             at OOMTest.main(OOMTest.java:7)
 
+从运行结果可以看出，JVM进行了一次Minor gc和两次的Major gc，从Major gc的输出可以看出，gc以后old区使用率为134K，而字节数组为10M，加起来大于了old generation的空间，所以抛出了异常，如果调整-Xms21M,-Xmx21M,那么就不会触发gc操作也不会出现异常了。
 
-## 方法区（Method Area）和运行时常量池
+传送门 ----> [如何分析GC日志？](https://github.com/tenji/ks/wiki/GC-Log-Analyzing)
+
+通过上面的实验其实也从侧面验证了一个结论：*当对象大于新生代剩余内存的时候，将直接放入老年代，当老年代剩余内存还是无法放下的时候，出发垃圾收集，收集后还是不能放下就会抛出内存溢出异常了*
+<h2 id="方法区和运行时常量池">方法区（Method Area）和运行时常量池</h2>
 方法区也是被所有的线程共享的一块内存区域。它用于存储已被虚拟机加载的类信息、常量、静态变量、即时编译器编译后的代码等数据。
 
 在HotSpot虚拟机上，方法区就是用永久代实现的，但是不是绝对的，部分虚拟机（如BEA JRockit等）不存在永久代的概念。
@@ -110,7 +144,7 @@ Java虚拟机规范对方法区的限制非常宽松，除了和Java堆一样 �
     Exception in thread "main" java.lang.OutOfMemoryError: PermGen space
             at java.lang.String.intern(Native Method)
             at OOMTest.main(OOMTest.java:8)
-## 元空间（Metaspace）
+<h2 id="元空间">元空间（Metaspace）</h2>
 元空间的本质和永久代类似，都是对JVM规范中方法区的实现。不过元空间与永久代之间最大的区别在于：**元空间并不在虚拟机中，而是使用本地内存**。因此，默认情况下，元空间的大小仅受本地内存限制，但可以通过以下参数来指定元空间的大小：
 
     -XX:MetaspaceSize，初始空间大小，达到该值就会触发垃圾收集进行类型卸载，同时GC会对该值进行调整：如果释放了大量的空间，就适当降低该值；如果释放了很少的空间，那么在不超过MaxMetaspaceSize时，适当提高该值。
@@ -118,10 +152,6 @@ Java虚拟机规范对方法区的限制非常宽松，除了和Java堆一样 �
 
 ### 元空间溢出模拟
 
-## 直接内存（Direct Memory）
-直接内存并不是虚拟机运行时数据区的一部分，也不是JAVA虚拟机规范中定义的内存区域，但是这部分内存被频繁地使用，而且也可能导致OutOfMemoryError异常出现。
-
-直接内存的分配不会受到JAVA堆大小的限制，但是会受到本机总内存的大小及处理器寻址空间的限制。
 ## 减少内存占用的编码建议
 ##### 1. 使用StringBuilder代替字符串相加
 ##### 2. 避免过深的类层次结构和过深的方法调用
