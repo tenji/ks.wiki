@@ -1,6 +1,7 @@
 # GC日志分析
 始终在生产环境开启GC日志是一个很好的实践，因为它不会对Weblogic服务器或其他应用程序服务器的性能造成任何资源开销或任何副作用。GC日志有助于我们排查现网问题，除此之外，它还有助于我们根据垃圾收集的统计信息来确定是否有优化的空间。
 ## Minor GC vs Major GC vs Full GC
+![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/minor-gc-major-gc-full-gc.jpg)
 ### Minor GC
 从 Young space（包括 Eden 和 Survivor spaces）收集垃圾称为 **Minor GC**。
 ### Major GC vs Full GC
