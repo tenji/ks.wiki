@@ -1,4 +1,5 @@
 # 垃圾回收器与内存分配策略
+![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/garbage-collector.jpeg)
 ## 对象已死？
 
 ## 垃圾收集算法
@@ -7,6 +8,7 @@
 #### 3. 标记-整理算法（Mark-Compact）
 #### 4. 分代收集算法（Generational Collection）
 ## 垃圾收集器
+![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/Types-of-Java-Garbage-Collectors.jpg)
 #### 1. Serial 收集器
 Serial收集器是最基本、历史最悠久的收集器，曾经（在JDK 1.3.1之前）是虚拟机新生代收集的唯一选择。
 #### 2. ParNew 收集器
