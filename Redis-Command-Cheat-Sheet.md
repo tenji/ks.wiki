@@ -3,8 +3,10 @@
     *   [Keys](#Keys)
 *   [String](#String)
 *   [Hash](#Hash)
-    *   [Keys](#Keys)
-    *   [Keys](#Keys)
+    *   [HSET](#HSET)
+    *   [HDEL](#HDEL)
+    *   [HGET](#HGET)
+    *   [HGETALL](#HGETALL)
 *   [List](#List)
 *   [Set](#Set)
 
