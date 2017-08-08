@@ -29,6 +29,8 @@
 `$ scan 'test1', FILTER=>"ValueFilter(=,'substring:88')"`
   - ColumnPrefixFilter
   - PrefixFilter
+    - RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀  
+`$ hbase(main)> scan 'stream', {FILTER => "PrefixFilter('6352bba7aaab443aa1d9943efc586a68')"}`
   - FirstKeyOnlyFilter
 #### 3. 查询表中的数据行数
 ### 删除数据
