@@ -4,6 +4,7 @@
 *   [String](#String)
 *   [Hash](#Hash)
     *   [Keys](#Keys)
+    *   [Keys](#Keys)
 *   [List](#List)
 *   [Set](#Set)
 
