@@ -7,6 +7,8 @@
     *   [jstack](#jstack)
     *   [线程快照中的线程信息](#线程快照中的线程信息)
 *   [问题排查场景](#问题排查场景)
+    *   [CPU使用率过高](#CPU使用率过高)
+    *   [处理性能异常低下](#处理性能异常低下)
 *   [让分析线程堆变得更容易的编码方法](#让分析线程堆变得更容易的编码方法)
 
 JVM线程转储（JVM Thread Dump）是在指定时间获取的线程快照，它可以提供所有创建的Java线程的完整列表。
@@ -58,12 +60,92 @@ Java线程可以分为两种：
 `$ jstack -f [pid]`
 <h4 id="线程快照中的线程信息">线程快照中的线程信息</h4>
 
-<h2 id="问题排查场景"></h2>
+    "pool-1-thread-13" prio=6 tid=0x000000000729a000 nid=0x2fb4 runnable [0x0000000007f0f000] java.lang.Thread.State: RUNNABLE
+              at java.net.SocketInputStream.socketRead0(Native Method)
+              at java.net.SocketInputStream.read(SocketInputStream.java:129)
+              at sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:264)
+              at sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:306)
+              at sun.nio.cs.StreamDecoder.read(StreamDecoder.java:158)
+              - locked <0x0000000780b7e688> (a java.io.InputStreamReader)
+              at java.io.InputStreamReader.read(InputStreamReader.java:167)
+              at java.io.BufferedReader.fill(BufferedReader.java:136)
+              at java.io.BufferedReader.readLine(BufferedReader.java:299)
+              - locked <0x0000000780b7e688> (a java.io.InputStreamReader)
+              at java.io.BufferedReader.readLine(BufferedReader.java:362)
 
-<h4 id="CPU使用率过高">CPU使用率过高</h4>
+- **Thread name**: When using Java.lang.Thread class to generate a thread, the thread will be named Thread-(Number), whereas when using java.util.concurrent.ThreadFactory class, it will be named pool-(number)-thread-(number).
+- **Priority**: Represents the priority of the threads.
+- **Thread ID**: Represents the unique ID for the threads. (Some useful information, including the CPU usage or memory usage of the thread, can be obtained by using thread ID.)
+- **Thread status**: Represents the status of the threads.
+- **Thread callstack**: Represents the call stack information of the threads. 
+<h2 id="问题排查场景">问题排查场景</h2>
 
-<h4 id="处理性能异常低下">处理性能异常低下</h4>
+<h4 id="CPU使用率过高">场景一、CPU使用率过高</h4>
 
+1、查询CPU使用率最高的线程：
+
+    [user@linux ~]$ ps -eLo pid,lwp,stime,time,pcpu | grep [pid]
+
+    PID         LWP          STIME              TIME        %CPU
+    10029            -        Dec07          00:02:02         99.5
+         -       10039        Dec07          00:00:00         0.1
+         -       10040        Dec07          00:00:00         95.5
+
+获取使用CPU最多的轻量级进程（Light Weight Process, LWP），并将其唯一编号（10039）转换为十六进制数（0x2737）。
+
+2、获取线程快照后，检查线程正在执行的操作。
+
+获取`PID`为10029的进程的线程快照，然后找到`nid`为0x2737的线程.
+
+
+    "NioProcessor-2" prio=10 tid=0x0a8d2800 nid=0x2737 runnable [0x49aa5000]
+    java.lang.Thread.State: RUNNABLE
+                at sun.nio.ch.EPollArrayWrapper.epollWait(Native Method)
+                at sun.nio.ch.EPollArrayWrapper.poll(EPollArrayWrapper.java:210)
+                at sun.nio.ch.EPollSelectorImpl.doSelect(EPollSelectorImpl.java:65)
+                at sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:69)
+                - locked <0x74c52678> (a sun.nio.ch.Util$1)
+                - locked <0x74c52668> (a java.util.Collections$UnmodifiableSet)
+                - locked <0x74c501b0> (a sun.nio.ch.EPollSelectorImpl)
+                at sun.nio.ch.SelectorImpl.select(SelectorImpl.java:80)
+                at external.org.apache.mina.transport.socket.nio.NioProcessor.select(NioProcessor.java:65)
+                at external.org.apache.mina.common.AbstractPollingIoProcessor$Worker.run(AbstractPollingIoProcessor.java:708)
+                at external.org.apache.mina.util.NamePreservingRunnable.run(NamePreservingRunnable.java:51)
+                at java.util.concurrent.ThreadPoolExecutor$Worker.runTask(ThreadPoolExecutor.java:886)
+                at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:908)
+                at java.lang.Thread.run(Thread.java:662)
+
+每小时获取几次线程快照，并检查该线程的状态变化来确定引起改线程CPU占用率过高的原因。
+<h4 id="处理性能异常低下">场景二、处理性能异常低下</h4>
+
+多次获取线程转储后，查找具有**BLOCKED**状态的线程列表。
+
+
+    " DB-Processor-13" daemon prio=5 tid=0x003edf98 nid=0xca waiting for monitor entry [0x000000000825f000]
+    java.lang.Thread.State: BLOCKED (on object monitor)
+                at beans.ConnectionPool.getConnection(ConnectionPool.java:102)
+                - waiting to lock <0xe0375410> (a beans.ConnectionPool)
+                at beans.cus.ServiceCnt.getTodayCount(ServiceCnt.java:111)
+                at beans.cus.ServiceCnt.insertCount(ServiceCnt.java:43)
+    "DB-Processor-14" daemon prio=5 tid=0x003edf98 nid=0xca waiting for monitor entry [0x000000000825f020]
+    java.lang.Thread.State: BLOCKED (on object monitor)
+                at beans.ConnectionPool.getConnection(ConnectionPool.java:102)
+                - waiting to lock <0xe0375410> (a beans.ConnectionPool)
+                at beans.cus.ServiceCnt.getTodayCount(ServiceCnt.java:111)
+                at beans.cus.ServiceCnt.insertCount(ServiceCnt.java:43)
+    " DB-Processor-3" daemon prio=5 tid=0x00928248 nid=0x8b waiting for monitor entry [0x000000000825d080]
+    java.lang.Thread.State: RUNNABLE
+                at oracle.jdbc.driver.OracleConnection.isClosed(OracleConnection.java:570)
+                - waiting to lock <0xe03ba2e0> (a oracle.jdbc.driver.OracleConnection)
+                at beans.ConnectionPool.getConnection(ConnectionPool.java:112)
+                - locked <0xe0386580> (a java.util.Vector)
+                - locked <0xe0375410> (a beans.ConnectionPool)
+                at beans.cus.Cue_1700c.GetNationList(Cue_1700c.java:66)
+                at org.apache.jsp.cue_1700c_jsp._jspService(cue_1700c_jsp.java:120)
+
+如果线程被 **BLOCKED**，则尝试找到这个线程等待的锁相关的其它线程。
+
+通过线程快照，你可以确认线程状态之所以保持 **BLOCKED**，是因为无法获取到**<0xe0375410>**这个锁。可以通过分析正在持有这个锁的线程的堆栈信息（Stack Trace）解决该问题。
 <h2 id="让分析线程堆变得更容易的编码方法">让分析线程堆变得更容易的编码方法</h2>
 
 #### 给线程命名（Naming Threads）
