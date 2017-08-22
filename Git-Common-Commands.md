@@ -49,7 +49,7 @@ Keep Updating...
 - 新建一个分支，并切换到该分支  
 `$ git checkout -b [branch-name]`
 - 新建一个分支，与指定的远程分支建立追踪关系  
-`$ git branch --track [branch] [remote-branch]`
+`$ git branch --track [branch-name] [remote-branch]`
 - 删除分支  
 `$ git branch -d [branch-name]`
 - 新增远程仓库  
