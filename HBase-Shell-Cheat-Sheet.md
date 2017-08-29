@@ -19,19 +19,44 @@
 以stream表为例，stream表的表结构如下：
 
 
-- STARTROW
-- TIMERANGE
-- FILTER
+##### 1). STARTROW
+##### 2). TIMERANGE
+##### 3). FILTER
   - ValueFilter
-    - 谁的值=sku188  
-`$ hbase(main)> scan 'test1', FILTER=>"ValueFilter(=,'binary:sku188')"`
-    - 谁的值包含88  
-`$ scan 'test1', FILTER=>"ValueFilter(=,'substring:88')"`
+
+谁的值=sku188
+
+`$ hbase(main)> scan 'test1', {FILTER=>"ValueFilter(=,'binary:sku188')"}`
+
+谁的值包含88
+
+`$ hbase(main)> scan 'test1', {FILTER=>"ValueFilter(=,'substring:88')"}`
+
   - ColumnPrefixFilter
+
   - PrefixFilter
-    - RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀  
+
+RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀的数据
+
 `$ hbase(main)> scan 'stream', {FILTER => "PrefixFilter('6352bba7aaab443aa1d9943efc586a68')"}`
   - FirstKeyOnlyFilter
+  - RowFilter
+
+使用`RowFilter`必须先`import`相关的包：
+
+    import org.apache.hadoop.hbase.filter.RegexStringComparator
+    import org.apache.hadoop.hbase.filter.CompareFilter
+    import org.apache.hadoop.hbase.filter.SubstringComparator
+    import org.apache.hadoop.hbase.filter.RowFilter
+
+查询`RowKey`满足正则表达式`".*\\.[2]\\..*"`的记录
+
+    $ hbase(main)> import org.apache.hadoop.hbase.filter.RegexStringComparator
+    $ hbase(main)> import org.apache.hadoop.hbase.filter.CompareFilter
+    $ hbase(main)> import org.apache.hadoop.hbase.filter.SubstringComparator
+    $ hbase(main)> import org.apache.hadoop.hbase.filter.RowFilter
+    $ hbase(main)> scan 'stream', {FILTER => RowFilter.new(CompareFilter::CompareOp.valueOf('EQUAL'),RegexStringComparator.new('.*\\.[2]\\..*'))}
+
 #### 3. 查询表中的数据行数
 ### 删除数据
 - 删除行中某列  
