@@ -39,8 +39,10 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 `$ iptables -L`
 - 删除指定规则  
 `$ iptables -D INPUT [规则的行号]`
-- 添加指定规则  
+- 添加指定规则（临时）  
 `$ iptables -I INPUT -s [source_ip] -p tcp -j ACCEPT`
+- 保存规则  
+`$ service iptables save`
 ## 其它
 - 查看进程启动时间  
 `$ ps -p [PID] -o lstart`
