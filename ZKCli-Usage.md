@@ -12,6 +12,11 @@
 - 得到一个节点，包含数据和更新次数等数据  
 `# 语法：get [-s] [-w] path`  
 `get /monitor/gkmH34LrPfN1ONip81q_192.168.0.137`
+- 删除指定节点数据，其version参数的作用于set指定一致  
+`# 语法：delete path [version]`  
+`delete /node_1/node_1_10000000001`
+- 整个节点全删除，delete只能删除不包含子节点的节点，如果要删除的节点包含子节点，使用rmr命令  
+`rmr /node_1`
 ## 四字命令
 ## 参考链接
 [ZooKeeper Getting Started Guide](https://zookeeper.apache.org/doc/trunk/zookeeperStarted.html)
