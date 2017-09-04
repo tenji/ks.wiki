@@ -150,6 +150,62 @@ X509是数字证书的基本规范，而P7和P12则是两个实现规范，P7用
     86:8e:a1:df:b3:bb:02:ed:21:62:fb:ba:c2:ba:e8:d4:8f:66:
     c1:a5:5f:ad:f9:3f:cf:22:9b:17:57:a0:ca:28:c6:76:03:a4:
     c4:e7
+
+为了验证这个证书，需要用这个证书签发者的根证书（Geotrust的Equifax Secure Certificate Authority）。由于这个证书是用Geotrust的根证书的私钥来签名的，所以我们可以用Geotrust的公钥来对证书的SHA1哈希值进行解码，然后验证解码后的哈希值是否和证书的哈希值一致。以下是Geotrust根证书的样例：
+
+    Certificate:
+    Data:
+    Version: 3 (0x2)
+    Serial Number: 903804111 (0x35def4cf)
+    Issuer:C=US,O=Equifax,
+    OU=Equifax Secure Certificate Authority
+    Validity
+    Not Before: Aug 22 16:41:51 1998 GMT
+    Not After : Aug 22 16:41:51 2018 GMT
+    Subject:C=US,O=Equifax,
+    OU=Equifax Secure Certificate Authority
+    Subject Public Key Info:
+    Public Key Algorithm: rsaEncryption
+    RSA Public Key: (1024 bit)
+    Modulus (1024 bit):
+    00:c1:5d:b1:58:67:08:62:ee:a0:9a:2d:1f:08:6d:
+    91:14:68:98:0a:1e:fe:da:04:6f:13:84:62:21:c3:
+    d1:7c:ce:9f:05:e0:b8:01:f0:4e:34:ec:e2:8a:95:
+    04:64:ac:f1:6b:53:5f:05:b3:cb:67:80:bf:42:02:
+    8e:fe:dd:01:09:ec:e1:00:14:4f:fc:fb:f0:0c:dd:
+    43:ba:5b:2b:e1:1f:80:70:99:15:57:93:16:f1:0f:
+    97:6a:b7:c2:68:23:1c:cc:4d:59:30:ac:51:1e:3b:
+    af:2b:d6:ee:63:45:7b:c5:d9:5f:50:d2:e3:50:0f:
+    3a:88:e7:bf:14:fd:e0:c7:b9
+    Exponent: 65537 (0x10001)
+    X509v3 extensions:
+    X509v3 CRL Distribution Points:
+    DirName:/C=US/O=Equifax
+    /OU=Equifax Secure Certificate Authority/CN=CRL1
+    X509v3 Private Key Usage Period:
+    Not After: Aug 22 16:41:51 2018 GMT
+    X509v3 Key Usage:
+    Certificate Sign, CRL Sign
+    X509v3 Authority Key Identifier:
+    keyid:48:E6:68:F9:2B:D2:B2:95:D7:47:D8:23:20:10:
+    4F:33:98:90:9F:D4
+    X509v3 Subject Key Identifier:
+    48:E6:68:F9:2B:D2:B2:95:D7:47:D8:23:20:10:4F:33:
+    98:90:9F:D4
+    X509v3 Basic Constraints:
+    CA:TRUE
+    1.2.840.113533.7.65.0:
+    0...V3.0c....
+    58:ce:29:ea:fc:f7:de:b5:ce:02:b9:17:b5:85:d1:b9:e3:e0:
+    95:cc:25:31:0d:00:a6:92:6e:7f:b6:92:63:9e:50:95:d1:9a:
+    6f:e4:11:de:63:85:6e:98:ee:a8:ff:5a:c8:d3:55:b2:66:71:
+    57:de:c0:21:eb:3d:2a:a7:23:49:01:04:86:42:7b:fc:ee:7f:
+    a2:16:52:b5:67:67:d3:40:db:3b:26:58:b2:28:77:3d:ae:14:
+    77:61:d6:fa:2a:66:27:a0:0d:fa:a7:73:5c:ea:70:f1:94:21:
+    65:44:5f:fa:fc:ef:29:68:a9:a2:87:79:ef:79:ef:4f:ac:07:
+    77:38
+
+如果签发证书的根证书，在浏览器的根信任列表中，浏览器就会主动识别该证书是安全的，反之，浏览器就会提出一个警告。GeoTrust的根证书已经被全球所有主要浏览器：Internet Explorer, Netscape ,Mozila ,Opera, Firefox, Safari安装在缺省的信任根证书列表中，GeoTrust签发的证书被广泛的信任和接受。
 ## 应用场景
 #### SSL
 SSL连接全过程：
@@ -160,10 +216,7 @@ SSL连接全过程：
 5. 服务端使用私钥对对称密钥进行解密，获取此次Socket连接对称密钥；
 6. 客户端和服务端开始使用对称密钥进行内容传输。
 ## 参考链接
-[数字签名是什么？](http://www.ruanyifeng.com/blog/2011/08/what_is_a_digital_signature.html "阮一峰的网络日志")
-
-[PKI系统与数字证书结构](http://www.enkichen.com/2016/04/12/certification-and-pki/)
-
-[数字证书的基础知识](http://www.enkichen.com/2016/02/26/digital-certificate-based/)
-
-[openssl数字证书常见格式与协议介绍](http://blog.csdn.net/anxuegang/article/details/6157927)
+- [数字签名是什么？](http://www.ruanyifeng.com/blog/2011/08/what_is_a_digital_signature.html "阮一峰的网络日志")
+- [PKI系统与数字证书结构](http://www.enkichen.com/2016/04/12/certification-and-pki/)
+- [数字证书的基础知识](http://www.enkichen.com/2016/02/26/digital-certificate-based/)
+- [openssl数字证书常见格式与协议介绍](http://blog.csdn.net/anxuegang/article/details/6157927)
