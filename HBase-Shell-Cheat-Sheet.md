@@ -2,6 +2,9 @@
 ## 表管理
 - 查看有哪些表  
 `$ hbase(main)> list`
+- 查询表行数（比较耗时）  
+`# 语法：count <table>, { INTERVAL => <INTERVAL> }；其中，INTERVAL为统计的行数间隔，默认为1000`  
+`$ hbase(main)> count 'stream', { INTERVAL => 10000 }`
 - 创建表  
 `# 语法：create <table>, {NAME => <family>, VERSIONS => <VERSIONS>}`  
 `# 例如：创建表t1，有两个family name：f1，f2，且版本数均为2`  
@@ -40,6 +43,9 @@ RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀的数据
 
 `$ hbase(main)> scan 'stream', {FILTER => "PrefixFilter('6352bba7aaab443aa1d9943efc586a68')"}`
   - FirstKeyOnlyFilter
+  - PageFilter
+
+`$ hbase(main)> scan 'stream',{FILTER => "PageFilter(10)"}`
   - RowFilter
 
 使用`RowFilter`必须先`import`相关的包：
@@ -49,14 +55,20 @@ RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀的数据
     import org.apache.hadoop.hbase.filter.SubstringComparator
     import org.apache.hadoop.hbase.filter.RowFilter
 
-查询`RowKey`满足正则表达式`".*\\.[2]\\..*"`的记录
+查询`RowKey`满足正则表达式`".*\\.[2]\\..*"`的记录（`RegexStringComparator`）
 
     $ hbase(main)> import org.apache.hadoop.hbase.filter.RegexStringComparator
     $ hbase(main)> import org.apache.hadoop.hbase.filter.CompareFilter
     $ hbase(main)> import org.apache.hadoop.hbase.filter.SubstringComparator
     $ hbase(main)> import org.apache.hadoop.hbase.filter.RowFilter
-    $ hbase(main)> scan 'stream', {FILTER => RowFilter.new(CompareFilter::CompareOp.valueOf('EQUAL'),RegexStringComparator.new('.*\\.[2]\\..*'))}
+    $ hbase(main)> scan 'stream', {FILTER => RowFilter.new(CompareFilter::CompareOp.valueOf('EQUAL'), RegexStringComparator.new('.*\\.[2]\\..*'))}
 
+查询`RowKey`中包含字符串`.2.`的记录（`SubstringComparator`）
+
+    $ hbase(main)> import org.apache.hadoop.hbase.filter.CompareFilter
+    $ hbase(main)> import org.apache.hadoop.hbase.filter.SubstringComparator
+    $ hbase(main)> import org.apache.hadoop.hbase.filter.RowFilter
+    $ hbase(main)> scan 'stream', {FILTER => RowFilter.new(CompareFilter::CompareOp.valueOf('EQUAL'), SubstringComparator.new('.2.'))}
 #### 3. 查询表中的数据行数
 ### 删除数据
 - 删除行中某列  
@@ -71,4 +83,4 @@ RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀的数据
 ## 权限管理
 ## 配置管理
 ## 参考链接
-[HBase Shell Commands in Practice](http://hadooptutorial.info/hbase-shell-commands-in-practice/)
+- [HBase Shell Commands in Practice](http://hadooptutorial.info/hbase-shell-commands-in-practice/)
