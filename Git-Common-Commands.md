@@ -52,6 +52,8 @@ Keep Updating...
 `$ git branch --track [branch-name] [remote-branch]`
 - 删除分支  
 `$ git branch -d [branch-name]`
+- 强制删除分支  
+`$ git branch -D [branch-name]`
 - 新增远程仓库  
 `git remote add [branch-name] [branch-url]`
 ## 远程同步
