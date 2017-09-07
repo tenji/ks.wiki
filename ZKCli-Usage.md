@@ -19,4 +19,4 @@
 `rmr /node_1`
 ## 四字命令
 ## 参考链接
-[ZooKeeper Getting Started Guide](https://zookeeper.apache.org/doc/trunk/zookeeperStarted.html)
+- [ZooKeeper Getting Started Guide](https://zookeeper.apache.org/doc/trunk/zookeeperStarted.html)
