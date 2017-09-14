@@ -69,6 +69,13 @@ Keep Updating...
 `$ git push [remote] [branch]`
 - 强行推送当前分支到远程仓库，即使有冲突  
 `$ git push [remote] --force`
+## 撤销
+- 重置暂存区与工作区，与上一次commit保持一致  
+`$ git reset --hard`
+- 重置当前分支的指针为指定commit，同时重置暂存区，但工作区不变  
+`$ git reset [commit]`
+- 重置当前分支的HEAD为指定commit，同时重置暂存区和工作区，与指定commit一致  
+`$ git reset --hard [commit]`
 ## 代理设置
 - 设置当前分支HTTP代理  
 `$ git config http.proxy http://127.0.0.1:3128`
@@ -86,4 +93,4 @@ Keep Updating...
 - 设置全局代码提交模板  
 `$ git config --config [template-file-path]`
 ## 参考链接
-[Git常用命令](http://www.ruanyifeng.com/blog/2015/12/git-cheat-sheet.html)
+- [Git常用命令](http://www.ruanyifeng.com/blog/2015/12/git-cheat-sheet.html)
