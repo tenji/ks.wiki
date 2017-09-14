@@ -16,6 +16,27 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 `$ grep -r "Clock" *`
 - 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录，并显示行号  
 `$ grep -nr "Clock" *`
+## 压缩
+#### 1. tar
+- 打包 foldername 目录，命名为 foldername.tar  
+`$ tar -cvf foldername.tar foldername/`
+- 打包并以 gzip 压缩 foldername 目录，命名为 foldername.tar.gz  
+`$ tar -czvf foldername.tar.gz foldername/`
+- 打包并以 bzip2 压缩 foldername 目录，命名为 foldername.tar.bz2  
+`$ tar -cjvf foldername.tar.bz2 foldername/`  
+- 将 foldername.tar.gz 解压到当前目录  
+`$ tar -xzvf foldername.tar.gz`
+- 将 foldername.tar.bz2 解压到当前目录  
+`$ tar -xjvf foldername.tar.bz2`
+
+       -c：建立一个压缩档案的参数指令(create 的意思)
+       -x：解开一个压缩档案的参数指令
+       -z：是否同时具有 gzip 的属性？亦即是否需要用 gzip 压缩？
+       -j：是否同时具有 bzip2 的属性？亦即是否需要用 bzip2 压缩？
+       -v：压缩的过程中显示档案！这个常用，但不建议用在背景执行过程！
+
+#### 2. zip
+#### 3. unzip
 ## 路由
 ## 抓包
 #### 1. tcpdump
