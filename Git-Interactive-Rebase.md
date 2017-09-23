@@ -77,9 +77,69 @@
 - `squash`：使用该 Commit，但会被合并到前一个 Commit 当中
 - `fixup`：就像`squash`那样，但会抛弃这个 Commit 的 Commit message
 
+看样子两个命令都可以完成我们的需求，那么让我们先试一下`squash`！由于我们是想把三个 Commit 都合并在一起，并且使 Commit Message 写成`Commit-1`，所以我们需要把`5756e15(Commit-2)`和`b1b8189(Commit-3)`前面的`pick`都改为`squash`，于是它看起来像这样：
+
+    pick e7ba81d Commit-1
+    squash 5756e15 Commit-2
+    squash b1b8189 Commit-3
+
+当然，因为我很懒，所以通常我会使用它的缩写：
+
+    pick e7ba81d Commit-1
+    s 5756e15 Commit-2
+    s b1b8189 Commit-3
+
+完成后，使用`:wq`保存并退出。这个时候，我们进入到了下一个界面：
+
+    # This is a combination of 3 commits.
+    # The first commit's message is:
+    Commit-1
+    
+    # This is the 2nd commit message:
+    
+    Commit-2
+    
+    # This is the 3rd commit message:
+    
+    Commit-3
+    
+    # Please enter the commit message for your changes. Lines starting
+    # with '#' will be ignored, and an empty message aborts the commit.
+    #
+    # Date:      Tue Jan 5 23:27:22 2016 +0800
+    #
+    # rebase in progress; onto 5d39ff2
+    # You are currently editing a commit while rebasing branch 'master' on '5d39ff2'.
+    #
+    # Changes to be committed:
+    #   modified:   a
+
+通过下面的注释，我们可以知道，这里其实就是一个编写 Commit Message 的界面，带`#`的行会被忽略掉，其余的行就会作为我们的新 Commit Message。为了完成我们的需求，我们修改成这样：
+
+    Commit-1
+    
+    # Please enter the commit message for your changes. Lines starting
+    # with '#' will be ignored, and an empty message aborts the commit.
+    #
+    # Date:      Tue Jan 5 23:27:22 2016 +0800
+    #
+    # rebase in progress; onto 5d39ff2
+    # You are currently editing a commit while rebasing branch 'master' on '5d39ff2'.
+    #
+    # Changes to be committed:
+    #   modified:   a
+
+使用`:wq`后，再看一下我们的 log：
+
+    * 2d7b687 - (HEAD -> master) Commit-1
+    * 5d39ff2 - Commit-0
+
+任务完成！
+
+至于 fixup 怎么用，我觉得大家现在应该已经知道了，因为我已经展示过 squash 的用法了，相信你再去看一下上面的 fixup 的解释就能明白了。
 
 ## SourceTree
+Waiting for Edit...
 ## 参考链接
-[如何优雅地合并多个 Commit](https://github.com/Jisuanke/tech-exp/issues/13)
-
-[Git Interactive Rebase, Squash, Amend and Other Ways of Rewriting History](https://robots.thoughtbot.com/git-interactive-rebase-squash-amend-rewriting-history)
+- [如何优雅地合并多个 Commit](https://github.com/Jisuanke/tech-exp/issues/13)
+- [Git Interactive Rebase, Squash, Amend and Other Ways of Rewriting History](https://robots.thoughtbot.com/git-interactive-rebase-squash-amend-rewriting-history)
