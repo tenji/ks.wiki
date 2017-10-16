@@ -76,6 +76,14 @@ Keep Updating...
 `$ git reset [commit]`
 - 重置当前分支的HEAD为指定commit，同时重置暂存区和工作区，与指定commit一致  
 `$ git reset --hard [commit]`
+- 保存当前的工作进度。会分别对暂存区和工作区的状态进行保存  
+`$ git stash`
+- 显示进度列表。此命令显然暗示了git stash 可以多次保存工作进度，并用在恢复时候进行选择  
+`$ git stash list`
+- 恢复最新保存的工作进度，并将恢复的工作进度从存储的工作进度列表中清  
+`$ git stash pop [--index] [<stash>]`
+- 删除所有存储的进度  
+`$ git stash clear`
 ## 代理设置
 - 设置当前分支HTTP代理  
 `$ git config http.proxy http://127.0.0.1:3128`
