@@ -80,7 +80,11 @@ Keep Updating...
 `$ git stash`
 - 显示进度列表。此命令显然暗示了git stash 可以多次保存工作进度，并用在恢复时候进行选择  
 `$ git stash list`
-- 恢复最新保存的工作进度，并将恢复的工作进度从存储的工作进度列表中清  
+- 显示保存的工作进度内容  
+`$ git stash show [--index] [<stash>]`
+- 恢复指定工作进度  
+`$ git stash apply [--index] [<stash>]`
+- 恢复最新保存的工作进度，并将恢复的工作进度从存储的工作进度列表中清除  
 `$ git stash pop [--index] [<stash>]`
 - 删除所有存储的进度  
 `$ git stash clear`
