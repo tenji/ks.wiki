@@ -82,10 +82,12 @@ Keep Updating...
 `$ git stash list`
 - 显示保存的工作进度内容  
 `$ git stash show [--index] [<stash>]`
-- 恢复指定工作进度  
+- 恢复指定工作进度，但是不将工作进度从工作进度列表中删除  
 `$ git stash apply [--index] [<stash>]`
 - 恢复最新保存的工作进度，并将恢复的工作进度从存储的工作进度列表中清除  
 `$ git stash pop [--index] [<stash>]`
+- 删除保存的指定工作进度  
+`$ git stash drop [--index] [<stash>]`
 - 删除所有存储的进度  
 `$ git stash clear`
 ## 代理设置
