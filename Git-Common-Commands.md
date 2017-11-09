@@ -56,6 +56,19 @@ Keep Updating...
 `$ git branch -D [branch-name]`
 - 新增远程仓库  
 `git remote add [branch-name] [branch-url]`
+## 标签
+- 列出所有tag  
+`$ git tag`
+- 删除本地tag  
+`$ git tag -d [tag]`
+- 删除远程tag  
+`$ git push origin :refs/tags/[tagName]`
+- 查看tag信息  
+`$ git show [tag]`
+- 提交指定tag  
+`$ git push [remote] [tag]`
+- 新建一个分支，指向某个tag  
+`$ git checkout -b [branch] [tag]`
 ## 远程同步
 - 下载远程仓库的所有变动  
 `$ git fetch [remote]`
