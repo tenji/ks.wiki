@@ -78,6 +78,8 @@ Keep Updating...
 `$ git fetch [remote]`
 - 取回远程仓库的变化，并与本地分支合并  
 `$ git pull [remote] [branch]`
+- 取回远程仓库的变化，并与本地分支rebase  
+`git pull --rebase [remote] [branch]`
 - 上传本地指定分支到远程仓库  
 `$ git push [remote] [branch]`
 - 强行推送当前分支到远程仓库，即使有冲突  
