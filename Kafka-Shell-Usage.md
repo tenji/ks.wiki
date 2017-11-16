@@ -1,8 +1,20 @@
 # Kafka 命令行使用
 ## 创建
+- 创建Kafka Topic  
+`$ bin/kafka-topics.sh --zookeeper node01:2181 --create --topic t_cdr --partitions 30  --replication-factor 2`
 ## 删除
+- 删除topic，慎用，只会删除zookeeper中的元数据，消息文件须手动删除  
+`$ bin/kafka-run-class.sh kafka.admin.DeleteTopicCommand --zookeeper node01:2181 --topic t_cdr`
 ## 查询
+- 查询所有Topic列表  
+`$ bin/kafka-topics.sh --zookeeper node01:2181 --list`
+- 查询指定Topic信息  
+`$ bin/kafka-topics.sh --zookeeper node01:2181 --describe --topic t_cdr`
 ## 生产
+- 控制台向Topic生产数据  
+`$ bin/kafka-console-producer.sh --broker-list node01:2181 --topic t_cdr`
 ## 消费
+- 控制台消费Topic的数据  
+`$ bin/kafka-console-consumer.sh  --zookeeper node01:2181  --topic t_cdr --from-beginning`
 ## 参考链接
 - [Kafka Shell基本命令](http://www.cnblogs.com/xiaodf/p/6093261.html)
