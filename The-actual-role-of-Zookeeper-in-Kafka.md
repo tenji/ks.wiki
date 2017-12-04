@@ -11,6 +11,7 @@ Kafka 要进行资源协调，第一件需要知道的事情就是各个 Broker 
 
 假设某个 Broker，id为0，它启动时，会创建`/brokers/ids/0`临时节点，并把端口等信息写进去。Controller 会监控`/brokers/ids`的节点变化，以实时感知各broker的状态，进行资源协调。
 ### 协调 Topic 的创建、调整与销毁
+## Topic 删除完整流程
 ## 如果 Zookeeper 挂了会怎样
 每个 Broker 有一个`metaDataCache`，缓存有 Topic 和 Partition 的基本信息，可以正常的生产和消费信息，但不能进行 Topic 的创建、调整和删除等操作。
 
@@ -38,3 +39,4 @@ Kafka 要进行资源协调，第一件需要知道的事情就是各个 Broker 
 |/admin/preferred_replica_election |admin 工具                              |controller全程监控child change       |永久   |
 ## 参考链接
 - [Kafka用Zookeeper所做的那些事](http://www.jianshu.com/p/8f24fb9b7515)
+- [KAFKA-330](https://issues.apache.org/jira/browse/KAFKA-330)
