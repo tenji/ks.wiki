@@ -40,8 +40,34 @@ HBase Master的主要功能：
 </div>
 
 ## ZooKeeper: The Coordinator
+HBase 使用 `ZooKeeper` 作为分布式协调服务来维护集群中的服务器状态。`Zookeeper` 维护哪些服务器处于活跃和可用状态，并提供服务器故障通知。`ZooKeeper` 使用一致性（consensus）来保证共同的共享状态。需要注意的是，需要3台以上的服务器节点来保证 `ZooKeeper` 的一致性。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig4.png"/>
+</div>
+
 ## How the Components Work Together
+`Zookeeper` 用于协调分布式系统成员的共享状态信息。`Region Servers` 和主 `HMaster` 通过会话连接到 `ZooKeeper`。`ZooKeeper` 通过心跳维护活动会话的临时节点。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig5.png"/>
+</div>
+
+每个 `Region Server` 创建一个临时节点。`HMaster` 监视这些节点以便发现可用的 `Region Servers`，并监视这些节点以防服务器故障。为了高可用需求, `HMaster` 也有多个, 这些节点也同时向 `Zookeeper` 注册临时节点。`Zookeeper` 把第一个成功注册的 HMaster 节点设置成 active
+ 状态，而其他 HMaster 节点处于 inactive 状态。
+
+如果 `Zookeeper` 在规定时间内没有收到 active 的 HMaster 节点的心跳，连接会话超时，对应的临时节也自动删除。之前处于 inactive 的
+ HMaster 节点得到通知，马上变成 active 状态，立即提供服务。
+
+同样，如果 `Zookeeper` 没有及时收到 `Region Server` 的心跳，会话过期，临时节点删除。`HMaster` 得知 `Region Server` 宕机，启动数据恢复方案。
+
 ## HBase First Read or Write
+HBase 把各个 Region 的位置信息存储在一个特殊的表中，这个表叫做 META 表。Zookeeper里面存储了这个Meta table的位置信息。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig6.png"/>
+</div>
+
 ## HBase Meta Table
 ## Region Server Components
 ## HBase Write Steps (1)
