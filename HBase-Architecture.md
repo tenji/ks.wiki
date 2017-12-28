@@ -62,15 +62,51 @@ HBase 使用 `ZooKeeper` 作为分布式协调服务来维护集群中的服务�
 同样，如果 `Zookeeper` 没有及时收到 `Region Server` 的心跳，会话过期，临时节点删除。`HMaster` 得知 `Region Server` 宕机，启动数据恢复方案。
 
 ## HBase First Read or Write
-HBase 把各个 Region 的位置信息存储在一个特殊的表中，这个表叫做 META 表。Zookeeper里面存储了这个Meta table的位置信息。
+HBase 把各个 Region 的位置信息存储在一个特殊的表中，这个表叫做 META 表。`Zookeeper` 里面存储了这个 Meta 表的位置信息。
+
+这是客户端第一次读取或写入 HBase 时的过程：
+1. 客户端访问 `Zookeepr`, 得到了具体 META 表的位置；
+2. 客户端再访问真正的 META 表, 从 META 表里面得到 Row Key 所在的 `Region Server`，同时缓存 META 表的位置和 Row Key 的位置信息；
+3. 访问 Row Key 所在的 Region Server，得到需要的真正数据。
+
+再次读取时，客户端将使用缓存来检索 META 表的位置和以前读取过的 Row Key。这样的话，客户端就不需要重复查询 META 表，除非 Region Server 由于宕机等原因迁移到其他节点导致客户端访问失败，客户端才会重新查询并更新缓存。
 
 <div align="center">
 <img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig6.png"/>
 </div>
 
+    我们访问 HBase 的时候，先去 META 表查找定位这条记录属于哪个 Region，然后定位到这个 Region 属于哪个 Region Server，然后就到哪个 Region Server 里面查找对应 Region 中的数据。
+
 ## HBase Meta Table
+- META 表存储着所有 Region 的列表；
+- META 表用类似于 Btree 的方式存储；
+- META 表的结构如下:
+  - Key: region start key, region id
+  - Values: RegionServer
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig7.png"/>
+</div>
+
 ## Region Server Components
+`Region Server` 运行在 HDFS 的 DataNode 上面，它有下面4个部分组成：
+- WAL：写入日志（Write Ahead Log）是分布式文件系统上的一个文件。WAL 用于存储尚未被持久化到磁盘的新数据；它用于故障情况下的数据恢复。
+- BlockCache：是读取缓存。它将经常读取的数据存储在内存中，最近最少使用（LRU）的数据在缓存容量满时被清楚。
+- MemStore：是写入缓存。用来存储尚未写入磁盘的新数据。每个 Region 的每个列簇（Column Family）都有一个 MemStore。MemStore 的数据在写入硬盘前，会先根据 Key 排序，然后写入硬盘。
+- HFiles: HDFS 上的数据文件, 里面存储着排序后的 KeyValue 对。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig8.png"/>
+</div>
+
 ## HBase Write Steps (1)
+- 当 HBase 客户端发起 Put 请求, 第一步是将数据写入预写日志（WAL）；
+- WAL 用于在服务器崩溃的情况下恢复尚未保存的数据。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig9.png"/>
+</div>
+
 ## HBase Write Steps (2)
 ## HBase MemStore
 ## HBase Region Flush
