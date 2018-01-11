@@ -75,7 +75,7 @@ HBase 把各个 Region 的位置信息存储在一个特殊的表中，这个表
 <img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig6.png"/>
 </div>
 
-    我们访问 HBase 的时候，先去 META 表查找定位这条记录属于哪个 Region，然后定位到这个 Region 属于哪个 Region Server，然后就到哪个 Region Server 里面查找对应 Region 中的数据。
+*我们访问 HBase 的时候，先去 META 表查找定位这条记录属于哪个 Region，然后定位到这个 Region 属于哪个 Region Server，然后就到哪个 Region Server 里面查找对应 Region 中的数据。*
 
 ## HBase Meta Table
 - META 表存储着所有 Region 的列表；
@@ -108,13 +108,64 @@ HBase 把各个 Region 的位置信息存储在一个特殊的表中，这个表
 </div>
 
 ## HBase Write Steps (2)
+数据写入预写日志（WAL）， 并存储在 Memstore 之后，向用户返回写成功。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig10.png"/>
+</div>
+
 ## HBase MemStore
+MemStore 在内存按照 Key 的顺序，存储 Key-Value 对，一个 Memstore 对应一个列簇（column family）。同样在 HFile 里面，所有的 Key-Value 对也是根据 Key 有序存储。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig11.png"/>
+</div>
+
 ## HBase Region Flush
+
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig12.png"/>
+</div>
+
+*译注：原文里面 Flush 的意思是，把缓冲的数据从内存 转存 到硬盘里, 这就类似与冲厕所（Flush the toilet），把数据比作是水，一下把积攒的水冲到下水道，想当于把缓存的数据写入硬盘。和 Flush 非常类似的英文还有 un-plug，比如有一浴缸的水，只要 un-plug 浴缸里面的塞子，浴缸的水就开始流进下水道，也类比把缓存数据写入硬盘*
+
 ## HBase HFile
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig13.png"/>
+</div>
+
 ## HBase HFile Structure
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig14.png"/>
+</div>
+
 ## HFile Index
+上个章节讨论的索引是在打开HFile时加载的，加载之后保存在内存中。 这也让这个查询工作在单个磁盘中执行。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig15.png"/>
+</div>
+
 ## HBase Read Merge
+我们发现 HBase 中的一个 Row 里面的数据，分配在多个地方。已经持久化存储的 Cell 在 HFile，最近写入的 Cell 在 Memstore 里，最近读取的Cell 在 Block cache 里。所以当你读 HBase 的一行时，混合了 Block cache，Memstore 和 HFiles 的读操作：
+1. 首先，在 Block cache（读缓存）里面查找 Cell，因为最近的读取操作都会缓存在这里。如果找到就返回，没有找到就执行下一步；
+2. 其次, 在 Memstore（写缓存）里查找 Cell，Memstore 里面存储里最近的新写入，如果找到就返回，没有找到就执行下一步；
+3. 最后，在读写 Cache 中都查找失败的情况下，HBase 查询 Block cache 里面的 HFile 索引和布隆过滤器（bloom filters），查询有可能存在这个 Cell 的 HFile，最后在 HFile 中找到数据。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig16.png"/>
+</div>
+
 ## HBase Read Merge
+如前所述，每个 MemStore 可能会有许多 HFile，这意味着读取时可能需要检查多个文件，这可能会影响性能。这被称为读取放大（read amplification）。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig17.png"/>
+</div>
+
 ## HBase Minor Compaction
 ## HBase Major Compaction
 ## Region = Contiguous Keys
