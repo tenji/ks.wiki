@@ -12,6 +12,24 @@
 - 得到一个节点，包含数据和更新次数等数据  
 `# 语法：get [-s] [-w] path`  
 `get /monitor/gkmH34LrPfN1ONip81q_192.168.0.137`
+- 查询节点状态  
+`# 语法：stat path`  
+`stat /hbase/master`
+
+        [zk: 192.168.0.30:24002(CONNECTED) 26] stat /hbase/master
+        cZxid = 0x600002087
+        ctime = Wed Dec 27 15:23:18 GMT+08:00 2017
+        mZxid = 0x600002087
+        mtime = Wed Dec 27 15:23:18 GMT+08:00 2017
+        pZxid = 0x600002087
+        cversion = 0
+        dataVersion = 0
+        aclVersion = 1
+        ephemeralOwner = 0x5f000006cc850388
+        dataLength = 63
+        numChildren = 0
+
+    > Note: ephemeralOwner值不再是0，表示这个临时节点的版本号，如果是永久节点则其值为 0x0
 - 删除指定节点数据，其version参数的作用于set指定一致  
 `# 语法：delete path [version]`  
 `delete /node_1/node_1_10000000001`
