@@ -29,7 +29,7 @@
         dataLength = 63
         numChildren = 0
 
-    > Note: ephemeralOwner值不再是0，表示这个临时节点的版本号，如果是永久节点则其值为 0x0
+    > Note: ephemeralOwner 表示这个临时节点的版本号，如果是永久节点则其值为 0x0
 - 删除指定节点数据，其version参数的作用于set指定一致  
 `# 语法：delete path [version]`  
 `delete /node_1/node_1_10000000001`
