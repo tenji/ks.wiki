@@ -167,8 +167,29 @@ MemStore 在内存按照 Key 的顺序，存储 Key-Value 对，一个 Memstore 
 </div>
 
 ## HBase Minor Compaction
+HBase 将自动选择一些较小的 HFiles，并将其重写合并成更大的 HFiles。 这个过程被称为轻微压缩（minor compaction）。 轻度压缩通过将较小的文件重写为较少但较大的文件来减少存储文件的数量，采用归并排序（merge sort）算法。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig18.png"/>
+</div>
+
 ## HBase Major Compaction
+主要压缩（Major compaction）将一个区域内的所有 HFiles 合并并重写为每列（per column family）一个 HFile，并在此过程中丢弃已删除或已过期的单元（cells）。这提高了读取性能；但是，由于重大压缩会重写所有文件，因此在此过程中可能会发生大量磁盘IO和网络通信。这被称为写放大（write amplification）。
+
+主要压缩（Major compactions）可以设置为自动运行模式。 由于写放大（write amplification）的问题，major compactions 通常选择在周末或晚上进行。另外需要注意的是，MapR-DB 已经做了改进，不再需要进行压缩（compactions）。此外，major compaction 的过程中，如果发现 `Region Server` 负责的数据不在本地的 HDFS DataNode 上（可能由于服务异常或者正在进行负载均衡引起），major compaction 除了合并文件外，还会把其中一份数据转存到本地的 DataNode 上。
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig19.png"/>
+</div>
+
 ## Region = Contiguous Keys
+快速的复习 Region 的概念：
+- 
+
+<div align="center">
+<img src="https://github.com/tenji/ks/blob/master/wiki/database/nosql/hbase/HBaseArchitecture-Blog-Fig20.png"/>
+</div>
+
 ## Region Split
 ## Read Load Balancing
 ## HDFS Data Replication
