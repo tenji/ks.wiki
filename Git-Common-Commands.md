@@ -35,6 +35,10 @@ Keep Updating...
 `$ git status`
 - 显示当前分支的版本历史  
 `$ git log`
+- 查看最近一次提交所有更改过的文件  
+`$ git log -n 1 --stat`
+- 查看最近一次提交所有更改的细节  
+`$ git log -n 1 -p`
 - 显示暂存区和工作区的差异  
 `$ git diff`
 ## 分支
