@@ -2,7 +2,8 @@
 ## 磁盘
 - 查看当前目录下所有文件和目录大小（-s, --summarize; -h, --human-readable）  
 `$ du -sh * `
-- 
+- 查看磁盘挂载信息（-l, --local; -h, --human-readable; -T, --print-type）  
+`$ df -lhT`
 ## 搜索
 #### 1. find
 find命令的作用是在目录中根据*文件名*搜索文件。
@@ -64,8 +65,11 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 `$ iptables -I INPUT -s [source_ip] -p tcp -j ACCEPT`
 - 保存规则  
 `$ service iptables save`
-## 其它
+## 进程
 - 查看进程启动时间  
 `$ ps -p [PID] -o lstart`
-- 查看文件被占用情况  
+## 目录与文件
+- 查看目录或文件被用户占用情况（-u, --user; -v, --verbose）  
 `$ fuser -uv [file]`
+- 查看目录或文件被进程占用情况  
+`$ lsof +D [file]`
