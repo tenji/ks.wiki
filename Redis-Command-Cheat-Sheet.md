@@ -2,6 +2,7 @@
 *   [Key](#Key)
     *   [Keys](#Keys)
     *   [type](#type)
+    *   [del](#del)
 *   [String](#String)
 *   [Hash](#Hash)
     *   [HSET](#HSET)
@@ -49,6 +50,12 @@ Here are the commands to retrieve key value:
     if value is of type lists -> lrange <key> <start> <end>
     if value is of type sets -> smembers <key>
     if value is of type sorted sets -> ZRANGEBYSCORE <key> <min> <max>
+
+<h4 id="del">DEL key [key ...]</h4>
+删除给定的一个或多个 key 。不存在的 key 会被忽略。
+
+`redis> DEL weather`
+
 <h2 id="String">String（字符串）</h2>
 
 <h2 id="Hash">Hash（哈希表）</h2>
