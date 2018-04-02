@@ -68,6 +68,10 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 ## 进程
 - 查看进程启动时间  
 `$ ps -p [PID] -o lstart`
+- 查看系统里运行的JAVA线程（-L, Show threads, possibly with LWP and NLWP columns）  
+`$ ps -eLf | grep java`
+- 查看系统里运行的JAVA线程数量  
+`$ ps -eLf | grep java | wc`
 ## 目录与文件
 - 查看目录或文件被用户占用情况（-u, --user; -v, --verbose）  
 `$ fuser -uv [file]`
