@@ -22,3 +22,6 @@ Extends the default autocomplete to find matches in all open files. By default S
 
 ## [MarkdownEditing](https://github.com/SublimeText-Markdown/MarkdownEditing)
 MarkdownEditing 是 `Markdown` 写作者必备的插件（关于 [Markdown](https://github.com/tenji/ks/wiki/Markdown-Grammar)），它可以不仅可以高亮显示 `Markdown` 语法还支持很多编程语言的语法高亮显示。
+
+## [SublimeCodeIntel](https://github.com/SublimeCodeIntel/SublimeCodeIntel)
+Full-featured code intelligence and smart autocomplete for Sublime Text.
