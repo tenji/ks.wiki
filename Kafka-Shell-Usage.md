@@ -1,27 +1,27 @@
 # Kafka 命令行使用
 ## 创建
-- 创建Kafka Topic
+- 创建`Topic`
 
         $ bin/kafka-topics.sh --zookeeper node01:2181 --create --topic t_cdr --partitions 30  --replication-factor 2
 
     注： partitions 指定 topic 分区数，replication-factor 指定 topic 每个分区的副本数
 ## 删除
-- 删除topic，慎用，只会删除zookeeper中的元数据，消息文件须手动删除
+- 删除`Topic`，慎用，只会删除zookeeper中的元数据，消息文件须手动删除
 
         $ bin/kafka-run-class.sh kafka.admin.DeleteTopicCommand --zookeeper node01:2181 --topic t_cdr
 ## 查询
-- 查询所有Topic列表
+- 查询所有`Topic`列表
 
         $ bin/kafka-topics.sh --zookeeper node01:2181 --list
-- 查询指定Topic信息
+- 查询指定`Topic`信息
 
         $ bin/kafka-topics.sh --zookeeper node01:2181 --describe --topic t_cdr
 ## 生产
-- 控制台向Topic生产数据
+- 控制台向`Topic`生产数据（注意：生产数据时使用的是`broker`的端口）
 
-        $ bin/kafka-console-producer.sh --broker-list node01:2181 --topic t_cdr
+        $ bin/kafka-console-producer.sh --broker-list node01:9092 --topic t_cdr
 ## 消费
-- 控制台消费Topic的数据
+- 控制台消费`Topic`的数据
 
         $ bin/kafka-console-consumer.sh  --zookeeper node01:2181  --topic t_cdr --from-beginning
 ## 参考链接
