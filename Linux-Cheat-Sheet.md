@@ -1,54 +1,63 @@
 # Linux常用命令
 ## 磁盘
-- 查看当前目录下所有文件和目录大小（-s, --summarize; -h, --human-readable）  
-`$ du -sh * `
-- 查看磁盘挂载信息（-l, --local; -h, --human-readable; -T, --print-type）  
-`$ df -lhT`
+- 查看当前目录下所有文件和目录大小（-s, --summarize; -h, --human-readable）
+
+        $ du -sh *
+- 查看磁盘挂载信息（-l, --local; -h, --human-readable; -T, --print-type）
+
+        $ df -lhT
 ## 搜索
 #### 1. find
 find命令的作用是在目录中根据*文件名*搜索文件。
-- 查找当前目录下的所有文件名中包含Clock文件  
-`$ find . -name "*Clock*"`
+- 查找当前目录下的所有文件名中包含Clock文件
+
+        $ find . -name "*Clock*"
 #### 2. grep
 grep命令的作用是在目录中根据*文件内容*搜索文件。
-- 查找当前目录下的所有文件中包含Clock字符串的文件，不查找子目录  
-`$ grep "Clock" *`
-- 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录  
-`$ grep -r "Clock" *`
-- 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录，并显示行号  
-`$ grep -nr "Clock" *`
+- 查找当前目录下的所有文件中包含Clock字符串的文件，不查找子目录
+
+        $ grep "Clock" *
+- 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录
+
+        $ grep -r "Clock" *
+- 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录，并显示行号
+
+        $ grep -nr "Clock" *
 ## 压缩
 #### 1. tar
-- 打包 foldername 目录，命名为 foldername.tar  
-`$ tar -cvf foldername.tar foldername/`
-- 打包并以 gzip 压缩 foldername 目录，命名为 foldername.tar.gz  
-`$ tar -czvf foldername.tar.gz foldername/`
-- 打包并以 bzip2 压缩 foldername 目录，命名为 foldername.tar.bz2  
-`$ tar -cjvf foldername.tar.bz2 foldername/`  
-- 将 foldername.tar.gz 解压到当前目录  
-`$ tar -xzvf foldername.tar.gz`
-- 将 foldername.tar.bz2 解压到当前目录  
-`$ tar -xjvf foldername.tar.bz2`
+- 打包 foldername 目录，命名为 foldername.tar
 
-       -c：建立一个压缩档案的参数指令(create 的意思)
-       -x：解开一个压缩档案的参数指令
-       -z：是否同时具有 gzip 的属性？亦即是否需要用 gzip 压缩？
-       -j：是否同时具有 bzip2 的属性？亦即是否需要用 bzip2 压缩？
-       -v：压缩的过程中显示档案！这个常用，但不建议用在背景执行过程！
+        $ tar -cvf foldername.tar foldername/
+- 打包并以 gzip 压缩 foldername 目录，命名为 foldername.tar.gz
+
+        $ tar -czvf foldername.tar.gz foldername/
+- 打包并以 bzip2 压缩 foldername 目录，命名为 foldername.tar.bz2
+
+        $ tar -cjvf foldername.tar.bz2 foldername/
+- 将 foldername.tar.gz 解压到当前目录
+
+        $ tar -xzvf foldername.tar.gz
+- 将 foldername.tar.bz2 解压到当前目录  
+
+        $ tar -xjvf foldername.tar.bz2
 
 #### 2. zip
 #### 3. unzip
 ## 路由
 ## 抓包
 #### 1. tcpdump
-- 监听来自eth0适配卡且通信协议为port 22，来源主机为192.168.1.100的数据包资料  
-`$ tcpdump -i eth0 -nn port 22 and src host 192.168.1.100`
-- 抓取访问eth0适配卡且访问协议为tcp，端口为9080，目标主机为172.168.70.35的数据报资料  
-`$ tcpdump -i eth0 dst 172.168.70.35 and tcp port 9080`  
-- 抓取与主机192.168.43.23或着与主机192.168.43.24通信报文，并且显示在控制台上  
-`$ tcpdump -X -s 1024 -i eth0 host \(192.168.43.23 or 192.168.43.24\) and host 172.16.70.35`
-- 监听来自eth0适配卡且通信协议为port 22，目标主机为129.188.35.69的数据包资料，并写到mypcap.pcap文件  
-`$ tcpdump -i eth0 -nn port 22 and dst 129.188.35.69 -w mypcap.pcap`
+- 监听来自eth0适配卡且通信协议为port 22，来源主机为192.168.1.100的数据包资料
+
+        $ tcpdump -i eth0 -nn port 22 and src host 192.168.1.100
+- 抓取访问eth0适配卡且访问协议为tcp，端口为9080，目标主机为172.168.70.35的数据报资料
+
+        $ tcpdump -i eth0 dst 172.168.70.35 and tcp port 9080
+- 抓取与主机192.168.43.23或着与主机192.168.43.24通信报文，并且显示在控制台上
+
+        $ tcpdump -X -s 1024 -i eth0 host \(192.168.43.23 or 192.168.43.24\) and host 172.16.70.35
+- 监听来自eth0适配卡且通信协议为port 22，目标主机为129.188.35.69的数据包资料，并写到mypcap.pcap文件
+
+        $ tcpdump -i eth0 -nn port 22 and dst 129.188.35.69 -w mypcap.pcap
 
 **相关参数：**
 
@@ -57,23 +66,32 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
     port ftp or ssh is the filter, which will capture only ftp and ssh packets. You can remove this to capture all packets.
     -w mypcap.pcap will create that pcap file, which will be opened using wireshark.
 ## iptables
-- 查询规则列表  
-`$ iptables -L`
-- 删除指定规则  
-`$ iptables -D INPUT [规则的行号]`
-- 添加指定规则（临时）  
-`$ iptables -I INPUT -s [source_ip] -p tcp -j ACCEPT`
-- 保存规则  
-`$ service iptables save`
+- 查询规则列表
+
+        $ iptables -L
+- 删除指定规则
+
+        $ iptables -D INPUT [规则的行号]
+- 添加指定规则（临时）
+
+        $ iptables -I INPUT -s [source_ip] -p tcp -j ACCEPT
+- 保存规则
+
+        $ service iptables save
 ## 进程
-- 查看进程启动时间  
-`$ ps -p [PID] -o lstart`
-- 查看系统里运行的JAVA线程（-L, Show threads, possibly with LWP and NLWP columns）  
-`$ ps -eLf | grep java`
-- 查看系统里运行的JAVA线程数量  
-`$ ps -eLf | grep java | wc`
+- 查看进程启动时间
+
+        $ ps -p [PID] -o lstart
+- 查看系统里运行的JAVA线程（-L, Show threads, possibly with LWP and NLWP columns）
+
+        $ ps -eLf | grep java
+- 查看系统里运行的JAVA线程数量
+
+        $ ps -eLf | grep java | wc
 ## 目录与文件
-- 查看目录或文件被用户占用情况（-u, --user; -v, --verbose）  
-`$ fuser -uv [file]`
-- 查看目录或文件被进程占用情况  
-`$ lsof +D [file]`
+- 查看目录或文件被用户占用情况（-u, --user; -v, --verbose）
+
+        $ fuser -uv [file]
+- 查看目录或文件被进程占用情况
+
+        $ lsof +D [file]
