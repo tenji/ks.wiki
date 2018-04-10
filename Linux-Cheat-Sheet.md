@@ -95,3 +95,36 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 查看目录或文件被进程占用情况
 
         $ lsof +D [file]
+
+## 用户与用户组
+- 创建用户
+
+        $ useradd [username]
+
+- 修改用户密码（新创建的用户没有设置密码，需要使用`passwd`命令来修改密码）
+
+        $ passwd [username]
+
+- 把用户加到groupname组（并没有改变主属组）
+
+        $ usermod -G [groupname] [username]
+
+- 把username的主属组修改为groupname
+
+        $ usermod -g [groupname] [username]
+
+- 删除用户
+
+        $ userdel [username]
+
+- 创建用户组
+
+        $ groupadd [groupname]
+
+- 删除用户组
+
+        $ groupdel [groupname]
+
+- 查询用户所属组
+
+        $ groups [username]
