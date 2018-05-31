@@ -1,18 +1,18 @@
 # Linux常用命令
-## 磁盘
+## 一、磁盘
 - 查看当前目录下所有文件和目录大小（-s, --summarize; -h, --human-readable）
 
         $ du -sh *
 - 查看磁盘挂载信息（-l, --local; -h, --human-readable; -T, --print-type）
 
         $ df -lhT
-## 搜索
-#### 1. find
+## 二、搜索
+#### 2.1. find
 find命令的作用是在目录中根据*文件名*搜索文件。
 - 查找当前目录下的所有文件名中包含Clock文件
 
         $ find . -name "*Clock*"
-#### 2. grep
+#### 2.2. grep
 grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 查找当前目录下的所有文件中包含Clock字符串的文件，不查找子目录
 
@@ -23,8 +23,8 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录，并显示行号
 
         $ grep -nr "Clock" *
-## 压缩
-#### 1. tar
+## 三、压缩
+#### 3.1. tar
 - 打包 foldername 目录，命名为 foldername.tar
 
         $ tar -cvf foldername.tar foldername/
@@ -41,11 +41,11 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 
         $ tar -xjvf foldername.tar.bz2
 
-#### 2. zip
-#### 3. unzip
-## 路由
-## 抓包
-#### 1. tcpdump
+#### 3.2. zip
+#### 3.3. unzip
+## 四、路由
+## 五、抓包
+#### 5.1. tcpdump
 - 监听来自eth0适配卡且通信协议为port 22，来源主机为192.168.1.100的数据包资料
 
         $ tcpdump -i eth0 -nn port 22 and src host 192.168.1.100
@@ -65,7 +65,7 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
     -i eth0 is using to give Ethernet interface, which you to capture. Default is eth0, if you not use this option.
     port ftp or ssh is the filter, which will capture only ftp and ssh packets. You can remove this to capture all packets.
     -w mypcap.pcap will create that pcap file, which will be opened using wireshark.
-## iptables
+## 六、iptables
 - 查询规则列表
 
         $ iptables -L
@@ -78,17 +78,19 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 保存规则
 
         $ service iptables save
-## 进程
+## 七、进程
 - 查看进程启动时间
 
         $ ps -p [PID] -o lstart
-- 查看系统里运行的JAVA线程（-L, Show threads, possibly with LWP and NLWP columns）
+- 查看系统里运行的JAVA线程（-L, Show threads, possibly with LWP and NLWP columns），以及线程数量
 
         $ ps -eLf | grep java
-- 查看系统里运行的JAVA线程数量
-
         $ ps -eLf | grep java | wc
-## 目录与文件
+
+- 查看进程的内存映射关系（-x，extended，show details）
+
+        $ pmap -x [pid]
+## 八、目录与文件
 - 查看目录或文件被用户占用情况（-u, --user; -v, --verbose）
 
         $ fuser -uv [file]
@@ -96,7 +98,12 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 
         $ lsof +D [file]
 
-## 用户与用户组
+- 查看进程打开的文件详情、查询进程打开的文件数量
+
+        $ lsof -p [pid]
+        $ lsof -p [pid] | wc -l
+
+## 九、用户与用户组
 - 创建用户
 
         $ useradd [username]
