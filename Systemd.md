@@ -200,8 +200,37 @@ Systemd 默认从目录`/etc/systemd/system/`读取配置文件。但是，里�
 简单说，Target 就是一个 Unit 组，包含许多相关的 Unit 。启动某个 Target 的时候，Systemd 就会启动里面所有的 Unit。从这个意义上说，Target 这个概念类似于"状态点"，启动某个 Target 就好比启动到某种状态。
 
 传统的`init`启动模式里面，有 RunLevel 的概念，跟 Target 的作用很类似。不同的是，RunLevel 是互斥的，不可能多个 RunLevel 同时启动，但是多个 Target 可以同时启动。
-## PrivateTmp属性
+## 七、PrivateTmp属性
+只要使用 Systemd 管理启动的进程，其子进程都会有`PrivateTmp`这么一个属性，用于设置是否使用私有的 tmp 目录。
 
+    [Unit]
+    Description=Monitor service
+    After=network.target
+
+    [Service]
+    Type=forking
+    PIDFile=/var/run/monit.pid
+    ExecStart=/usr/local/monit/bin/monitd start
+    ExecReload=/usr/local/monit/bin/monitd reload
+    ExecStop=/usr/local/monit/bin/monitd stop
+    PrivateTmp=false
+    Restart=on-failure
+    RestartSec=60s
+
+    [Install]
+    WantedBy=multi-user.target
+
+那么只要设置使用这个属性的service，都会使用私有的tmp目录。比如说，Nginx 会有一个`systemd-private-xxx-nginx.service/tmp`目录。
+
+### 7.1. PrivateTmp 的好处
+- 安全性更好
+
+`/tmp`目录一般是所有用户和所有服务都共享的，对于所有用户和服务来说，都会有写和读的权限。那么这里会存在安全性的问题，把各个服务的`/tmp`目录隔离开的话，可以保证一定的安全性。
+- 更加便于维护
+
+对于每个服务的`/tmp`目录，会在服务启动时创建该目录，并且在关闭服务时删除该目录。如果我们是使用自己定义的临时目录路径的话，就需要我们自己定义相关的维护机制了（如：定期删除这些临时文件等），而使用这个`PrivateTmp`的话，就不需要我们自己去维护了。
+### 7.2. PrivateTmp 可能引发的问题
+如果`PrivateTmp`这个属性设置为`true`的话，该进程的`/tmp`目录实际指向的是`/tmp/systemd-private-xxx/tmp`目录。这样的话，如果进程在运行中需要往`/tmp`目录写入文件，而`/tmp/systemd-private-xxx/tmp`被误删时，可能导致进程出现异常。
 
 ## 参考链接
 - [Systemd 入门教程：命令篇](http://www.ruanyifeng.com/blog/2016/03/systemd-tutorial-commands.html)
