@@ -8,6 +8,8 @@
 *   [方法区和运行时常量池](#方法区和运行时常量池)
     *   [永久代溢出的场景](#永久代溢出的场景)
     *   [常量池](#常量池)
+*   [元空间](#元空间)
+*   [减少内存占用的编码建议](#减少内存占用的编码建议)
 
 Java虚拟机在执行Java程序的过程中会把它管理的内存划分为若干个不同的数据区域。
 
@@ -38,6 +40,7 @@ Java虚拟机栈描述的是Java方法执行的内存模型：每个方法执行
 > 如果线程请求的栈深度大于虚拟机所允许的深度，将抛出StackOverflowError 异常，比如方法递归没有终止条件。
 
 > 如果虚拟机栈可以动态扩展且扩展时无法申请到足够的内存，就会抛出OutOfMemoryError异常，比如启动了过多的线程。
+
 ### 栈溢出模拟
     import java.util.*;
     import java.lang.*;
@@ -57,6 +60,7 @@ Java虚拟机栈描述的是Java方法执行的内存模型：每个方法执行
             at OOMTest.stackOverFlowMethod(OOMTest.java:6)
 
 以上就是通过构造一个死循环来构造**线程请求的栈深度大于虚拟机所允许深度**的场景。
+
 <h2 id="本地方法栈">本地方法栈（Native Method Stack）</h2>
 本地方法栈与虚拟机栈所发挥的作用是非常相似的，它们之间的区别不过是虚拟机栈为虚拟机执行Java方法服务（也就是字节码），而本地方法栈为虚拟机使用到的Native方法服务。
 
@@ -153,12 +157,33 @@ Java虚拟机规范对方法区的限制非常宽松，除了和Java堆一样 �
 
 ### 元空间溢出模拟
 
-## 减少内存占用的编码建议
-##### 1. 使用StringBuilder代替字符串相加
-##### 2. 避免过深的类层次结构和过深的方法调用
+<h2 id="减少内存占用的编码建议">减少内存占用的编码建议</h2>
+
+- 使用StringBuilder代替字符串相加
+- 避免过深的类层次结构和过深的方法调用
+
 这两者都是非常占用内存的，特别是方法调用更是堆栈空间的消耗大户。
-##### 3. 尽量避免使用static变量，类内私有常量可以用final来代替
+- 尽量避免使用static变量，类内私有常量可以用final来代替
+
 static变量属于类变量，存放于方法区（Method Area）；而final变量仍然属于实例变量，存放于堆（Heap）中。
+
+<h2 id="XSS">XSS</h2>
+
+`XSS`越大，每个线程的大小就越大，占用的内存越多，能容纳的线程就越少；`XSS`越小，则递归的深度越小，容易出现栈溢出 `java.lang.StackOverflowError`。减少局部变量的声明，可以节省栈帧大小，增加调用深度。
+
+<h2 id="线程数决定因素">线程数决定因素</h2>
+
+JVM 中可以生成的最大数量由 JVM 的堆内存大小、线程的 Stack 内存大小、系统最大可创建的线程数量（JAVA 线程的实现是基于底层系统的线程机制来实现的，Windows下`_beginthreadex`，Linux下`pthread_create`）三个方面影响。
+
+具体数量可以根据 JAVA 进程可以访问的最大内存（32位系统上一般2G）、堆内存、线程的 Stack 内存来估算。
+
+    (MaxProcessMemory - JVMMemory – ReservedOsMemory) / (ThreadStackSize) = Number of threads
+
+- MaxProcessMemory : 进程的最大寻址空间
+- JVMMemory : JVM 内存（可以理解为堆内存）
+- ReservedOsMemory : 保留的操作系统内存，如 Native heap，JNI 之类，一般100多M
+- ThreadStackSize : 线程栈的大小，JVM 启动时由Xss指定
+
 ## 参考链接
 [深入理解JVM（1） : Java内存区域划分](http://www.jianshu.com/p/7ebbe102c1ae "简书")
 
