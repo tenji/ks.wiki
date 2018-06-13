@@ -135,3 +135,12 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 查询用户所属组
 
         $ groups [username]
+
+## 十、散列
+- md5
+
+        $ echo -n [text] | md5sum
+
+- sha256
+
+        $ echo -n [text] | sha256sum
