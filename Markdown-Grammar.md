@@ -9,6 +9,7 @@ Markdown 语法说明
     *   [段落和换行](#段落和换行)
     *   [标题](#标题)
     *   [区块引用](#区块引用)
+    *   [代码](#代码)
     *   [列表](#列表)
     *   [分隔线](#分隔线)
 *   [区段元素](#区段元素)
@@ -153,7 +154,39 @@ Markdown 也允许你偷懒只在整个段落的第一行最前面加上 `>` ：
 
 任何像样的文本编辑器都能轻松地建立 email 型的引用。例如在 BBEdit 中，你可以选取文字后然后从选单中选择*增加引用阶层*。
 
-<h2 id="列表">2.4 列表</h2>
+<h2 id="代码">2.4 代码</h2>
+
+代码分为`行内代码`和`代码块`。
+
+- 行内代码使用 \`代码\` 标识，可嵌入文字中
+- 代码块使用4个空格或 ``` 标识
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\```
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;这里是代码
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\```
+
+- 代码语法高亮在 ``` 后面加上`空格`和语言名称即可
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\``` 语言
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//注意语言前面有空格
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;这里是代码
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\```
+
+例如：
+``` java
+// 注意java前面有空格
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+}
+```
+
+<h2 id="列表">2.5 列表</h2>
 
 Markdown 支持有序列表和无序列表。
 
@@ -293,7 +326,7 @@ Markdown 支持有序列表和无序列表。
 
     1986\. What a great season.
 
-<h2 id="分隔线">2.5 分隔线</h2>
+<h2 id="分隔线">2.6 分隔线</h2>
 
 你可以在一行中用三个以上的星号、减号、底线来建立一个分隔线，行内不能有其他东西。你也可以在星号或是减号中间插入空格。下面每种写法都可以建立分隔线：
 
