@@ -8,7 +8,10 @@
 - RES 常驻集大小：当前驻留在`RAM`中的`pages`数量。 在几乎所有情况下，这是你说“太大”时应该使用的唯一数字。但它仍然不是一个很好的数字，特别是在谈论 JAVA 时。
 - SHR 与其他进程共享的常驻内存量。对于 JAVA 进程，这通常仅限于共享库和内存映射 JAR 文件。在这个例子中，我只有一个 JAVA 进程在运行，所以我怀疑这个 7k 是由 OS 使用的库的结果。
 - SWAP 默认情况下未打开，并且未在此处显示。 它指示当前驻留在磁盘上的虚拟内存量，无论它是否实际位于交换空间中。 操作系统非常适合将活动页面保存在RAM中，交换的唯一方法是（1）购买更多的内存，或（2）减少进程数量，因此最好忽略这个数字。
+
+Windows 任务管理器稍微复杂一点。 在 Windows XP 下，任务管理器有`内存使用`和`虚拟内存大小`这两列，但官方文档没有提及它们的含义。Windows Vista 和 Windows 7 的任务管理器中增加了更多的列，并且这些列的含义都有相关的[文档](http://windows.microsoft.com/en-US/windows7/see-details-about-your-computers-performance-using-task-manager)说明。其中，`工作集`数据是最有用的，它大致对应于 Linux 上`RES`和`SHR`的总和。
 ## Understanding the Virtual Memory Map
+
 
 ## When is Virtual Memory Size Important?
 
