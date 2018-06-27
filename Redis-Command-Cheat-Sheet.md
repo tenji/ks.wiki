@@ -4,6 +4,7 @@
     *   [type](#type)
     *   [del](#del)
 *   [String](#String)
+    *   [get](#get)
 *   [Hash](#Hash)
     *   [HSET](#HSET)
     *   [HDEL](#HDEL)
@@ -57,6 +58,11 @@ Here are the commands to retrieve key value:
 `redis> DEL weather`
 
 <h2 id="String">String（字符串）</h2>
+
+<h4 id="get">GET Key</h4>
+返回 key 所关联的字符串值。如果 key 不存在那么返回特殊值 nil。假如 key 储存的值不是字符串类型，返回一个错误，因为 GET 只能用于处理字符串值。
+
+`redis> GET db`
 
 <h2 id="Hash">Hash（哈希表）</h2>
 
