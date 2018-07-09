@@ -201,7 +201,7 @@ Systemd 默认从目录`/etc/systemd/system/`读取配置文件。但是，里�
 
 传统的`init`启动模式里面，有 RunLevel 的概念，跟 Target 的作用很类似。不同的是，RunLevel 是互斥的，不可能多个 RunLevel 同时启动，但是多个 Target 可以同时启动。
 ## 七、PrivateTmp属性
-只要使用 Systemd 管理启动的进程，其子进程都会有`PrivateTmp`这么一个属性，用于设置是否使用私有的 tmp 目录。
+只要使用 Systemd 管理启动的进程，其子进程都会有`PrivateTmp`这么一个属性，用于设置是否使用私有的 tmp 目录。配置文件路径为`/lib/systemd/system/***.service`
 
     [Unit]
     Description=Monitor service
