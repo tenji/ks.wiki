@@ -6,7 +6,7 @@
 
 ## 阻塞锁
 
-## 可冲入锁
+## 可重入锁
 
 ## 参考链接
 [Java锁的种类以及辨析](http://ifeve.com/java_lock_see/)
