@@ -42,7 +42,13 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
         $ tar -xjvf foldername.tar.bz2
 
 #### 3.2. zip
+- 打包 foldername 目录，命名为 foldername.zip
+
+        $ zip -r -q foldername.zip foldername/
 #### 3.3. unzip
+- 将 foldername.zip 文件解压
+
+        $ unzip foldername.zip
 ## 四、路由
 ## 五、抓包
 #### 5.1. tcpdump
