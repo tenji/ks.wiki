@@ -41,6 +41,8 @@ Keep Updating...
 `$ git log -n 1 -p`
 - 显示暂存区和工作区的差异  
 `$ git diff`
+- 显示暂存区和工作区单个文件的差异
+`$ git diff [file]`
 ## 分支
 - 列出本地所有分支  
 `$ git branch`
