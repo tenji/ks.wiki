@@ -56,10 +56,12 @@ Keep Updating...
 `$ git checkout -b [branch-name]`
 - 新建一个分支，与指定的远程分支建立追踪关系  
 `$ git branch --track [branch-name] [remote-branch]`
-- 删除分支  
+- 删除本地分支  
 `$ git branch -d [branch-name]`
-- 强制删除分支  
+- 强制本地删除分支  
 `$ git branch -D [branch-name]`
+- 删除远程分支  
+`$ git push origin --delete [branch-name]`
 - 新增远程仓库  
 `git remote add [branch-name] [branch-url]`
 ## 标签
