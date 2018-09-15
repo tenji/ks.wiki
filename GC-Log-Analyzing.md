@@ -1,15 +1,15 @@
 # GC日志分析
 始终在生产环境开启GC日志是一个很好的实践，因为它不会对Weblogic服务器或其他应用程序服务器的性能造成任何资源开销或任何副作用。GC日志有助于我们排查现网问题，除此之外，它还有助于我们根据垃圾收集的统计信息来确定是否有优化的空间。
-## Minor GC vs Major GC vs Full GC
+## 一、Minor GC vs Major GC vs Full GC
 ![](https://github.com/tenji/ks/blob/master/wiki/jvm/jvm%20memory%20model/minor-gc-major-gc-full-gc.jpg)
-### Minor GC
+### 1.1 Minor GC
 从 Young space（包括 Eden 和 Survivor spaces）收集垃圾称为 **Minor GC**。
-### Major GC vs Full GC
+### 1.2 Major GC vs Full GC
 - **Major GC** 只清理 Tenured space.
 - **Full GC** 清理整个堆内存 – 包括 Young 和 Tenured spaces.
-## GC日志输出配置
+## 二、GC日志输出配置
     -Xloggc:D:/gcLogs/GCLogs.log -XX:+PrintGCDetails -XX:+PrintGCTimeStamps
-## GC日志解析
+## 三、GC日志解析
     4.636: [GC [PSYoungGen: 230400K->19135K(268800K)] 230400K->19135K(2058752K), 0.0635710 secs] [Times: user=0.08 sys=0.01, real=0.06 secs]
     7.302: [GC [PSYoungGen: 249535K->38396K(268800K)] 249535K->51158K(2058752K), 0.0777300 secs] [Times: user=0.21 sys=0.04, real=0.07 secs]
     7.521: [GC [PSYoungGen: 49735K->38388K(268800K)] 62496K->51933K(2058752K), 0.0741680 secs] [Times: user=0.15 sys=0.04, real=0.07 secs]
@@ -31,7 +31,7 @@ Point-3). Meaning of the [GC [PSYoungGen: 230400K->19135K(268800K)]   line is ar
 
 Point-4). Same thing we can see for Full Garbage collection as well….How effective the Garbage collection was…[Full GC (System) [PSYoungGen: 38388K->0K(268800K)] [PSOldGen: 13545K->51794K(1789952K)]  Here it says that around
 [(old)1789952K +  young (268800K) ]  memory space means  OldGeneration is consuming 1.75GB space and Young Generation is consuming around 255 MB space  So it means total Heap size is around 2GB.
-## garbagecat工具分析
+## 四、garbagecat工具分析
 1. 下载garbagecat-1.0.0.jar文件，[下载链接](https://github.com/mgm3746/garbagecat)
 
 2. 执行以下命令，生成日志分析结果  
