@@ -50,6 +50,35 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 
         $ unzip foldername.zip
 ## 四、路由
+#### 4.1 route
+- 查看路由列表（-n, --numeric）
+
+        $ route -n
+
+- 添加默认网关
+
+        $ route add default gw 10.0.0.254
+
+- 添加网络路由
+
+        $ route add –net 192.168.1.11 netmask 255.255.255.0 eth0
+        $ route add –net 192.168.1.11 netmask 255.255.255.0 gw 192.168.1.1
+        $ route add –net 192.168.1.0/24 eth1
+
+- 添加主机路由
+
+        $ route add –host 192.168.1.12 gw 192.168.1.1
+
+- 删除默认网关
+
+        $ route del default gw 10.0.0.254
+
+- 删除网关
+
+        $ route del –net 192.168.1.11 netmask 255.255.255.0
+
+注意：以上为添加临时路由的方法，若要添加永久路路由，需要修改配置文件。
+#### 4.2 traceroute
 ## 五、抓包
 #### 5.1. tcpdump
 - 监听来自eth0适配卡且通信协议为port 22，来源主机为192.168.1.100的数据包资料
