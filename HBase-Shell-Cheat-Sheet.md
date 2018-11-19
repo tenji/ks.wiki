@@ -80,6 +80,10 @@ RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀的数据
 - 删除表中所有数据  
 `# 具体过程：disable table -> drop table -> create table`  
 `$ hbase(main)> truncate 'stream'`
+### 修改数据
+- 修改行中某列  
+`# 语法：put 'table name', 'row', 'column family:column name', 'new value'`  
+`$ hbase(main)> put 'stream', 'rowkey001', 'f1:col1', 'newValue'`
 ## 权限管理
 ## 配置管理
 ## 参考链接
