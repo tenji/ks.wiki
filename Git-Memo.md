@@ -1,0 +1,37 @@
+# Git 备忘录
+
+## 一、代理设置
+### 1.1 修改全局代理设置
+```console
+git config --global http.proxy http://127.0.0.1:1080
+git config --global https.proxy http://127.0.0.1:1080
+```
+
+### 1.2 修改当前项目代理设置
+```console
+git config http.proxy http://127.0.0.1:1080
+git config https.proxy http://127.0.0.1:1080
+```
+## 二、修改提交作者和邮箱
+### 1. 只最近一次提交
+如果只需要最近一次提交，那么很简单直接使用`git commit --amend`就可以搞定：
+```console
+git commit --amend --author="NewAuthor <NewEmail@address.com>"
+```
+### 2. 修改多次提交
+如果是多个修改，那么就需要使用到`git filter-branch`这个工具来做批量修改
+
+待补充。。。
+## 三、修改注解模板
+### 1. 设置当前全局注释模板
+```console
+git config --globla commit.template [template_file_path]
+```
+### 2. 修改当前项目注释模板
+```console
+git config commit.template [模板文件名]
+```
+### 3. 查询当前项目注释模板
+```console
+git config commit.template
+```
