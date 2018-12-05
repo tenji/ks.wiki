@@ -1,28 +1,34 @@
 # Linux常用命令
 ## 一、磁盘
 - 查看当前目录下所有文件和目录大小（-s, --summarize; -h, --human-readable）
-
-        $ du -sh *
+    ```console    
+    du -sh *
+    ```
 - 查看磁盘挂载信息（-l, --local; -h, --human-readable; -T, --print-type）
-
-        $ df -lhT
+    ```console
+    df -lhT
+    ```
 ## 二、搜索
 #### 2.1. find
 find命令的作用是在目录中根据*文件名*搜索文件。
 - 查找当前目录下的所有文件名中包含Clock文件
-
-        $ find . -name "*Clock*"
+    ```console
+    find . -name "*Clock*"
+    ```
 #### 2.2. grep
 grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 查找当前目录下的所有文件中包含Clock字符串的文件，不查找子目录
-
-        $ grep "Clock" *
+    ```console
+    grep "Clock" *
+    ```
 - 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录
-
-        $ grep -r "Clock" *
+    ```console
+    grep -r "Clock" *
+    ```
 - 查找当前目录下的所有文件中包含Clock字符串的文件，查找子目录，并显示行号
-
-        $ grep -nr "Clock" *
+    ```console
+    grep -nr "Clock" *
+    ```
 ## 三、压缩
 #### 3.1. tar
 - 打包 foldername 目录，命名为 foldername.tar
@@ -115,16 +121,18 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
         $ service iptables save
 ## 七、进程
 - 查看进程启动时间
-
-        $ ps -p [PID] -o lstart
+    ```console
+    ps -p [PID] -o lstart
+    ```
 - 查看系统里运行的JAVA线程（-L, Show threads, possibly with LWP and NLWP columns），以及线程数量
-
-        $ ps -eLf | grep java
-        $ ps -eLf | grep java | wc
-
+    ```console
+    ps -eLf | grep java
+    ps -eLf | grep java | wc
+    ```
 - 查看进程的内存映射关系（-x，extended，show details）
-
-        $ pmap -x [pid]
+    ```console
+    pmap -x [pid]
+    ```
 ## 八、目录与文件
 - 查看目录或文件被用户占用情况（-u, --user; -v, --verbose）
 
@@ -173,9 +181,21 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 
 ## 十、散列
 - md5
-
-        $ echo -n [text] | md5sum
-
+    ```console
+    $ echo -n [text] | md5sum
+    ```
 - sha256
+    ```console
+    $ echo -n [text] | sha256sum
+    ```
+## 十一、定时任务
+#### 11.1 crontab
+- 列出`crontab`文件
+    ```console
+    crontab -l
+    ```
 
-        $ echo -n [text] | sha256sum
+- 编辑`crontab`文件
+    ```console
+    crontab -e
+    ```
