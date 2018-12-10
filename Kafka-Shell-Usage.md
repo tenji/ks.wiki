@@ -32,9 +32,12 @@
 ## 消费
 - 控制台消费`Topic`的数据
     ```console
-    bin/kafka-console-consumer.sh  --zookeeper node01:2181  --topic t_cdr --from-beginning
+    bin/kafka-console-consumer.sh --zookeeper node01:2181 --topic t_cdr --from-beginning
     ```
-
+新版本的 Kafka 直接指定 Broker List 来消费：
+```console
+bin/kafka-console-consumer.sh --bootstrap-server node01:9092 --topic t_cdr --from-beginning
+```
 ## ZK启动停止
 - 启动ZK
     ```console
