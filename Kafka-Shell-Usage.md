@@ -9,8 +9,11 @@
 ## 删除
 - 删除`Topic`，慎用，只会删除zookeeper中的元数据，消息文件须手动删除
     ```console
-    bin/kafka-run-class.sh kafka.admin.DeleteTopicCommand --zookeeper node01:2181 --topic t_cdr
+    bin/kafka-topics.sh --zookeeper node01:2181 --delete --topic t_cdr
     ```
+
+执行完上方命令之后，如果没有配置`delete.topic.enable=true`则此时`Topic`的状态为：`- marked for deletion`
+
 
 ## 查询
 - 查询所有`Topic`列表
