@@ -8,4 +8,4 @@
 2. 替换当前行所有 vivian 为 sky 
 ```console
 :s/vivian/sky/g
-``
+```
