@@ -1,21 +1,40 @@
 # Kafka 命令行使用
-## 创建
+## 一、创建
 - 创建`Topic`
     ```console
     bin/kafka-topics.sh --zookeeper node01:2181 --create --topic t_cdr --partitions 30  --replication-factor 2
     ```
 
     注： partitions 指定 topic 分区数，replication-factor 指定 topic 每个分区的副本数
-## 删除
+## 二、删除
 - 删除`Topic`，慎用，只会删除zookeeper中的元数据，消息文件须手动删除
     ```console
     bin/kafka-topics.sh --zookeeper node01:2181 --delete --topic t_cdr
     ```
 
+### 2.1 彻底删除Topic的方法
+
+1. 删除`ZK`信息
+
 执行完上方命令之后，如果没有配置`delete.topic.enable=true`则此时`Topic`的状态为：`- marked for deletion`
 
+在没有配置`delete.topic.enable=true`的情况下，如果要彻底删除`Topic`，需要到`ZK`中删除中手动删除`Topic`相关信息。
 
-## 查询
+```console
+rmr /kafka/brokers/topics/topic_name
+
+# 1. rmr 后面对应的就是kafka在zookeeper中的路径
+# 2. topic_name 为要删除的topic名称
+```
+
+2. 删除本地磁盘上的数据文件
+从`ZK`中删除`Topic`相关信息之后，其实本地磁盘当中的数据还是存在的，我们需要找到并删除它。
+```console
+rm -rf /data/kafka/topic_name*
+
+# 1. 这个目录就是配置文件中指定的kafka数据存储路径
+```
+## 三、查询
 - 查询所有`Topic`列表
     ```console
     bin/kafka-topics.sh --zookeeper node01:2181 --list
@@ -26,13 +45,13 @@
     bin/kafka-topics.sh --zookeeper node01:2181 --describe --topic t_cdr
     ```
 
-## 生产
+## 四、生产
 - 控制台向`Topic`生产数据（注意：生产数据时使用的是`broker`的端口）
     ```console
     bin/kafka-console-producer.sh --broker-list node01:9092 --topic t_cdr
     ```
 
-## 消费
+## 五、消费
 - 控制台消费`Topic`的数据
     ```console
     bin/kafka-console-consumer.sh --zookeeper node01:2181 --topic t_cdr --from-beginning
@@ -41,7 +60,7 @@
 ```console
 bin/kafka-console-consumer.sh --bootstrap-server node01:9092 --topic t_cdr --from-beginning
 ```
-## ZK启动停止
+## 六、ZK启动停止
 - 启动ZK
     ```console
     nohup bin/zookeeper-server-start.sh config/zookeeper.properties >> logs/zookeeper.log &
@@ -52,7 +71,7 @@ bin/kafka-console-consumer.sh --bootstrap-server node01:9092 --topic t_cdr --fro
     bin/zookeeper-server-stop.sh
     ```
 
-## Kafka启动停止
+## 七、Kafka启动停止
 - 启动Kafka
     ```console
     nohup bin/kafka-server-start.sh config/server.properties &
@@ -65,3 +84,4 @@ bin/kafka-console-consumer.sh --bootstrap-server node01:9092 --topic t_cdr --fro
 
 ## 参考链接
 - [Kafka Shell基本命令](http://www.cnblogs.com/xiaodf/p/6093261.html)
+- [kafka 手动删除topic的数据](https://my.oschina.net/remainsu/blog/1571228)
