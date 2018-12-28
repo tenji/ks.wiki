@@ -34,4 +34,7 @@ The ctags command is searched for on the system PATH. It works by doing a binary
 ## [SyncedSideBar](https://github.com/TheSpyder/SyncedSideBar)
 Sublime Text plugin to sync project sidebar (folder view) with the currently active file.
 
+## [DocBlockr](https://github.com/spadgos/sublime-jsdocs)
+DocBlockr is a package for Sublime Text 2 & 3 which makes writing documentation a breeze. DocBlockr supports JavaScript (including ES6), PHP, ActionScript, Haxe, CoffeeScript, TypeScript, Java, Apex, Groovy, Objective C, C, C++ and Rust.
+
 As you switch tabs Sublime highlights only files in folders that are already expanded. This plugin makes that work for all files. It accomplishes this through use of the "reveal in side bar" command from the default context menu.
