@@ -20,15 +20,18 @@ Kafka 要进行资源协调，第一件需要知道的事情就是各个 Broker 
 
 Controller 的存在，可以很容易完成上面的 b 和 c 步骤，但 a 步骤不行，如果 Controller 挂掉，则这些信息会不可用。Kafka 把这些信息保存在 Zookeeper 中，依靠其高可用特性来保证这些信息的高可用。
 
-## 二、Topic 删除完整流程
-## 如果 Zookeeper 挂了会怎样
+## 二、Topic 创建删除完整流程
+### 2.1 Topic 创建流程
+
+### 2.2 Topic 删除流程
+## 三、如果 Zookeeper 挂了会怎样
 每个 Broker 有一个`metaDataCache`，缓存有 Topic 和 Partition 的基本信息，可以正常的生产和消费信息，但不能进行 Topic 的创建、调整和删除等操作。
 
 此外，Broker 会不断重试连接。
-## 如果删掉了 Zookeeper 的节点会怎样
+## 四、如果删掉了 Zookeeper 的节点会怎样
 
-## Zookeeper 用量估计
-## Zookeeper 路径的创建与监听表
+## 五、Zookeeper 用量估计
+## 六、Zookeeper 路径的创建与监听表
 |路径|创建者|监听者|类型|
 |-----------------------|--------------------------------------------------|------------------------------------|-------|
 |/controller            |各个broker竞争创建                                 |所有broker全程监控data change        |临时   |
