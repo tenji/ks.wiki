@@ -5,12 +5,18 @@
 ```console
 git config --global http.proxy http://127.0.0.1:1080
 git config --global https.proxy http://127.0.0.1:1080
+
+git config --global --unset http.proxy
+git config --global --unset https.proxy
 ```
 
 ### 1.2 修改当前项目代理设置
 ```console
 git config http.proxy http://127.0.0.1:1080
 git config https.proxy http://127.0.0.1:1080
+
+git config --unset http.proxy
+git config --unset https.proxy
 ```
 ## 二、修改提交作者和邮箱
 ### 1. 只最近一次提交
