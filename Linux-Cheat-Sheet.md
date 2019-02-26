@@ -55,6 +55,10 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 将 foldername.zip 文件解压
 
         $ unzip foldername.zip
+#### 3.4. rpm2cpio && cpio
+- 将 rpmfile.rpm 文件解压（-i, --extract; -d, --make-directories; -m, --preserve-modification-time, -v, --verbose）
+
+        $ rpm2cpio rpmfile.rpm | cpio -idmv
 ## 四、路由
 #### 4.1 route
 - 查看路由列表（-n, --numeric）
