@@ -58,6 +58,8 @@ Keep Updating...
 `$ git checkout -b [branch-name]`
 - 新建一个分支，与指定的远程分支建立追踪关系  
 `$ git branch --track [branch-name] [remote-branch]`
+- 新建一个分支，与指定的commit点建立追踪关系  
+`$ git branch -b [branch-name] [SHA1]`
 - 删除本地分支  
 `$ git branch -d [branch-name]`
 - 强制本地删除分支  
