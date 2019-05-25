@@ -45,6 +45,8 @@ Keep Updating...
 `$ git diff [file]`
 - 显示暂存区中文件的修改  
 - `$ git diff -staged`
+- 查看某个commit点的文件修改记录  
+- `$ git show [commit]`
 ## 分支
 - 列出本地所有分支  
 `$ git branch`
