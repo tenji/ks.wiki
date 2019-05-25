@@ -232,6 +232,14 @@ Systemd 默认从目录`/etc/systemd/system/`读取配置文件。但是，里�
 ### 7.2. PrivateTmp 可能引发的问题
 如果`PrivateTmp`这个属性设置为`true`的话，该进程的`/tmp`目录实际指向的是`/tmp/systemd-private-xxx/tmp`目录。这样的话，如果进程在运行中需要往`/tmp`目录写入文件，而`/tmp/systemd-private-xxx/tmp`被误删时，可能导致进程出现异常。
 
+## 八、Systemd进程守护配置样例
+### 8.1. 创建被监控脚本
+...
+### 8.2. 创建服务文件，设置init进程托管
+...
+### 8.3. 启动sysd_test
+...
+
 ## 参考链接
 - [Systemd 入门教程：命令篇](http://www.ruanyifeng.com/blog/2016/03/systemd-tutorial-commands.html)
 - [Systemd Unit文件中PrivateTmp字段详解-Jason.Zhi](https://www.cnblogs.com/lihuobao/p/5624071.html)
