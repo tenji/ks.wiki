@@ -82,3 +82,10 @@ done
 
 set -e
 ```
+
+- 读取JSON格式数据（日志文件等）中的某个字段
+```shell
+#!/bin/bash
+
+grep -Po 'receive_time[" :]+\K[^,"]+' android_log.json |awk '$1>=1558944000000 && $1 <=1558947600000' |wc -l
+```
