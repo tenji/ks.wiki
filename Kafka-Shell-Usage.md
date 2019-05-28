@@ -56,10 +56,14 @@ rm -rf /data/kafka/topic_name*
     ```console
     bin/kafka-console-consumer.sh --zookeeper node01:2181 --topic t_cdr --from-beginning
     ```
-新版本的 Kafka 直接指定 Broker List 来消费：
-```console
-bin/kafka-console-consumer.sh --bootstrap-server node01:9092 --topic t_cdr --from-beginning
-```
+- 新版本的 Kafka 直接指定 Broker List 来消费
+    ```console
+    bin/kafka-console-consumer.sh --bootstrap-server node01:9092 --topic t_cdr --from-beginning
+    ```
+- 查询 Consumer Group 信息
+    ```console
+    bin/kafka-consumer-groups.sh --new-consumer --bootstrap-server node01:9092 --describe --group group_id
+    ```
 ## 六、ZK启动停止
 - 启动ZK
     ```console
