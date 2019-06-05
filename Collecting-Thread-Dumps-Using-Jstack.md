@@ -84,7 +84,7 @@ Java线程可以分为两种：
 
 <h4 id="CPU使用率过高">场景一、CPU使用率过高</h4>
 
-1、查询CPU使用率最高的线程：
+1、查询CPU使用率最高的线程：（或者`top`然后`Shift + H`）
 
     [user@linux ~]$ ps -eLo pid,lwp,stime,time,pcpu | grep [pid]
 
