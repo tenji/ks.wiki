@@ -17,6 +17,11 @@ CTRL + D
 ```
 CTRL + ALT + LEFT/RIGHT
 ```
+
+### 2.4 代码生成（Getter、Setter、Constructor）
+```
+ALT + INSERT
+```
 ## 三、搜索类
 ### 3.1 输入当前项目中的文件名，快速搜索文件
 ```
@@ -49,7 +54,12 @@ CTRL + H
 CTRL + Q
 ```
 
-### 切换代码视图
+### 4.4 查看接口实现类
+```
+CTRL + ALT + B
+```
+
+### 4.5 切换代码视图
 ```
 ALT + LEFT/RIGHT
 ```
