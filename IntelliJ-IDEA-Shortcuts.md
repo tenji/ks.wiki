@@ -22,6 +22,11 @@ CTRL + ALT + LEFT/RIGHT
 ```
 ALT + INSERT
 ```
+
+### 2.5 Complete Current Statement
+```
+ALT + SHIFT + ENTER
+```
 ## 三、搜索类
 ### 3.1 输入当前项目中的文件名，快速搜索文件
 ```
