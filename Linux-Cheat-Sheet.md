@@ -203,3 +203,20 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
     ```console
     crontab -e
     ```
+
+## 十二、时间
+#### 12.1 date
+- 查看当前时区和时间
+    ```console
+    date
+    ```
+
+- 查看UTC时间（-u, --utc）
+    ```console
+    date -u
+    ```
+
+- 修改系统时间（-s, --set）
+    ```console
+    date -s 2019-07-17 15:17:00
+    ```
