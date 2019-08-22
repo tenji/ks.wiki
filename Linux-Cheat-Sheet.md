@@ -120,6 +120,11 @@ grep命令的作用是在目录中根据*文件内容*搜索文件。
 - 添加指定规则（临时）
 
         $ iptables -I INPUT -s [source_ip] -p tcp -j ACCEPT
+        $ iptables -I INPUT -s [source_ip] -p tcp -j DROP
+- 禁止和开放端口（dport：目标端口，sport：来源端口）
+
+        $ iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+        $ iptables -A OUTPUT -p tcp --sport 22 -j ACCEPT
 - 保存规则
 
         $ service iptables save
