@@ -1,0 +1,128 @@
+# Kafka 源码编译和运行
+当前编译和运行的 Kafka 版本为 `0.10.3`，其它版本类似。
+
+## 一、安装必要软件
+### 1.1 Java 8
+```console
+C:\Users\s00313265>java -version
+java version "1.8.0_45"
+Java(TM) SE Runtime Environment (build 1.8.0_45-b15)
+Java HotSpot(TM) 64-Bit Server VM (build 25.45-b02, mixed mode)
+```
+
+### 1.2 Gradle
+```console
+C:\Users\s00313265>gradle -v
+
+------------------------------------------------------------
+Gradle 5.0
+------------------------------------------------------------
+
+Build time:   2018-11-26 11:48:43 UTC
+Revision:     7fc6e5abf2fc5fe0824aec8a0f5462664dbcd987
+
+Kotlin DSL:   1.0.4
+Kotlin:       1.3.10
+Groovy:       2.5.4
+Ant:          Apache Ant(TM) version 1.9.13 compiled on July 10 2018
+JVM:          1.8.0_45 (Oracle Corporation 25.45-b02)
+OS:           Windows 7 6.1 amd64
+```
+
+### 1.3 Scala
+```console
+C:\Users\s00313265>scala -version
+Scala code runner version 2.11.12 -- Copyright 2002-2017, LAMP/EPFL
+```
+
+### 1.4 Git
+```console
+C:\Users\s00313265>git --version
+git version 2.22.0.windows.1
+```
+
+### 1.5 IntelliJ IDEA
+
+## 二、下载源码
+1. Create a new github account, if you don’t have one already
+2. Fork Apache Kafka github project
+3. Using git, clone your forked project in your local m/c
+```console
+> git clone https://github.com/<your github id>/kafka.git
+```
+
+## 三、将工程导入 Intellij IDEA
+1. 选择菜单栏的 **File -> Open**
+2. 在打开的窗口选择对应 Gradle 项目的`build.gradle`文件，然后点击 OK
+3. 在 **Open Project** 窗口中，点击 **Open as Project**
+4. 在 **Import from Gradle** 窗口，配置你的 Gradle 项目，然后点击 OK
+
+
+导入之后会自动构建：
+
+
+如果遇到以下 Gradle 构建报错：
+```
+> You can't map a property that does not exist: propertyName=testClassesDir
+```
+
+参考 [KAFKA-7706](https://issues.apache.org/jira/browse/KAFKA-7706)，编辑 build.gradle 文件，修改`org.scoverage:gradle-scoverage`版本由 2.1.0 为 2.5.0 ：
+
+```
+classpath 'org.scoverage:gradle-scoverage:2.5.0'  
+```
+
+## 四、启动 ZooKeeper
+因为 Kafka 的需要在 Zookeeper 的基础上进行，因此在 Windows 下我们需要简单的安装一个单机版的 Zookeeper 即可，Linux 下可以通过以下命令直接启动 Zookeeper。
+```console
+> bin/zookeeper-server-start.sh config/zookeeper.properties
+```
+
+## 五、Debug/Run Kafka in IntelliJ IDEA
+1. In Intellij, click on **Run > Edit Configurations > + (i.e. Add New Configuration) > Application**
+2. Enter values as per below screen grab & save configuration.
+3. Next, click on **Run > Run “Kafka”**
+4. Intellij console will show log messages indicating that Kafka is running.
+5. Also, in terminal where Zookeeper is running, you will see logs indicating that Kafka has connected to Zookeeper.
+
+## 六、测试 Kafka
+Create a new topic named “test” with a single partition and only one replica:
+```
+> bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
+```
+
+We can now see that topic if we run the list topic command:
+```
+> bin/kafka-topics.sh --list --zookeeper localhost:2181
+test
+```
+
+Run the producer and then type a few messages into the console to send to the server.
+```
+> bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test
+This is a message
+This is another message
+```
+
+Kafka also has a command line consumer that will dump out messages to standard output.
+```
+> bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
+This is a message
+This is another message
+```
+
+**Windows 下可能的报错：**
+1. 错误1
+```
+/d/Codes/GitHub/kafka/bin/kafka-run-class.sh: line 280: C:\Program: No such file or directory
+```
+解决措施：修改`kafka-run-class.sh`文件，将`$JAVA`使用双引号包含，变成`"$JAVA"`。
+
+2. 错误2
+```
+错误: 找不到或无法加载主类 kafka.admin.TopicCommand
+```
+解决措施：修改`kafka-run-class.sh`文件，将`$CLASSPATH`使用双引号包含，变成`"$CLASSPATH"`。
+
+## 参考链接
+- [Getting started with contributing to Apache Kafka (Part 1): Build and run Kafka from source code](https://manasvigupta.github.io/getting-started-with-contributing-to-apache-kafka-part1-build-and-run-kafka-from-source-code/)
