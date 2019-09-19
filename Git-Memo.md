@@ -54,3 +54,22 @@ git config commit.template
 ```console
 git remote set-url origin [url]
 ```
+
+## 五、HTTP方式免密提交
+1. 新建文件并保存密码
+
+```console
+vim ~/.git-credentials
+```
+
+2. 添加内容
+
+```
+https://{username}:{passwd}@github.com
+```
+
+3. 添加git配置
+
+```console
+git config --global credential.helper store
+```
