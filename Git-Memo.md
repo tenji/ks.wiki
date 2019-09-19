@@ -19,25 +19,38 @@ git config --unset http.proxy
 git config --unset https.proxy
 ```
 ## 二、修改提交作者和邮箱
-### 1. 只最近一次提交
+### 2.1. 只最近一次提交
 如果只需要最近一次提交，那么很简单直接使用`git commit --amend`就可以搞定：
 ```console
 git commit --amend --author="NewAuthor <NewEmail@address.com>"
 ```
-### 2. 修改多次提交
+### 2.2. 修改多次提交
 如果是多个修改，那么就需要使用到`git filter-branch`这个工具来做批量修改
 
 待补充。。。
+
+### 2.3. 修改当前项目的作者和邮箱
+```console
+git config --global user.name "YourName"
+git config --global user.email "email@mail.com"
+```
+
 ## 三、修改注解模板
-### 1. 设置当前全局注释模板
+### 3.1. 设置当前全局注释模板
 ```console
 git config --globla commit.template [template_file_path]
 ```
-### 2. 修改当前项目注释模板
+### 3.2. 修改当前项目注释模板
 ```console
 git config commit.template [模板文件名]
 ```
-### 3. 查询当前项目注释模板
+### 3.3. 查询当前项目注释模板
 ```console
 git config commit.template
+```
+
+## 四、修改URL
+### 4.1 由`ssh`修改为`https`
+```console
+git remote set-url origin [url]
 ```
