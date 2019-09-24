@@ -51,7 +51,23 @@ git version 2.22.0.windows.1
 > git clone https://github.com/<your github id>/kafka.git
 ```
 
-## 三、将工程导入 Intellij IDEA
+## 三、编译源码
+在控制台输入以下命令：
+1. Windows：
+```console
+> cd kafka
+> gradle
+> .\gradlew.bat jar
+```
+
+2. Linux：
+```console
+> cd kafka
+> gradle
+> ./gradlew jar
+```
+
+## 四、将工程导入 Intellij IDEA
 1. 选择菜单栏的 **File -> Open**
 2. 在打开的窗口选择对应 Gradle 项目的`build.gradle`文件，然后点击 OK
 3. 在 **Open Project** 窗口中，点击 **Open as Project**
@@ -72,20 +88,28 @@ git version 2.22.0.windows.1
 classpath 'org.scoverage:gradle-scoverage:2.5.0'  
 ```
 
-## 四、启动 ZooKeeper
-因为 Kafka 的需要在 Zookeeper 的基础上进行，因此在 Windows 下我们需要简单的安装一个单机版的 Zookeeper 即可，Linux 下可以通过以下命令直接启动 Zookeeper。
+## 五、启动 ZooKeeper
+因为 Kafka 需要依赖 ZooKeeper，因此需要先运行 ZooKeeper，在控制台执行以下命令
+1. Windows：
 ```console
+> cd kafka
+> bin\windows\zookeeper-server-start.bat config/zookeeper.properties
+```
+
+2. Linux：
+```console
+> cd kafka
 > bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
 
-## 五、Debug/Run Kafka in IntelliJ IDEA
+## 六、Debug/Run Kafka in IntelliJ IDEA
 1. In Intellij, click on **Run > Edit Configurations > + (i.e. Add New Configuration) > Application**
 2. Enter values as per below screen grab & save configuration.
 3. Next, click on **Run > Run “Kafka”**
 4. Intellij console will show log messages indicating that Kafka is running.
 5. Also, in terminal where Zookeeper is running, you will see logs indicating that Kafka has connected to Zookeeper.
 
-## 六、测试 Kafka
+## 七、测试 Kafka
 Create a new topic named “test” with a single partition and only one replica:
 ```
 > bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
