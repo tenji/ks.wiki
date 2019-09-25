@@ -110,43 +110,55 @@ classpath 'org.scoverage:gradle-scoverage:2.5.0'
 5. Also, in terminal where Zookeeper is running, you will see logs indicating that Kafka has connected to Zookeeper.
 
 ## 七、测试 Kafka
-Create a new topic named “test” with a single partition and only one replica:
-```
+1. Create a new topic named “test” with a single partition and only one replica:
+```console
 > bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
 ```
 
-We can now see that topic if we run the list topic command:
+For Windows:
+```console
+> bin\windows\kafka-topics.bat --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
 ```
+
+2. We can now see that topic if we run the list topic command:
+```console
 > bin/kafka-topics.sh --list --zookeeper localhost:2181
 test
 ```
 
-Run the producer and then type a few messages into the console to send to the server.
+For Windows:
+```console
+> bin\windows\kafka-topics.bat --list --zookeeper localhost:2181
+test
 ```
+
+3. Run the producer and then type a few messages into the console to send to the server.
+```console
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test
 This is a message
 This is another message
 ```
 
-Kafka also has a command line consumer that will dump out messages to standard output.
+For Windows:
+```console
+> bin\windows\kafka-console-producer.bat --broker-list localhost:9092 --topic test
+This is a message
+This is another message
 ```
+
+4. Kafka also has a command line consumer that will dump out messages to standard output.
+```console
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 This is a message
 This is another message
 ```
 
-**Windows 下可能的报错：**
-1. 错误1
+For Windows:
+```console
+> bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic test --from-beginning
+This is a message
+This is another message
 ```
-/d/Codes/GitHub/kafka/bin/kafka-run-class.sh: line 280: C:\Program: No such file or directory
-```
-解决措施：修改`kafka-run-class.sh`文件，将`$JAVA`使用双引号包含，变成`"$JAVA"`。
-
-2. 错误2
-```
-错误: 找不到或无法加载主类 kafka.admin.TopicCommand
-```
-解决措施：修改`kafka-run-class.sh`文件，将`$CLASSPATH`使用双引号包含，变成`"$CLASSPATH"`。
 
 ## 参考链接
 - [Getting started with contributing to Apache Kafka (Part 1): Build and run Kafka from source code](https://manasvigupta.github.io/getting-started-with-contributing-to-apache-kafka-part1-build-and-run-kafka-from-source-code/)
