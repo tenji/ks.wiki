@@ -105,6 +105,7 @@ classpath 'org.scoverage:gradle-scoverage:2.5.0'
 ## 六、Debug/Run Kafka in IntelliJ IDEA
 1. In Intellij, click on **Run > Edit Configurations > + (i.e. Add New Configuration) > Application**
 2. Enter values as per below screen grab & save configuration.
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributed%20mq/kafka/intellij_run_config.png)
 3. Next, click on **Run > Run “Kafka”**
 4. Intellij console will show log messages indicating that Kafka is running.
 5. Also, in terminal where Zookeeper is running, you will see logs indicating that Kafka has connected to Zookeeper.
