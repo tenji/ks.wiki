@@ -228,7 +228,7 @@ grep命令的作用是在目录中根据`文件内容`搜索文件。
     ```
 
 ## 十二、时间
-#### 12.1 date
+#### 12.1. date
 - 查看当前时区和时间
     ```console
     date
@@ -242,4 +242,19 @@ grep命令的作用是在目录中根据`文件内容`搜索文件。
 - 修改系统时间（-s, --set）
     ```console
     date -s 2019-07-17 15:17:00
+    ```
+
+## 十三、替换
+#### 13.1. sed
+- 替换每行第一个匹配的关键字
+    ```console
+    sed "s/source/target/"
+    ```
+- 替换每行所有匹配的关键字
+    ```console
+    sed "s/source/target/g"
+    ```
+- 替换每行所有匹配的关键字，并且在文件中替换（-i，--in-place，edit files in place）
+    ```console
+    sed -i "s/source/target/g"
     ```
