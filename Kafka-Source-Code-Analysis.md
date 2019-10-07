@@ -1,0 +1,20 @@
+# Kafka 源码解析
+
+## 一、Client
+
+### 1.1. Kafka Producer
+
+### 1.2. Kafka Consumer
+
+## 二、Server
+
+### 2.1. GroupCoordinator
+
+### 2.2. Controller
+1. Controller 选举及服务启动流程
+2. 副本状态机与分区状态机
+3. Partition 副本迁移实现
+4. Topic 的新建/扩容/删除
+5. Broker 上线下线
+6. Controller 发送模型
+7. LeaderAndIsr 请求的处理
