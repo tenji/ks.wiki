@@ -20,3 +20,6 @@
 5. Broker 上线下线
 6. Controller 发送模型
 7. LeaderAndIsr 请求的处理
+
+## 三、其它
+### 3.1. Exactly Once Delivery and Transactional Messaging
