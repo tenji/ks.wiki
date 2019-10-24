@@ -1,10 +1,12 @@
 # Git常用命令
 Keep Updating...
+
 ## 专业术语
 > - Workspace：工作区
 > - Index/Stage：暂存区
 > - Repository：仓库区（本地仓库）
 > - Remote：远程仓库
+
 ## 新建仓库
 - 在当前目录新建一个Git代码库  
 `$ git init`
@@ -25,11 +27,13 @@ Keep Updating...
 `$ git checkout -- [file] ...`
 - 丢弃工作区修改的所有文件  
 `$ git checkout -- .`
+
 ## 代码提交
 - 提交暂存区到仓库区  
 `$ git commit -m [message]`
 - 提交暂存区的指定文件到仓库区  
 `$ git commit [file1] [file2] ... -m [message]`
+
 ## 状态及日志
 - 显示有变更的文件  
 `$ git status`
@@ -47,6 +51,7 @@ Keep Updating...
 - `$ git diff -staged`
 - 查看某个commit点的文件修改记录  
 - `$ git show [commit]`
+
 ## 分支
 - 列出本地所有分支  
 `$ git branch`
@@ -70,6 +75,7 @@ Keep Updating...
 `$ git push origin --delete [branch-name]`
 - 新增远程仓库  
 `git remote add [branch-name] [branch-url]`
+
 ## 标签
 - 列出所有tag  
 `$ git tag`
@@ -83,21 +89,41 @@ Keep Updating...
 `$ git push [remote] [tag]`
 - 新建一个分支，指向某个tag  
 `$ git checkout -b [branch] [tag]`
+
 ## 远程同步
-- 下载远程仓库的所有变动  
-`$ git fetch [remote]`
-- 显示所有远程仓库  
-`$ git remote -v`
-- 下载远程仓库的所有变动  
-`$ git fetch [remote]`
-- 取回远程仓库的变化，并与本地分支合并  
-`$ git pull [remote] [branch]`
-- 取回远程仓库的变化，并与本地分支rebase  
-`git pull --rebase [remote] [branch]`
-- 上传本地指定分支到远程仓库  
-`$ git push [remote] [branch]`
-- 强行推送当前分支到远程仓库，即使有冲突  
-`$ git push [remote] --force`
+- 下载远程仓库的所有变动
+```console
+> git fetch [remote]
+```
+- 显示所有远程仓库
+```console
+> git remote -v
+```
+- 下载远程仓库的所有变动
+```console
+> git fetch [remote]
+```
+- 取回远程仓库的变化，并与本地分支合并
+```console
+> git pull [remote] [branch]
+```
+- 取回远程仓库的变化，并与本地分支rebase
+```console
+> git pull --rebase [remote] [branch]
+```
+- 上传本地指定分支到远程仓库
+```console
+> git push [remote] [branch]
+```
+- 强行推送当前分支到远程仓库，即使有冲突
+```console
+> git push [remote] --force
+```
+- 拉取更新远程分支列表
+```console
+> git remote update [remote] --prune
+```
+
 ## 撤销
 - 重置暂存区与工作区，与上一次commit保持一致  
 `$ git reset --hard`
@@ -119,6 +145,7 @@ Keep Updating...
 `$ git stash drop [--index] [<stash>]`
 - 删除所有存储的进度  
 `$ git stash clear`
+
 ## 代理设置
 - 设置当前分支HTTP代理  
 `$ git config http.proxy http://127.0.0.1:3128`
@@ -130,10 +157,12 @@ Keep Updating...
 `$ git config --global https.proxy https://127.0.0.1:3128`
 - 忽略SSL证书错误  
 `$ git config --global https.proxy https://127.0.0.1:3128`
+
 ## 其它
 - 设置当前分支代码提交模板  
 `$ git config [template-file-path]`
 - 设置全局代码提交模板  
 `$ git config --config [template-file-path]`
+
 ## 参考链接
 - [Git常用命令](http://www.ruanyifeng.com/blog/2015/12/git-cheat-sheet.html)
