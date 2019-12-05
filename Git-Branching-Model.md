@@ -1,11 +1,23 @@
 # GIT分支管理模型
+在这篇文章中，我介绍了大约一年前我为我的一些项目（在工作中和在私人项目中）引入的开发模型，事实证明该模型非常成功。 我一直想写点关于这个模型的东西，但是直到现在，我还没有真正找到时间进行彻底的写作。我不会谈论任何项目的详细信息，而只会谈论分支策略和发布管理。
+
+![Git Model](https://github.com/tenji/ks/blob/master/wiki/version%20control/git%20branching%20model/git-model%402x.png)
 ## 一、为什么选择 Git
 ## 二、分散但集中
-Waiting for Editing...
+我们正在使用并且适合这个分支模型的仓库有一个“真实”的中央仓库。请注意，此仓库仅被视为中央仓库（由于 Git 是`DVCS`，因此在技术层面上没有中央仓库的概念）。我们将此仓库称为`origin`，因为所有 Git 用户都熟悉该名称。
+
+![](https://github.com/tenji/ks/blob/master/wiki/version%20control/git%20branching%20model/centr-decentr%402x.png)
+
+每个开发人员都拉取并推送到`origin`仓库。但是，除了集中的推拉关系之外，每个开发人员还可以从其他同伴那里拉取变更以组成子团队。例如，在将进行中的工作过早地推送到`origin`仓库之前，与两个或多个开发人员一起使用一项重要的新功能可能会很有用。在上图中，有 Alice 和 Bob，Alice和 David 以及 Clair 和 David 的子团队。
+
+从技术上讲，这仅意味着 Alice 定义了一个名为`bob`的 Git 远程仓库，该遥控器指向 Bob 的仓库，反之亦然。
+
 ## 三、主要分支（The main branches）
 从根本上说，开发模型的灵感来自于现有模型。中央存储库包含两个主要永久分支：
 - master
 - develop
+
+![](https://github.com/tenji/ks/blob/master/wiki/version%20control/git%20branching%20model/main-branches%402x.png)
 
 每个 Git 用户都应该熟悉`origin`的`master`分支。 与`master`分支平行，存在另一个分支称为`develop`。
 
@@ -39,6 +51,8 @@ Waiting for Editing...
 分支命名规则
 > 除了`master`, `develop`, `release-*`, `hotfix-*`之外都可以
 
+![feature branch](https://github.com/tenji/ks/blob/master/wiki/version%20control/git%20branching%20model/fb%402x.png)
+
 #### 4.1.1 创建新的 feature branch
 在开始开发新的特性时，从`develop`分支生成特性分支。
 
@@ -62,6 +76,8 @@ $ git push origin develop
 ```
 
 `--no-ff`标志可以让合并始终创建一个新的提交对象，即使合并可以通过 fast-forward 来执行。这样可以避免丢失有关要素分支历史存在的信息，并将所有添加了要素的提交分组在一起。 比较：
+
+![merge without ff](https://github.com/tenji/ks/blob/master/wiki/version%20control/git%20branching%20model/merge-without-ff%402x.png)
 
 在后一种情况下，无法从 Git 历史记录中看到哪些提交对象一起实现了某个特性，这样的话你将不得不手动读取所有日志消息。在后一种情况下，回滚整个功能（即一组提交）也很头疼，而如果使用`--no-ff`标志则很容易做到。
 
@@ -142,6 +158,8 @@ Deleted branch release-1.2 (was ff452fe).
 分支命名规则
 > hotfix-*
 
+![hotfix branch](https://github.com/tenji/ks/blob/master/wiki/version%20control/git%20branching%20model/hotfix-branches%402x.png)
+
 `hotfix`分支与`release`分支非常相似，尽管它们是计划外的，但它们的目的也是为了发布新的生产版本。它们源于必须对不期望的实时生产版本立即采取行动。当必须立即解决生产版本中的严重错误时，可以从标记生产版本的`master`分支上的相应标记中拉出一个`hotfix`分支。
 
 拉取`hotfix`分支的本质是团队成员的工作（在`develop`分支）可以继续，而另一个人正在准备快速的修复生产环境的问题。
@@ -200,5 +218,5 @@ Deleted branch hotfix-1.2.1 (was abbe5d6).
 
 ## 五、总结
 Waiting for Editing...
-## 参考链接
+## 原文链接
 [A successful Git branching model](http://nvie.com/posts/a-successful-git-branching-model/)
