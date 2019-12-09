@@ -97,3 +97,13 @@ set -e
 
 grep -Po 'receive_time[" :]+\K[^,"]+' android_log.json |awk '$1>=1558944000000 && $1 <=1558947600000' |wc -l
 ```
+
+- 判断字符是否符合指定正则表达式
+```shell
+#!/bin/bash
+
+if ! [[ $target_release_version =~ ^[0-9]{1}\.[0-9]{1}\.[0-9]{1}$ ]]; then
+  echo 'Unavailable release version, use version like 2.0.0' >&2
+  exit 1
+fi
+```
