@@ -107,3 +107,15 @@ if ! [[ $target_release_version =~ ^[0-9]{1}\.[0-9]{1}\.[0-9]{1}$ ]]; then
   exit 1
 fi
 ```
+- 读取XML文件的属性值
+比如读取一下的`version`值：
+```
+<version>0.0.1-SNAPSHOT</version>
+```
+
+```shell
+#!/bin/bash
+
+version=`awk '/<version>/,/<version>/ {print $0}' pom.xml | awk -v FS="<version>" -v OFS=" " '{print $2}' | awk -v FS="</version>" -v OFS=" " '{print $1}' | head -n 1`
+echo "The version is: $version"
+```
