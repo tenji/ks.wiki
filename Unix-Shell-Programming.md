@@ -76,6 +76,14 @@ do
 done
 ```
 
+可以结合一下语句来判断参数：
+```shell
+if [ ! -n "$1" ] ;then
+    echo "Usage: install.sh -p [LOGSTASH_PATH]"
+    exit 1
+fi
+```
+
 - 脚本出错自动退出运行
 ```shell
 #!/bin/bash
