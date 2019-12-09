@@ -208,7 +208,7 @@ Merge made by recursive.
 (Summary of changes)
 ```
 
-该规则的一个例外是，当当前存在`release`分支时，需要将 hotfix 更改合并到该`release`分支中，而不是`develop`分支。在`release`分支完成后，将 hotfix 的修改合并到`release`分支中最终将导致该修改也会合并到`develop`分支中。（如果`develop`分支也需要立刻修复该错误，而不能等待`release`分支完成，则现在也可以安全地将 hotfix 的修改合并到`develop`分支中。）
+该规则的一个例外是，如果当前存在`release`分支，需要将`hotfix`更改合并到该`release`分支而不是`develop`分支。因为在`release`分支完成后，`release`分支的修改最终也会合并到`develop`分支中。（如果`develop`分支也需要立刻修复该错误，而不能等待`release`分支完成，则现在也可以安全地将`hotfix`的修改合并到`develop`分支中。）
 
 最后，删除临时分支：
 ```console
