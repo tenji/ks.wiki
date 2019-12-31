@@ -25,3 +25,4 @@ acks 参数指定了必须要有多少个分区副本收到消息，生产者才
 
 ## 参考链接
 - [如何实现Kafka精确传递一次语义](https://aijishu.com/a/1060000000006710)
+- [Kafka Clients (at-most-once, at-least-once, exactly-once and Avro Client)](https://medium.com/@ajmalbabu/kafka-0-9-0-clients-db1f43257d30)
