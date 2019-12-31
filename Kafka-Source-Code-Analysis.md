@@ -1,5 +1,7 @@
 # Kafka 源码解析
 
+本地编译和运行 Kafka 源码请参考：https://github.com/tenji/ks/wiki/Build-and-run-Kafka-from-source-code
+
 ## 一、Client
 
 ### 1.1. Kafka Producer
