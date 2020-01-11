@@ -8,31 +8,70 @@ Keep Updating...
 > - Remote：远程仓库
 
 ## 新建仓库
-- 在当前目录新建一个Git代码库  
-`$ git init`
-- 下载一个项目和它的整个代码历史  
-`$ git clone [url]`
+- 在当前目录新建一个Git代码库
+```shell
+$ git init
+```
+- 下载一个项目和它的整个代码历史
+```shell
+$ git clone [url]
+```
+
 ## 添加/删除文件
-- 添加指定文件到暂存区  
-`$ git add [file1] [file2] ...`
-- 添加指定目录到暂存区，包括子目录  
-`$ git add [dir]`
-- 添加当前目录的所有文件到暂存区  
-`$ git add .`
-- 从暂存区移除指定文件  
-`$ git reset HEAD [file1] [file2] ...`
-- 从缓存区移除指定目录，包括子目录  
-`$ git reset HEAD [dir]`
-- 丢弃工作区修改的指定文件  
-`$ git checkout -- [file] ...`
-- 丢弃工作区修改的所有文件  
-`$ git checkout -- .`
+- 添加指定文件到暂存区
+```shell
+$ git add [file1] [file2] ...
+```
+- 添加指定目录到暂存区，包括子目录
+```shell
+$ git add [dir]
+```
+- 添加当前目录的所有文件到暂存区
+```shell
+$ git add .
+```
+- 从暂存区移除指定文件
+```shell
+$ git reset HEAD [file1] [file2] ...
+```
+- 从缓存区移除指定目录，包括子目录
+```
+$ git reset HEAD [dir]
+```
+- 丢弃工作区修改的指定文件
+```shell
+$ git checkout -- [file] ...
+```
+- 丢弃工作区修改的所有文件
+```shell
+$ git checkout -- .
+```
+- 告诉你哪些文件会被删除. 记住他不会真正的删除文件, 只是一个提醒
+```shell
+$ git clean -n
+```
+- 删除当前目录下所有 untrack 的文件
+```shell
+git clean -f
+```
+- 删除指定路径下的 untrack 的文件
+```shell
+git clean -f [path]
+```
+- 删除当前目录下 untrack 的文件和文件夹
+```shell
+git clean -df
+```
 
 ## 代码提交
-- 提交暂存区到仓库区  
-`$ git commit -m [message]`
-- 提交暂存区的指定文件到仓库区  
-`$ git commit [file1] [file2] ... -m [message]`
+- 提交暂存区到仓库区
+```shell
+$ git commit -m [message]
+```
+- 提交暂存区的指定文件到仓库区
+```shell
+$ git commit [file1] [file2] ... -m [message]
+```
 
 ## 状态及日志
 - 显示有变更的文件  
