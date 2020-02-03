@@ -258,3 +258,10 @@ grep命令的作用是在目录中根据`文件内容`搜索文件。
     ```console
     sed -i "s/source/target/g"
     ```
+
+## 十四、网络
+#### 14.1. curl
+- 统计端到端时延
+    ```console
+    curl -o /dev/null -s -w %{time_namelookup}---%{time_connect}---%{time_starttransfer}---%{time_total}---%{speed_download}"\n" dis.cn-north-1.myhuaweicloud.com:443 
+    ```
