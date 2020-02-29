@@ -25,3 +25,8 @@
 
 ## 三、其它
 ### 3.1. Exactly Once Delivery and Transactional Messaging
+
+### 3.2. Kafka 中的时间轮
+
+## 四、参考链接
+- [Kafka源码分析](https://www.jianshu.com/p/aa274f8fe00f)
