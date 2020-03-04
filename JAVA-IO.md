@@ -6,7 +6,7 @@ IO有内存IO、*网络IO*和*磁盘IO*三种，通常我们说的IO指的是后
 > - 异步IO（Asynchronous I/O）：An asynchronous I/O operation does not cause the requesting process to be blocked.
 > - 阻塞IO（Blocking I/O）：
 > - 非阻塞IO（Non-Blocking I/O）：
-## IO模型
+## 一、IO模型
 对于一个network IO (这里我们以read举例)，它会涉及到两个系统对象，一个是调用这个IO的Process (or Thread)，另一个就是系统内核(Kernel)。当一个read操作发生时，它会经历**两个阶段**（阶段一由操作系统决定，阶段二由用户程序决定？？？）：
 
     1. 等待Kernel准备好数据 （Waiting for the data to be ready）
@@ -44,20 +44,33 @@ IO多路复用模式下，阶段一是Non-Blocked，而阶段二是Blocked的。
 #### 5. 异步IO（Asynchronous I/O）
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/aio.png)
 
+Linux 上没有，Windows 上对应的是 IOCP。
+
 异步IO模式下，阶段一和阶段二都是Non-Blocked的。
 
 按照上面的定义，之前所述的**Blocking IO，Non-Blocking IO，IO multiplexing都属于Synchronous IO**。
 
 有人可能会说，Non-Blocking IO并没有被Blocked啊。这里有个非常“狡猾”的地方，定义中所指的”IO operation”是指真实的IO操作，就是例子中的`recvfrom`这个System Call。Non-Blocking IO在执行`recvfrom`这个System Call的时候，如果Kernel的数据没有准备好，这时候不会Block进程。但是，当kernel中数据准备好的时候，`recvfrom`会将数据从Kernel拷贝到用户内存中，这个时候进程是被Blocked了，在这段时间内，进程是被Block的。而Asynchronous IO则不一样，当进程发起IO 操作之后，就直接返回再也不理睬了，直到Kernel发送一个信号，告诉进程说IO完成。在这整个过程中，进程完全没有被Block。
 
-## 网络编程模型
-#### 1. BIO
-#### 2. NIO
-#### 3. AIO
-#### 4. 模型对比
+## 二、网络编程模型
+#### 2.1. BIO
+#### 2.2. NIO
+#### 2.3. AIO
+#### 2.4. 模型对比
+
+## 三、网络IO的设计模式
+
+#### 3.1 Reactor 模式
+主动模式，所谓主动，是指应用程序不断去轮询，问操作系统，IO是否就绪。Linux 下的`select/poll/epoll`就属于主动模式，需要应用程序中有个循环，一直去 poll。在这种模式下，实际的IO操作还是应用程序做的。
+
+#### 3.2 Preactor模式
+被动模式，你把`read/write`全部交给操作系统，实际的IO操作由操作系统完成，完成之后，再 Callback 你的应用程序。Windows 下的 IOCP 就属于这种模式，再比如 C++ Boost 中的 Asio 库，就是典型的 Proactor 模式。
+
+## 四、epoll 编程模型 - 3个阶段
+待更新...
+
 ## 参考链接
-[JAVA 中BIO,NIO,AIO的理解](http://qindongliang.iteye.com/blog/2018539)
-
-[IO - 同步，异步，阻塞，非阻塞 （亡羊补牢篇）](http://blog.csdn.net/historyasamirror/article/details/5778378)
-
-[也谈IO模型](http://www.rowkey.me/blog/2016/01/18/io-model/#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99)
+- [JAVA 中BIO,NIO,AIO的理解](http://qindongliang.iteye.com/blog/2018539)
+- [IO - 同步，异步，阻塞，非阻塞 （亡羊补牢篇）](http://blog.csdn.net/historyasamirror/article/details/5778378)
+- [也谈IO模型](http://www.rowkey.me/blog/2016/01/18/io-model/#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99)
+- [Kafka源码深度解析－序列3 －Producer －Java NIO](https://blog.csdn.net/chunlongyu/article/details/52636762)
