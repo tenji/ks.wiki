@@ -1,4 +1,22 @@
 # JAVA IO
+*   [一、IO模型](#一io模型)
+    *   [1.1 阻塞IO（Blocking IO）](#11-阻塞ioblocking-io)
+    *   [1.2 非阻塞IO（Non-Blocking IO）](#12-非阻塞ionon-blocking-io)
+    *   [1.3 IO多路复用（IO Multiplexing，事件驱动IO）](#13-io多路复用io-multiplexing事件驱动io)
+    *   [1.4 信号驱动IO](#14-信号驱动io)
+    *   [1.5 异步IO（Asynchronous I/O）](#15-异步ioasynchronous-io)
+*   [二、网络编程模型](#获取线程快照)
+    *   [2.1 BIO](#21-bio)
+    *   [2.2 NIO](#22-nio)
+    *   [2.3 AIO](#23-aio)
+    *   [2.4 模型对比](#24-模型对比)
+*   [三、网络IO的设计模式](#问题排查场景)
+    *   [CPU使用率过高](#CPU使用率过高)
+    *   [处理性能异常低下](#处理性能异常低下)
+*   [四、epoll 编程模型 - 3个阶段](#让分析线程堆变得更容易的编码方法)
+    *   [给线程命名](#给线程命名)
+*   [五、LT & ET 模式](#注意事项)
+
 IO有内存IO、*网络IO*和*磁盘IO*三种，通常我们说的IO指的是后两者（网络IO把磁盘换做网卡即可）。
 
 ## Terminologies
@@ -12,7 +30,7 @@ IO有内存IO、*网络IO*和*磁盘IO*三种，通常我们说的IO指的是后
     1. 等待Kernel准备好数据 （Waiting for the data to be ready）
 
     2. Process将数据从Kernel拷贝到Process中（Copying the data from the kernel to the process）
-#### 1. 阻塞IO（Blocking IO）
+#### 1.1 阻塞IO（Blocking IO）
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/bio.png)
 
 去餐馆吃饭，点一个自己最爱吃的盖浇饭，然后在原地等着一直到盖浇饭做好，自己端到餐桌就餐。这就是典型的阻塞IO。当厨师给你做饭的时候，你需要一直在那里等着。
@@ -23,7 +41,7 @@ Netty包的`Socket`类中定义的`recvFrom`方法：
             int fd, ByteBuffer buf, int pos, int limit) throws IOException;
 
 阻塞IO模式下，阶段一和阶段二都是Blocked的。
-#### 2. 非阻塞IO（Non-Blocking IO）
+#### 1.2 非阻塞IO（Non-Blocking IO）
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/nio.png)
 
 接着上面的例子，你每次点完饭就在那里等着，突然有一天你发现自己真傻。于是，你点完之后，就回桌子那里坐着，然后估计差不多了，就问老板饭好了没，如果好了就去端，没好的话就等一会再去问，依次循环直到饭做好。这就是非阻塞IO。
@@ -31,7 +49,7 @@ Netty包的`Socket`类中定义的`recvFrom`方法：
 这种方式在编程中对socket设置`O_NONBLOCK`即可。但此方式仅仅针对网络IO有效，对磁盘IO并没有作用。因为**本地文件IO就没有被认为是阻塞的**，我们所说的网络IO的阻塞是因为网路IO有无限阻塞的可能，而本地文件除非是被锁住，否则是不可能无限阻塞的，因此只有锁这种情况下，`O_NONBLOCK`才会有作用。而且，磁盘IO时要么数据在内核缓冲区中直接可以返回，要么需要调用物理设备去读取，这时候进程的其他工作都需要等待。因此，后续的IO复用和信号驱动IO对文件IO也是没有意义的。
 
 非阻塞IO模式下，阶段一是Non-Blocked，而阶段二是Blocked的。
-#### 3. IO多路复用（IO Multiplexing，事件驱动IO）
+#### 1.3 IO多路复用（IO Multiplexing，事件驱动IO）
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/mulio.png)
 
 ##### select
@@ -39,9 +57,9 @@ Netty包的`Socket`类中定义的`recvFrom`方法：
 ##### epoll
 
 IO多路复用模式下，阶段一是Non-Blocked，而阶段二是Blocked的。
-#### 4. 信号驱动IO
+#### 1.4 信号驱动IO
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/sigio.png)
-#### 5. 异步IO（Asynchronous I/O）
+#### 1.5 异步IO（Asynchronous I/O）
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/aio.png)
 
 Linux 上没有，Windows 上对应的是 IOCP。
@@ -53,10 +71,10 @@ Linux 上没有，Windows 上对应的是 IOCP。
 有人可能会说，Non-Blocking IO并没有被Blocked啊。这里有个非常“狡猾”的地方，定义中所指的”IO operation”是指真实的IO操作，就是例子中的`recvfrom`这个System Call。Non-Blocking IO在执行`recvfrom`这个System Call的时候，如果Kernel的数据没有准备好，这时候不会Block进程。但是，当kernel中数据准备好的时候，`recvfrom`会将数据从Kernel拷贝到用户内存中，这个时候进程是被Blocked了，在这段时间内，进程是被Block的。而Asynchronous IO则不一样，当进程发起IO 操作之后，就直接返回再也不理睬了，直到Kernel发送一个信号，告诉进程说IO完成。在这整个过程中，进程完全没有被Block。
 
 ## 二、网络编程模型
-#### 2.1. BIO
-#### 2.2. NIO
-#### 2.3. AIO
-#### 2.4. 模型对比
+#### 2.1 BIO
+#### 2.2 NIO
+#### 2.3 AIO
+#### 2.4 模型对比
 
 ## 三、网络IO的设计模式
 
@@ -120,7 +138,53 @@ for( ; ; )
 下面的表格展示了connect, accept, read, write 这4种事件，分别在这3个阶段对应的函数：
 
 ## 五、LT & ET 模式
-待更新...
+我们知道，`epoll`里面有2种模式：
+- LT（水平触发）
+- ET（边缘触发）。
+
+水平触发，又叫条件触发；边缘触发，又叫状态触发。这2种到底有什么区别呢？
+
+在这里就要引入socket的“读/写缓冲区”的概念了：
+
+水平触发(条件触发）：读缓冲区只要不为空，就一直会触发读事件；写缓冲区只要不满，就一直会触发写事件。这个比较符合编程习惯，也是epoll的缺省模式。
+
+边缘触发(状态触发）：读缓冲区的状态，从空转为非空的时候，触发1次；写缓冲区的状态，从满转为非满的时候，触发1次。比如你发送一个大文件，把写缓存区塞满了，之后缓存区可以写了，就会发生一次从满到不满的切换。
+
+通过分析，我们可以看出：
+对于LT模式，要避免“写的死循环”问题：写缓冲区为满的概率很小，也就是“写的条件“会一直满足，所以如果你注册了写事件，没有数据要写，但它会一直触发，所以在LT模式下，写完数据，一定要取消写事件；
+
+对应ET模式，要避免“short read”问题：比如你收到100个字节，它触发1次，但你只读到了50个字节，剩下的50个字节不读，它也不会再次触发，此时这个socket就废了。因此在ET模式，一定要把“读缓冲区”的数据读完。
+
+另外一个关于LT和ET的区别是：LT适用于阻塞和非阻塞IO, ET只适用于非阻塞IO。
+
+还有一个说法是ET的性能更高，但编程难度更大，容易出错。到底ET的性能，是不是一定比LT高，这个有待商榷，需要实际的测试数据来说话。
+
+上面说了，`epoll`缺省使用的LT模式，而 Java NIO 用的就是`epoll`的LT模式。下面就来分析一下 Java NIO 中`connect/read/write`事件的处理。
+
+### connect事件的注册：
+```Java
+// Selector
+    public void connect(String id, InetSocketAddress address, int sendBufferSize, int receiveBufferSize) throws IOException {
+        if (this.channels.containsKey(id))
+            throw new IllegalStateException("There is already a connection for id " + id);
+
+        SocketChannel socketChannel = SocketChannel.open();
+        
+        try {
+            socketChannel.connect(address);
+        } catch (UnresolvedAddressException e) {
+            socketChannel.close();
+            throw new IOException("Can't resolve address: " + address, e);
+        } catch (IOException e) {
+            socketChannel.close();
+            throw e;
+        }
+        SelectionKey key = socketChannel.register(nioSelector, SelectionKey.OP_CONNECT);  // 构造channel的时候，注册connect事件
+        KafkaChannel channel = channelBuilder.buildChannel(id, key, maxReceiveSize);
+        key.attach(channel);
+        this.channels.put(id, channel);
+    }
+```
 
 ## 参考链接
 - [JAVA 中BIO,NIO,AIO的理解](http://qindongliang.iteye.com/blog/2018539)
