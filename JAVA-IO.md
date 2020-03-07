@@ -69,6 +69,59 @@ Linux 上没有，Windows 上对应的是 IOCP。
 ## 四、epoll 编程模型 - 3个阶段
 待更新...
 
+## 五、LT & ET 模式
+在 Linux 平台上，Java NIO 就是基于`epoll`来实现的。所有基于`epoll`的框架，都有3个阶段：
+1. 注册事件（connect, accept, read, write）
+2. 轮询IO是否就绪
+3. 执行实际IO操作。
+
+下面的代码展示了在 Linux 下，用 C语言`epoll`编程的基本框架：
+```C
+// 阶段1： 调用epoll_ctl(xx) 注册事件
+
+for( ; ; )
+    {
+        nfds = epoll_wait(epfd,events,20,500);     //阶段2：轮询所有的socket
+
+        for(i=0;i<nfds;++i)  // 处理轮询结果
+        {
+            if(events[i].data.fd==listenfd) // accept事件就绪
+            {
+                connfd = accept(listenfd,(sockaddr *)&clientaddr, &clilen); // 阶段3：执行实际的IO操作，accept
+                ev.data.fd=connfd;
+                ev.events=EPOLLIN|EPOLLET;
+                epoll_ctl(epfd,EPOLL_CTL_ADD,connfd,&ev); // 回到阶段1：重新注册
+            }
+            else if( events[i].events&EPOLLIN )  // 读就绪
+            {
+                n = read(sockfd, line, MAXLINE)) < 0    // 阶段3：执行实际的io操作
+                ev.data.ptr = md;     
+                ev.events=EPOLLOUT|EPOLLET;
+                epoll_ctl(epfd,EPOLL_CTL_MOD,sockfd,&ev); // 回到阶段1：重新注册事件
+            }
+            else if(events[i].events&EPOLLOUT) // 写就绪
+            {
+                struct myepoll_data* md = (myepoll_data*)events[i].data.ptr;    
+                sockfd = md->fd;
+                send( sockfd, md->ptr, strlen((char*)md->ptr), 0 );        // 阶段3： 执行实际的io操作
+                ev.data.fd=sockfd;
+                ev.events=EPOLLIN|EPOLLET;
+                epoll_ctl(epfd,EPOLL_CTL_MOD,sockfd,&ev); // 回到阶段1，重新注册事件
+            }
+            else
+            {
+                // 其他的处理
+            }
+        }
+    }
+```
+
+同样， Java NIO 中的`Selector`同样有以下3个阶段，下面把`Selector`和`epoll`的使用做个对比：
+
+可以看到，两者只是写法不同，同样的， 都有这3个阶段。
+
+下面的表格展示了connect, accept, read, write 这4种事件，分别在这3个阶段对应的函数：
+
 ## 参考链接
 - [JAVA 中BIO,NIO,AIO的理解](http://qindongliang.iteye.com/blog/2018539)
 - [IO - 同步，异步，阻塞，非阻塞 （亡羊补牢篇）](http://blog.csdn.net/historyasamirror/article/details/5778378)
