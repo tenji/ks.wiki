@@ -67,9 +67,6 @@ Linux 上没有，Windows 上对应的是 IOCP。
 被动模式，你把`read/write`全部交给操作系统，实际的IO操作由操作系统完成，完成之后，再 Callback 你的应用程序。Windows 下的 IOCP 就属于这种模式，再比如 C++ Boost 中的 Asio 库，就是典型的 Proactor 模式。
 
 ## 四、epoll 编程模型 - 3个阶段
-待更新...
-
-## 五、LT & ET 模式
 在 Linux 平台上，Java NIO 就是基于`epoll`来实现的。所有基于`epoll`的框架，都有3个阶段：
 1. 注册事件（connect, accept, read, write）
 2. 轮询IO是否就绪
@@ -121,6 +118,9 @@ for( ; ; )
 可以看到，两者只是写法不同，同样的， 都有这3个阶段。
 
 下面的表格展示了connect, accept, read, write 这4种事件，分别在这3个阶段对应的函数：
+
+## 五、LT & ET 模式
+待更新...
 
 ## 参考链接
 - [JAVA 中BIO,NIO,AIO的理解](http://qindongliang.iteye.com/blog/2018539)
