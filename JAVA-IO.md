@@ -10,12 +10,12 @@
     *   [2.2 NIO](#22-nio)
     *   [2.3 AIO](#23-aio)
     *   [2.4 模型对比](#24-模型对比)
-*   [三、网络IO的设计模式](#问题排查场景)
-    *   [CPU使用率过高](#CPU使用率过高)
-    *   [处理性能异常低下](#处理性能异常低下)
-*   [四、epoll 编程模型 - 3个阶段](#让分析线程堆变得更容易的编码方法)
-    *   [给线程命名](#给线程命名)
-*   [五、LT & ET 模式](#注意事项)
+*   [三、网络IO的设计模式](#三网络io的设计模式)
+    *   [3.1 Reactor 模式](#31-reactor-模式)
+    *   [3.2 Preactor模式](#32-preactor模式)
+*   [四、epoll 编程模型 - 3个阶段](#四epoll-编程模型---3个阶段)
+*   [五、LT & ET 模式](#五lt--et-模式)
+    *   [connect事件的注册：](#connect事件的注册)
 
 IO有内存IO、*网络IO*和*磁盘IO*三种，通常我们说的IO指的是后两者（网络IO把磁盘换做网卡即可）。
 
@@ -132,10 +132,90 @@ for( ; ; )
 ```
 
 同样， Java NIO 中的`Selector`同样有以下3个阶段，下面把`Selector`和`epoll`的使用做个对比：
+|  |Java NIO|epoll|
+|-----------|-----------------------------------|------------------|
+|注册       |channel.register(selector, xxx) <br> selectKey.interOps = xxx  |epoll_ctr(...)   |
+|轮训       |selector.poll()                    |epoll_wait(...)  |
+|实际IO操作 |channel.accept <br> channel.read <br> channel.write |accept <br> read <br> write |
 
 可以看到，两者只是写法不同，同样的， 都有这3个阶段。
 
 下面的表格展示了connect, accept, read, write 这4种事件，分别在这3个阶段对应的函数：
+
+下面看一下Kafka client中Selector的核心实现：
+```Java
+    @Override
+    public void poll(long timeout) throws IOException {
+        
+        clear();  // 清空各种状态
+        if (hasStagedReceives())
+            timeout = 0;
+        long startSelect = time.nanoseconds();
+        int readyKeys = select(timeout);  // 轮询
+        long endSelect = time.nanoseconds();
+        currentTimeNanos = endSelect;
+        this.sensors.selectTime.record(endSelect - startSelect, time.milliseconds());
+
+        if (readyKeys > 0) {
+            Set<SelectionKey> keys = this.nioSelector.selectedKeys();
+            Iterator<SelectionKey> iter = keys.iterator();
+            while (iter.hasNext()) {
+                SelectionKey key = iter.next();
+                iter.remove();
+                KafkaChannel channel = channel(key);
+
+                // register all per-connection metrics at once
+                sensors.maybeRegisterConnectionMetrics(channel.id());
+                lruConnections.put(channel.id(), currentTimeNanos);
+
+                try {
+                    if (key.isConnectable()) {  // 有连接事件
+                        channel.finishConnect();
+                        this.connected.add(channel.id());
+                        this.sensors.connectionCreated.record();
+                    }
+
+                    if (channel.isConnected() && !channel.ready()) 
+                        channel.prepare(); // 这个只有需要安全检查的SSL需求，普通的不加密的channel，prepare()为空实现
+
+                    if (channel.ready() && key.isReadable() && !hasStagedReceive(channel)) { // 读就绪
+                        NetworkReceive networkReceive;
+                        while ((networkReceive = channel.read()) != null) 
+                            addToStagedReceives(channel, networkReceive); // 实际的读动作
+                    }
+
+                    if (channel.ready() && key.isWritable()) {  // 写就绪
+                        Send send = channel.write(); // 实际的写动作
+                        if (send != null) {
+                            this.completedSends.add(send);
+                            this.sensors.recordBytesSent(channel.id(), send.size());
+                        }
+                    }
+
+                    /* cancel any defunct sockets */
+                    if (!key.isValid()) {
+                        close(channel);
+                        this.disconnected.add(channel.id());
+                    }
+                } catch (Exception e) {
+                    String desc = channel.socketDescription();
+                    if (e instanceof IOException)
+                        log.debug("Connection with {} disconnected", desc, e);
+                    else
+                        log.warn("Unexpected error from {}; closing connection", desc, e);
+                    close(channel); // 出现异常关闭 Channel
+                    this.disconnected.add(channel.id());
+                }
+            }
+        }
+
+        addToCompletedReceives();
+
+        long endIo = time.nanoseconds();
+        this.sensors.ioTime.record(endIo - endSelect, time.milliseconds());
+        maybeCloseOldestConnection();
+    }
+```
 
 ## 五、LT & ET 模式
 我们知道，`epoll`里面有2种模式：
