@@ -119,3 +119,11 @@ fi
 version=`awk '/<version>/,/<version>/ {print $0}' pom.xml | awk -v FS="<version>" -v OFS=" " '{print $2}' | awk -v FS="</version>" -v OFS=" " '{print $1}' | head -n 1`
 echo "The version is: $version"
 ```
+
+- 读取文件名
+```shell
+#!/bin/bash
+
+filename=`ls -l | awk '{print $9}'`
+echo $filename
+```
