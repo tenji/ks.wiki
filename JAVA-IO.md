@@ -5,7 +5,7 @@
     *   [1.3 IO多路复用（IO Multiplexing，事件驱动IO）](#13-io多路复用io-multiplexing事件驱动io)
     *   [1.4 信号驱动IO](#14-信号驱动io)
     *   [1.5 异步IO（Asynchronous I/O）](#15-异步ioasynchronous-io)
-*   [二、网络编程模型](#获取线程快照)
+*   [二、网络编程模型](#二网络编程模型)
     *   [2.1 BIO](#21-bio)
     *   [2.2 NIO](#22-nio)
     *   [2.3 AIO](#23-aio)
@@ -15,7 +15,12 @@
     *   [3.2 Preactor模式](#32-preactor模式)
 *   [四、epoll 编程模型 - 3个阶段](#四epoll-编程模型---3个阶段)
 *   [五、LT & ET 模式](#五lt--et-模式)
-    *   [connect事件的注册：](#connect事件的注册)
+    *   [connect 事件的注册](#connect-事件的注册)
+    *   [connect 事件的取消](#connect-事件的取消)
+    *   [read 事件的注册](#read-事件的注册)
+    *   [read 事件的取消](#read-事件的取消)
+    *   [write 事件的注册](#write-事件的注册)
+    *   [write 事件的取消](#write-事件的取消)
 
 IO有内存IO、*网络IO*和*磁盘IO*三种，通常我们说的IO指的是后两者（网络IO把磁盘换做网卡即可）。
 
@@ -52,9 +57,9 @@ Netty包的`Socket`类中定义的`recvFrom`方法：
 #### 1.3 IO多路复用（IO Multiplexing，事件驱动IO）
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/mulio.png)
 
-##### select
-##### poll
-##### epoll
+IO 复用的实现方式目前主要有`select`、`poll`和`epoll`。
+
+
 
 IO多路复用模式下，阶段一是Non-Blocked，而阶段二是Blocked的。
 #### 1.4 信号驱动IO
@@ -71,8 +76,20 @@ Linux 上没有，Windows 上对应的是 IOCP。
 有人可能会说，Non-Blocking IO并没有被Blocked啊。这里有个非常“狡猾”的地方，定义中所指的”IO operation”是指真实的IO操作，就是例子中的`recvfrom`这个System Call。Non-Blocking IO在执行`recvfrom`这个System Call的时候，如果Kernel的数据没有准备好，这时候不会Block进程。但是，当kernel中数据准备好的时候，`recvfrom`会将数据从Kernel拷贝到用户内存中，这个时候进程是被Blocked了，在这段时间内，进程是被Block的。而Asynchronous IO则不一样，当进程发起IO 操作之后，就直接返回再也不理睬了，直到Kernel发送一个信号，告诉进程说IO完成。在这整个过程中，进程完全没有被Block。
 
 ## 二、网络编程模型
+上文讲述了 UNIX 环境的五种 IO 模型。基于这五种模型，在 Java 中，随着 NIO 和 NIO2.0(AIO) 的引入，一般具有以下几种网络编程模型：
+
 #### 2.1 BIO
+BIO 是一个典型的网络编程模型，是通常我们实现一个服务端程序的过程，步骤如下：
+
+- 主线程accept请求阻塞；
+- 请求到达，创建新的线程来处理这个套接字，完成对客户端的响应；
+- 主线程继续accept下一个请求
+
+这种模型有一个很大的问题是：当客户端连接增多时，服务端创建的线程也会暴涨，系统性能会急剧下降。因此，在此模型的基础上，类似于 Tomcat 的`bio connector`，采用的是线程池来避免对于每一个客户端都创建一个线程。有些地方把这种方式叫做伪异步IO（把请求抛到线程池中异步等待处理）。
+
 #### 2.2 NIO
+JDK1.4 开始引入了 NIO 类库，这里的 NIO 指的是 Non-blcok IO，主要是使用`Selector`多路复用器来实现。`Selector`在 Linux 等主流操作系统上是通过`epoll`实现的。
+
 #### 2.3 AIO
 #### 2.4 模型对比
 
@@ -241,30 +258,114 @@ for( ; ; )
 
 上面说了，`epoll`缺省使用的LT模式，而 Java NIO 用的就是`epoll`的LT模式。下面就来分析一下 Java NIO 中`connect/read/write`事件的处理。
 
-### connect事件的注册：
+### connect 事件的注册：
 ```Java
 // Selector
-    public void connect(String id, InetSocketAddress address, int sendBufferSize, int receiveBufferSize) throws IOException {
-        if (this.channels.containsKey(id))
-            throw new IllegalStateException("There is already a connection for id " + id);
+public void connect(String id, InetSocketAddress address, int sendBufferSize, int receiveBufferSize) throws IOException {
+    if (this.channels.containsKey(id))
+        throw new IllegalStateException("There is already a connection for id " + id);
 
-        SocketChannel socketChannel = SocketChannel.open();
+    SocketChannel socketChannel = SocketChannel.open();
         
-        try {
-            socketChannel.connect(address);
-        } catch (UnresolvedAddressException e) {
-            socketChannel.close();
-            throw new IOException("Can't resolve address: " + address, e);
-        } catch (IOException e) {
-            socketChannel.close();
-            throw e;
-        }
-        SelectionKey key = socketChannel.register(nioSelector, SelectionKey.OP_CONNECT);  // 构造channel的时候，注册connect事件
-        KafkaChannel channel = channelBuilder.buildChannel(id, key, maxReceiveSize);
-        key.attach(channel);
-        this.channels.put(id, channel);
+    try {
+        socketChannel.connect(address);
+    } catch (UnresolvedAddressException e) {
+        socketChannel.close();
+        throw new IOException("Can't resolve address: " + address, e);
+    } catch (IOException e) {
+        socketChannel.close();
+        throw e;
     }
+    SelectionKey key = socketChannel.register(nioSelector, SelectionKey.OP_CONNECT);  // 构造channel的时候，注册connect事件
+    KafkaChannel channel = channelBuilder.buildChannel(id, key, maxReceiveSize);
+    key.attach(channel);
+    this.channels.put(id, channel);
+}
 ```
+
+### connect 事件的取消
+```Java
+// 在上面的poll函数中，connect 事件就绪，也就是指 connect 连接完成，连接建立
+if (key.isConnectable()) {  // 有连接事件
+   channel.finishConnect(); 
+   ...
+}
+
+//PlainTransportLayer
+public void finishConnect() throws IOException {
+   socketChannel.finishConnect();  // 调用channel的finishConnect()
+   key.interestOps(key.interestOps() & ~SelectionKey.OP_CONNECT | SelectionKey.OP_READ); // 取消connect事件，新加read事件组册
+}
+```
+
+### read 事件的注册
+从上面也可以看出，read 事件的注册和 connect 事件的取消，是同时进行的。
+
+### read 事件的取消
+因为 read 是要一直监听远程，是否有新数据到来，所以不会取消，一直监听。并且因为是 LT 模式，只要“读缓冲区”有数据，就会一直触发。
+
+### write 事件的注册
+```Java
+// Selector
+public void send(Send send) {
+    KafkaChannel channel = channelOrFail(send.destination());
+    try {
+        channel.setSend(send);
+    } catch (CancelledKeyException e) {
+        this.failedSends.add(send.destination());
+        close(channel);
+    }
+}
+
+// KafkaChannel
+public void setSend(Send send) {
+    if (this.send != null)
+        throw new IllegalStateException("Attempt to begin a send operation with prior send operation still in progress.");
+    this.send = send;
+    this.transportLayer.addInterestOps(SelectionKey.OP_WRITE);  // 每调用一次 Send，注册一次 Write 事件
+}
+```
+
+### write 事件的取消
+```Java
+// 上面的 poll 函数里面
+if (channel.ready() && key.isWritable()) { // write 事件就绪
+    Send send = channel.write(); // 在这个 write 里面，取消了 write 事件
+    if (send != null) {
+        this.completedSends.add(send);
+        this.sensors.recordBytesSent(channel.id(), send.size());
+    }
+}
+
+
+private boolean send(Send send) throws IOException {
+    send.writeTo(transportLayer);
+    if (send.completed())
+        transportLayer.removeInterestOps(SelectionKey.OP_WRITE);  // 取消 write 事件
+
+    return send.completed();
+}                   
+```
+
+总结一下：
+
+（1）“事件就绪“这个概念，对于不同事件类型，还是有点歧义的
+
+read 事件就绪：这个最好理解，就是远程有新数据到来，需要去 read。这里因为是 LT 模式，只要读缓冲区有数据，会一直触发。
+
+write 事件就绪：这个指什么呢？ 其实指本地的 socket 缓冲区有没有满。没有满的话，就会一直触发写事件。所以要避免”写的死循环“问题，写完，要取消写事件。
+
+connect 事件就绪： 指 connect 连接完成
+
+accept 事件就绪：有新的连接进来，调用 accept 处理
+
+（2）不同类型事件，处理方式是不一样的：
+
+connect 事件：注册1次，成功之后，就取消了。有且仅有1次
+
+read 事件：注册之后不取消，一直监听
+
+write 事件： 每调用一次 send，注册1次，send 成功，取消注册
 
 ## 参考链接
 - [JAVA 中BIO,NIO,AIO的理解](http://qindongliang.iteye.com/blog/2018539)
