@@ -24,3 +24,4 @@
 
 ## 参考链接
 - [软件版本周期](https://zh.wikipedia.org/wiki/%E8%BB%9F%E4%BB%B6%E7%89%88%E6%9C%AC%E9%80%B1%E6%9C%9F)
+- [Alpha 测试和 beta 测试区别到底在哪儿](https://www.zhihu.com/question/24821702)
