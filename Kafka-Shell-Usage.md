@@ -40,11 +40,15 @@ rm -rf /data/kafka/topic_name*
     bin/kafka-topics.sh --zookeeper node01:2181 --list
     ```
 
-- 查询指定`Topic`信息
+- 查询指定`Topic`详情（包括 Leader, Replicas, Isr 等信息）
     ```console
     bin/kafka-topics.sh --zookeeper node01:2181 --describe --topic t_cdr
     ```
 
+- 查询所有`Topic`详情
+    ```console
+    bin/kafka-topics.sh --zookeeper node01:2181 --describe
+    ```
 ## 四、生产
 - 控制台向`Topic`生产数据（注意：生产数据时使用的是`broker`的端口）
     ```console
