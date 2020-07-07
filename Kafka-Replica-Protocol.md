@@ -7,7 +7,7 @@
 
 - Follower
 
-- ISR
+- ISR (In-Sync Replicas)
 
 - Watermark
 
