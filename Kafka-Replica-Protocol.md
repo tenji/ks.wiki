@@ -140,6 +140,8 @@ Producer 给该 Topic 分区发送了一条消息。此时的状态如下图所�
 
 #### 第二种情况：FETCH 请求保存在 Purgatory 中 PRODUCE 请求到来
 
+这种情况实际上和第一种情况差不多。前面说过了，当 Leader 无法立即满足FECTH返回要求的时候(比如没有数据)，那么该 FETCH 请求会被暂存到 Leader 端的 Purgatory 中，待时机成熟时会尝试再次处理它。不过Kafka不会无限期地将其缓存着，默认有个超时时间（500ms），一旦超时时间已过，则这个请求会被强制完成。不过我们要讨论的场景是在寄存期间，producer发送PRODUCE请求从而使之满足了条件从而被唤醒。此时，leader端处理流程如下：
+
 ## 三、High Watermark 机制可能引起的问题
 
 ### 3.1 数据丢失
@@ -152,3 +154,4 @@ Producer 给该 Topic 分区发送了一条消息。此时的状态如下图所�
 - [KIP-101 - Alter Replication Protocol to use Leader Epoch rather than High Watermark for Truncation](https://cwiki.apache.org/confluence/display/KAFKA/KIP-101+-+Alter+Replication+Protocol+to+use+Leader+Epoch+rather+than+High+Watermark+for+Truncation)
 - [Kafka High Watermark 与 Leader Epoch 的讨论](https://www.cnblogs.com/huxi2b/p/7453543.html)
 - [kafka基本原理介绍，以及重新选举，replica复制机制，isr等](https://blog.csdn.net/dshf_1/article/details/82467558)
+- [KAFKA-1211](https://issues.apache.org/jira/browse/KAFKA-1211)
