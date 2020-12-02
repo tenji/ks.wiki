@@ -4,6 +4,22 @@
     ```console    
     du -sh *
     ```
+- 查看当前目录下所有文件和目录大小，并按照大小顺排（-h, --human-numeric-sort）
+    ```console
+    du -sh * | sort -h
+    ```
+- 查看当前目录下所有文件和目录大小，并按照大小倒排（-h, --human-numeric-sort; -r, --reverse）
+    ```console
+    du -sh * | sort -hr
+    ```
+- 查看当前目录下所有文件和目录大小，按照大小倒排，并选出排在前面的10个
+    ```console
+    du -sh * | sort -hr | head
+    ```
+- 查看当前目录下所有文件和目录大小，按照大小倒排，并选出排在后面的10个
+    ```console
+    du -sh * | sort -hr | tail
+    ```
 - 查看磁盘挂载信息（-l, --local; -h, --human-readable; -T, --print-type）
     ```console
     df -lhT
