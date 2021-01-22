@@ -47,6 +47,11 @@ $ yum install telnet.x86_64
 $ ./as.sh
 ```
 
+或者进入 arthas 目录，执行以下命令：
+```console
+$ java -jar arthas-boot.jar
+```
+
 然后选择 Java 进程：
 ```console
 Arthas script version: 3.1.7
@@ -151,6 +156,7 @@ $
 
 ## 三、适用场景
 ### 3.1 生产环境慢但是测试环境无法复现
+### 3.2 排查方法调用链中执行较慢的方法
 ...
 
 ## 参考链接
