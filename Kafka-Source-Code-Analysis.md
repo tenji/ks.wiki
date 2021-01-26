@@ -32,3 +32,4 @@
 
 ## 五、参考链接
 - [Kafka源码分析](https://www.jianshu.com/p/aa274f8fe00f)
+- [Kafka 源码分析系列](https://github.com/wangzzu/awesome/issues/7)
