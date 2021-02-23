@@ -8,24 +8,24 @@ WAL 最重要的作用是灾难恢复。和 MySQL 的 Binlog 类似，它记录�
 
 当 MemStore 到达一定大小，或者经过一段时间后，数据将被异步地写入文件系统中。然而，在两次写入文件系统之间的数据，是保留在内存中的。如果这个时候系统崩溃，那数据会丢失吗？别急，我们有WAL！
 
-## WAL 几个重要的类
+## 一、WAL 几个重要的类
 
-### HLog
+### 1.1 HLog
 ...
 
-### HLogKey
+### 1.2 HLogKey
 ...
 
-### LogFlusher
+### 1.3 LogFlusher
 ...
 
-### LogRoller
+### 1.4 LogRoller
 ...
 
-### Replay
+### 1.5 Replay
 ...
 
-## Log Split（日志拆分）
+## 二、Log Split（日志拆分）
 
 HMaster 启动时会启动 SplitLogManager, 并进行 Log 分割。那么什么是 Log Split, 为什么要进行 log split 呢？要回答这个问题，我们先来看一下 HLog (也叫 WAL)的格式，如下图：
 
