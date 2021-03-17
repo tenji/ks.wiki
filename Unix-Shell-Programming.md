@@ -16,6 +16,41 @@ if [ $? -eq 0 ]; then
 ```
 
 以上脚本可以判断文件`web.xml`中是否包含字符串`test`，但是需要注意的是，如果脚本中设置了`set -e`，命令执行状态不为真，也就是不为`0`的时候，会导致脚本出错自动退出。
+
+#### 1.4 shell 循环中变量的作用域问题
+
+shell 中使用管道会生成一个子 shell，在子 shell 中使用 while, for 循环的代码也是在子 shell 中执行的，所以在循环中的修改的变量只在子 shell 中有效，当循环结束时，会回到主 shell，子 shell 中修改的变量不会影响主 shell 中的变量。
+
+```shell
+A="1"
+B="2"
+C="/home/linux/a"
+ 
+cat $C | grep -v '^commit' | while read line
+do
+     if [ "x$A" = "x1" ]; then
+         B=$A
+         echo $B
+     fi
+done
+ 
+echo $B
+ 
+# 第一个echo打印的是1
+# 第二个echo打印的是2
+```
+
+这里是因为在子 shell 中的 while 循环中的 B 只是主 shell 中 B 的一个副本，在子 shell 中对 B 重新赋值是不能影响到父 shell 的，所以最后 echo $B 时值没有改变。但是以下是可以重新赋值的，因为这里没有管道，也就不存在子 shell 了。
+
+```shell
+while read line
+do
+   if
+   B=$A
+   fi
+done < $C
+```
+
 ## 二、特殊变量
 | 名称                     | 说明                              |
 | :----------------------- | :------------------------------- |
@@ -126,4 +161,14 @@ echo "The version is: $version"
 
 filename=`ls -l | awk '{print $9}'`
 echo $filename
+```
+
+- 逐行读取文件
+```shell
+#!/bin/bash
+
+cat partitions.log | while read line
+do
+    echo $line
+done
 ```
