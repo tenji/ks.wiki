@@ -68,8 +68,28 @@ vim ~/.git-credentials
 https://{username}:{passwd}@github.com
 ```
 
-3. 添加git配置
+3. 添加 git 配置
 
 ```console
 git config --global credential.helper store
+```
+
+## 六、迁移 Git 到新的仓库，且保存以前的提交记录
+
+1. 从原仓库 clone
+
+```console
+git clone [origin-remote-git-address]
+```
+
+2. 添加新仓库作为新的远程仓库
+
+```console
+git branch --track [remote-repo-name] [target-remote-git-address]
+```
+
+3. 提交代码到新仓库
+
+```console
+git push [remote-repo-name] [local-branch-name]/[remote-branch-name]
 ```
