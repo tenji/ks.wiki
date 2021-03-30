@@ -93,3 +93,16 @@ git branch --track [remote-repo-name] [target-remote-git-address]
 ```console
 git push [remote-repo-name] [local-branch-name]/[remote-branch-name]
 ```
+## 七、恢复已提交到暂存区的删除文件
+
+1. 先将被删除文件从暂存区恢复到工作区
+
+```console
+git reset HEAD [file-name]
+```
+
+2. 从工作区恢复
+
+```console
+git checkout -- [file-name]
+```
