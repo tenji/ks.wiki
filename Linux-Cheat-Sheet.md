@@ -66,77 +66,105 @@ grep命令的作用是在目录中根据`文件内容`搜索文件。
 ## 三、压缩
 #### 3.1. tar
 - 打包 foldername 目录，命名为 foldername.tar
+    ```console
+    tar -cvf foldername.tar foldername/
+    ```
 
-        $ tar -cvf foldername.tar foldername/
 - 打包并以 gzip 压缩 foldername 目录，命名为 foldername.tar.gz
+    ```console
+    tar -czvf foldername.tar.gz foldername/
+    ```
 
-        $ tar -czvf foldername.tar.gz foldername/
 - 打包并以 bzip2 压缩 foldername 目录，命名为 foldername.tar.bz2
+    ```console
+    tar -cjvf foldername.tar.bz2 foldername/
+    ```
 
-        $ tar -cjvf foldername.tar.bz2 foldername/
 - 将 foldername.tar.gz 解压到当前目录
+    ```console
+    tar -xzvf foldername.tar.gz
+    ```
 
-        $ tar -xzvf foldername.tar.gz
 - 将 foldername.tar.bz2 解压到当前目录  
-
-        $ tar -xjvf foldername.tar.bz2
+    ```console
+    tar -xjvf foldername.tar.bz2
+    ```
 
 #### 3.2. zip
 - 打包 foldername 目录，命名为 foldername.zip
+    ```console
+    zip -r -q foldername.zip foldername/
+    ```
 
-        $ zip -r -q foldername.zip foldername/
 #### 3.3. unzip
 - 将 foldername.zip 文件解压
+    ```console
+    unzip foldername.zip
+    ```
 
-        $ unzip foldername.zip
 #### 3.4. rpm2cpio && cpio
 - 将 rpmfile.rpm 文件解压（-i, --extract; -d, --make-directories; -m, --preserve-modification-time, -v, --verbose）
+    ```console
+    rpm2cpio rpmfile.rpm | cpio -idmv
+    ```
 
-        $ rpm2cpio rpmfile.rpm | cpio -idmv
 ## 四、路由
 #### 4.1 route
 - 查看路由列表（-n, --numeric）
-
-        $ route -n
+    ```console
+    route -n
+    ```
 
 - 添加默认网关
-
-        $ route add default gw 10.0.0.254
+    ```console
+    route add default gw 10.0.0.254
+    ```
 
 - 添加网络路由
-
-        $ route add –net 192.168.1.11 netmask 255.255.255.0 eth0
-        $ route add –net 192.168.1.11 netmask 255.255.255.0 gw 192.168.1.1
-        $ route add –net 192.168.1.0/24 eth1
+    ```console
+    route add –net 192.168.1.11 netmask 255.255.255.0 eth0
+    route add –net 192.168.1.11 netmask 255.255.255.0 gw 192.168.1.1
+    route add –net 192.168.1.0/24 eth1
+    ```
 
 - 添加主机路由
-
-        $ route add –host 192.168.1.12 gw 192.168.1.1
+    ```console
+    route add –host 192.168.1.12 gw 192.168.1.1
+    ```
 
 - 删除默认网关
-
-        $ route del default gw 10.0.0.254
+    ```console
+    route del default gw 10.0.0.254
+    ```
 
 - 删除网关
-
-        $ route del –net 192.168.1.11 netmask 255.255.255.0
+    ```console
+    route del –net 192.168.1.11 netmask 255.255.255.0
+    ```
 
 注意：以上为添加临时路由的方法，若要添加永久路路由，需要修改配置文件。
 #### 4.2 traceroute
 ## 五、抓包
 #### 5.1. tcpdump
 - 监听来自eth0适配卡且通信协议为port 22，来源主机为192.168.1.100的数据包资料
+    ```console
+    tcpdump -i eth0 -nn port 22 and src host 192.168.1.100
+    ```
 
-        $ tcpdump -i eth0 -nn port 22 and src host 192.168.1.100
 - 抓取访问eth0适配卡且访问协议为tcp，端口为9080，目标主机为172.168.70.35的数据报资料
+    ```console
+    tcpdump -i eth0 dst 172.168.70.35 and tcp port 9080
+    ```
 
-        $ tcpdump -i eth0 dst 172.168.70.35 and tcp port 9080
 - 抓取与主机192.168.43.23或着与主机192.168.43.24通信报文，并且显示在控制台上
+    ```console
+    tcpdump -X -s 1024 -i eth0 host \(192.168.43.23 or 192.168.43.24\) and host 172.16.70.35
+    ```
 
-        $ tcpdump -X -s 1024 -i eth0 host \(192.168.43.23 or 192.168.43.24\) and host 172.16.70.35
 - 监听来自eth0适配卡且通信协议为port 22，目标主机为129.188.35.69的数据包资料，并写到mypcap.pcap文件
-
-        $ tcpdump -i eth0 -nn port 22 and dst 129.188.35.69 -w mypcap.pcap
+    ```console
+    tcpdump -i eth0 -nn port 22 and dst 129.188.35.69 -w mypcap.pcap
+    ```
 
 **相关参数：**
 
@@ -146,22 +174,44 @@ grep命令的作用是在目录中根据`文件内容`搜索文件。
     -w mypcap.pcap will create that pcap file, which will be opened using wireshark.
 ## 六、iptables
 - 查询规则列表
+    ```console
+    iptables -L
+    ```
 
-        $ iptables -L
+- 查询指定规则及行号
+    ```console
+    iptables -L INPUT --line-numbers
+    iptables -L OUTPUT --line-numbers
+    ```
+
 - 删除指定规则
+    ```console
+    iptables -D INPUT [规则的行号]
+    iptables -D OUTPUT [规则的行号]
+    ```
 
-        $ iptables -D INPUT [规则的行号]
 - 添加指定规则（临时）
+    ```console
+    iptables -I INPUT -s [source_ip] -p tcp -j ACCEPT
+    iptables -I INPUT -s [source_ip] -p tcp -j DROP
+    ```
 
-        $ iptables -I INPUT -s [source_ip] -p tcp -j ACCEPT
-        $ iptables -I INPUT -s [source_ip] -p tcp -j DROP
 - 禁止和开放端口（dport：目标端口，sport：来源端口）
+    ```console
+    iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+    iptables -A OUTPUT -p tcp --sport 22 -j ACCEPT
+    ```
 
-        $ iptables -A INPUT -p tcp --dport 22 -j ACCEPT
-        $ iptables -A OUTPUT -p tcp --sport 22 -j ACCEPT
-- 保存规则
+- 禁止访问指定 IP 和端口
+    ```console
+    iptables -A OUTPUT -p tcp -d [target_ip] --dport [target_port] -j DROP
+    ```
 
-        $ service iptables save
+- 重启
+    ```console
+    service iptables restart
+    ```
+
 ## 七、进程
 - 查看进程启动时间
     ```console
@@ -178,49 +228,61 @@ grep命令的作用是在目录中根据`文件内容`搜索文件。
     ```
 ## 八、目录与文件
 - 查看目录或文件被用户占用情况（-u, --user; -v, --verbose）
+    ```console
+    fuser -uv [file]
+    ```
 
-        $ fuser -uv [file]
 - 查看目录或文件被进程占用情况
-
-        $ lsof +D [file]
+    ```console
+    lsof +D [file]
+    ```
 
 - 查看进程打开的文件详情、查询进程打开的文件数量
-
-        $ lsof -p [pid]
-        $ lsof -p [pid] | wc -l
+    ```
+    lsof -p [pid]
+    lsof -p [pid] | wc -l
+    ```
 
 ## 九、用户与用户组
 - 创建用户
-
-        $ useradd [username]
+    ```console
+    useradd [username]
+    ```
 
 - 修改用户密码（新创建的用户没有设置密码，需要使用`passwd`命令来修改密码）
-
-        $ passwd [username]
+    ```console
+    passwd [username]
+    ```
 
 - 把用户加到groupname组（并没有改变主属组）
-
-        $ usermod -G [groupname] [username]
+    ```console
+    usermod -G [groupname] [username]
+    ```
 
 - 把username的主属组修改为groupname
-
-        $ usermod -g [groupname] [username]
+    ```console
+    usermod -g [groupname] [username]
+    ```
 
 - 删除用户
-
-        $ userdel [username]
+    ```console    
+    userdel [username]
+    ```
 
 - 创建用户组
-
-        $ groupadd [groupname]
+    ```console
+    groupadd [groupname]
+    ```
 
 - 删除用户组
-
-        $ groupdel [groupname]
+    ```console
+    groupdel [groupname]
+    ```
 
 - 查询用户所属组
-
-        $ groups [username]
+    ```console
+    groups [username]
+    ```
 
 ## 十、散列
 - md5
