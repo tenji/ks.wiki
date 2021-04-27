@@ -1,12 +1,12 @@
 # Tomcat 高并发及性能调优
 
-## Tomcat 的连接器（Connector）
+## 一、Tomcat 的连接器（Connector）
 
-#### BIO (Blocking IO)
+#### 1.1 BIO (Blocking IO)
 
 在 BIO 实现的 Connector 中，处理请求的主要实体是 JioEndpoint 对象。JioEndpoint 维护了 Acceptor 和 Worker：Acceptor 接收 Socket，然后从 Worker 线程池中找出空闲的线程处理 Socket，如果 Worker 线程池没有空闲线程，则 Acceptor 将阻塞。其中 Worker 是 Tomcat 自带的线程池，如果通过 <Executor> 配置了其他线程池，原理与 Worker 类似。
 
-#### NIO (Non-Blocking IO)
+#### 1.2 NIO (Non-Blocking IO)
 
 在 NIO 实现的 Connector 中，处理请求的主要实体是 NioEndpoint 对象。NioEndpoint 中除了包含 Acceptor 和 Worker 外，还是用了 Poller，但是 Acceptor 接收 Socket 后，不是直接使用 Worker 中的线程处理请求，而是先将请求发送给了 Poller，而 Poller 是实现 NIO 的关键。Acceptor 向 Poller 发送请求通过队列实现，使用了典型的订阅模式。在 Poller 中，维护了一个 Selector 对象；当 Poller 从队列中取出 Socket 后，注册到该 Selector 中；然后通过遍历 Selector，找出其中可读的 Socket，并使用 Worker 中的线程处理相应请求。与 BIO 类似，Worker 也可以被自定义的线程池代替。
 
@@ -23,7 +23,7 @@ Tomcat 的 NioEndpoint 组件虽然实现比较复杂，但基本原理就是上
 
 正是由于使用了 I/O 多路复用，Poller 内部本质就是持有 Java Selector 检测 channel 的 I/O 事件，当数据可读写的时候创建 SocketProcessor 任务丢到线程池执行，也就是少量线程监听读写事件，接着专属的线程池执行读写，提高性能。
 
-#### APR (Apache Portable Runtime)
+#### 1.3 APR (Apache Portable Runtime)
 
 安装起来最困难，但是从操作系统级别来解决异步的 IO 问题，大幅度的提高性能。此种模式下，必须要安装 apr 和 native，直接启动就支持 apr。APR 是在 Tomcat 上运行高并发应用的首选模式。
 
@@ -33,11 +33,11 @@ APR（Apache Portable Runtime Libraries）是 Apache 可移植运行时库，它
 
 更多关于 JAVA IO 的内容，请查看：[JAVA IO](https://github.com/tenji/ks/wiki/JAVA-IO)
 
-## Tomcat 调优
+## 二、Tomcat 调优
 
-#### JVM 调优
+#### 2.1 JVM 调优
 
-#### Tomcat 参数调优
+#### 2.2 Tomcat 参数调优
 
 ## 参考链接
 - [Tomcat 高并发之道与性能调优](https://segmentfault.com/a/1190000023657729)
