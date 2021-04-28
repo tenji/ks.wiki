@@ -37,7 +37,14 @@ APR（Apache Portable Runtime Libraries）是 Apache 可移植运行时库，它
 
 #### 2.1 JVM 调优
 
-#### 2.2 Tomcat 参数调优
+#### 2.2 关闭 DNS 反向查询
+
+当 WEB 应用程序想要记录客户端的信息时，它也会记录客户端的 IP 地址或者通过域名服务器查找机器名转换为 IP 地址。DNS 查询需要占用网络，并且包括可能从很多很远的服务器或者不起作用的服务器上去获取对应的 IP 的过程，这样会消耗一定的时间。为了消除 DNS 查询对性能的影响我们可以关闭 DNS 查询，所以在`connector port="8080"`中加入：
+```
+enableLookups=“false”
+```
+
+#### 2.3 Tomcat 参数调优
 
 ## 参考链接
 - [Tomcat 高并发之道与性能调优](https://segmentfault.com/a/1190000023657729)
