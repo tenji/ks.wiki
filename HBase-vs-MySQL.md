@@ -4,6 +4,10 @@ MySQL + HBase 是我们日常应用中常用的两个数据库，分别解决应
 
 ## 一、部署架构
 
+![MySQL部署架构](https://github.com/tenji/ks/blob/master/wiki/database/hbase%20vs%20mysql/mysql%20architecture.png)
+
+![HBase部署架构](https://github.com/tenji/ks/blob/master/wiki/database/hbase%20vs%20mysql/hbase%20architecture.png)
+
 相比 MySQL，HBase 的架构特点：
 
 1. 完全分布式（数据分片、故障自恢复）
@@ -16,12 +20,22 @@ MySQL + HBase 是我们日常应用中常用的两个数据库，分别解决应
 
 ## 二、引擎架构
 
+![MySQL引擎结构](https://github.com/tenji/ks/blob/master/wiki/database/hbase%20vs%20mysql/mysql%20engine.png)
+
+![HBase引擎结构](https://github.com/tenji/ks/blob/master/wiki/database/hbase%20vs%20mysql/hbase%20engine.png)
+
+![HBase Bulkload](https://github.com/tenji/ks/blob/master/wiki/database/hbase%20vs%20mysql/hbase%20bulkload.png)
+
 由引擎架构（B+ Tree vs LSM Tree）看到的能力差异：
 
 1. MySQL：读写均匀、存在空间碎片
 2. 侧重于写、存储紧凑无浪费、IO 放大、数据导入能力强
 
 ## 三、生态
+
+![MySQL生态](https://github.com/tenji/ks/blob/master/wiki/database/hbase%20vs%20mysql/mysql%20ecology.png)
+
+![HBase生态](https://github.com/tenji/ks/blob/master/wiki/database/hbase%20vs%20mysql/hbase%20ecology.png)
 
 由生态看到的能力差异：
 
