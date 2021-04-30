@@ -8,6 +8,8 @@
 
 #### 1.2 NIO (Non-Blocking IO)
 
+![NioEndpoint](https://github.com/tenji/ks/blob/master/wiki/java/javaee/javaee%20container/Tomcat/tomcat%20high%20concurrency%20and%20performance%20optimization/nioendpoint.jpeg)
+
 在 NIO 实现的 Connector 中，处理请求的主要实体是 NioEndpoint 对象。NioEndpoint 中除了包含 Acceptor 和 Worker 外，还是用了 Poller，但是 Acceptor 接收 Socket 后，不是直接使用 Worker 中的线程处理请求，而是先将请求发送给了 Poller，而 Poller 是实现 NIO 的关键。Acceptor 向 Poller 发送请求通过队列实现，使用了典型的订阅模式。在 Poller 中，维护了一个 Selector 对象；当 Poller 从队列中取出 Socket 后，注册到该 Selector 中；然后通过遍历 Selector，找出其中可读的 Socket，并使用 Worker 中的线程处理相应请求。与 BIO 类似，Worker 也可以被自定义的线程池代替。
 
 通过上述过程可以看出，在 NioEndpoint 处理请求的过程中，无论是 Acceptor 接收 Socket，还是线程处理请求，使用的仍然是阻塞方式。但在“读取 Socket 并交给 Worker 中的线程”的这个过程中，使用非阻塞的 NIO 实现，这是 NIO 模式与 BIO 模式的最主要区别（其他区别对性能影响较小，暂时略去不提）。而这个区别，在并发量较大的情形下可以带来 Tomcat 效率的显著提升：
@@ -23,7 +25,19 @@ Tomcat 的 NioEndpoint 组件虽然实现比较复杂，但基本原理就是上
 
 正是由于使用了 I/O 多路复用，Poller 内部本质就是持有 Java Selector 检测 channel 的 I/O 事件，当数据可读写的时候创建 SocketProcessor 任务丢到线程池执行，也就是少量线程监听读写事件，接着专属的线程池执行读写，提高性能。
 
-#### 1.3 APR (Apache Portable Runtime)
+#### 1.3 NIO2 (AIO, Asynchronous IO)
+
+![Nio2Endpoint](https://github.com/tenji/ks/blob/master/wiki/java/javaee/javaee%20container/Tomcat/tomcat%20high%20concurrency%20and%20performance%20optimization/nio2endpoint.jpeg)
+
+Nio2Acceptor 扩展了 Acceptor，用异步 I/O 的方式来接收连接，跑在一个单独的线程里，也是一个线程组。Nio2Acceptor 接收新的连接后，得到一个 AsynchronousSocketChannel，Nio2Acceptor 把 AsynchronousSocketChannel 封装成一个 Nio2SocketWrapper，并创建一个 SocketProcessor 任务类交给线程池处理，并且 SocketProcessor 持有 Nio2SocketWrapper 对象。
+
+Executor 在执行 SocketProcessor 时，SocketProcessor 的 run 方法会调用 Http11Processor 来处理请求，Http11Processor 会通过 Nio2SocketWrapper 读取和解析请求数据，请求经过容器处理后，再把响应通过 Nio2SocketWrapper 写出。
+
+Nio2Endpoint 中没有 Poller 组件，也就是没有 Selector。因为在异步 I/O 模式下，Selector 的工作交给内核来做了。
+
+#### 1.4 APR (Apache Portable Runtime)
+
+![AprEndpoint](https://github.com/tenji/ks/blob/master/wiki/java/javaee/javaee%20container/Tomcat/tomcat%20high%20concurrency%20and%20performance%20optimization/aprendpoint.jpeg)
 
 安装起来最困难，但是从操作系统级别来解决异步的 IO 问题，大幅度的提高性能。此种模式下，必须要安装 apr 和 native，直接启动就支持 apr。APR 是在 Tomcat 上运行高并发应用的首选模式。
 
