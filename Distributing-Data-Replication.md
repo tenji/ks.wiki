@@ -1,0 +1,12 @@
+# 分布式数据复制
+
+## The Basic
+
+## The Dynamo-style
+
+## The Lag Problem
+
+## 参考链接
+- [Distributing Data: Replication(1) -- The Basic](https://zhuanlan.zhihu.com/p/34841946)
+- [Distributing Data: Replication(2) -- The Dynamo-style](https://zhuanlan.zhihu.com/p/35679495)
+- [Distributing Data: Replication(3) -- The Lag Problem](https://zhuanlan.zhihu.com/p/35889792)
