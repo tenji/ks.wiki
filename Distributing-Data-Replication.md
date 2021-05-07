@@ -10,3 +10,5 @@
 - [Distributing Data: Replication(1) -- The Basic](https://zhuanlan.zhihu.com/p/34841946)
 - [Distributing Data: Replication(2) -- The Dynamo-style](https://zhuanlan.zhihu.com/p/35679495)
 - [Distributing Data: Replication(3) -- The Lag Problem](https://zhuanlan.zhihu.com/p/35889792)
+- [分布式系统下如何进行数据复制？(上)](https://cloud.tencent.com/developer/article/1178281)
+- [分布式系统下如何进行数据复制？(下)](https://cloud.tencent.com/developer/article/1178282)
