@@ -2,6 +2,10 @@
 
 ## 一、CAP
 
+<div align=center>
+<img src="https://github.com/tenji/ks/blob/master/wiki/distributed/basic%20concepts%20of%20distribution/cap.png"/>
+</div>
+
 - **C**onsistency 一致性（节点或系统中所有可用数据）
 
     在分布式环境下，一致性是指数据在多个副本之间能否保持一致的特性。在一致性的需求下，当一个系统在数据一致的状态下执行更新操作后，应该保证系统的数据仍然处于一直的状态。
