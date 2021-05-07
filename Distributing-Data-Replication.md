@@ -2,6 +2,12 @@
 
 ## The Basic
 
+### Replication Methods
+
+### Life and Death to a Node
+
+### Replication In Practice: The Log
+
 ## The Dynamo-style
 
 ## The Lag Problem
