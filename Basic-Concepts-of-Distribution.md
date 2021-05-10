@@ -57,9 +57,9 @@ CAP 与 BASE 关系为：
 ## 四、常用分布式数据库举例
 
 - HBase、HyperTable 和 BigTable，满足 CP 性质。
-- Cassandra、Dynamo 和 Voldemort，满足 AP性质。
+- Cassandra、Dynamo 和 Voldemort，满足 AP 性质。
 
-
+数据复制采用 Leaderless Replication 的数据库都是满足 AP 放弃 C 的，关于分布式复制，请查看：https://github.com/tenji/ks/wiki/Distributing-Data-Replication
 
 ## 参考链接
 - [CAP定理与BASE理论](https://zhuanlan.zhihu.com/p/58538411)
