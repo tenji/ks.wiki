@@ -1,16 +1,107 @@
 # 分布式数据复制
 
-## The Basic
+## 一、The Basic
 
-### Replication Methods
+### 1.1 Replication Methods
 
-### Life and Death to a Node
+#### 1.1.1 同步复制
 
-### Replication In Practice: The Log
+写操作复制到从库之后才返回。
 
-## The Dynamo-style
+这里隐藏着一个一致性问题：数据变更需要在多个节点上同时对外可见。
 
-## The Lag Problem
+但是在现实中：
+
+1. 写操作在各个节点上，谁先生效呢？或者，如何避免脏读？（Kafka 使用 HW 水位值来避免脏读，[Kafka 副本备份机制](https://github.com/tenji/ks/wiki/Kafka-Replica-Protocol)）
+2. 写操作不一定都能成功执行，例如硬盘空间不足导致执行失败。是不是要有分布式事务来保证？
+
+因此同步复制在实现的过程中有时需要借鉴一些事务的原理或者借助某种一致性（consensus）算法来保证一致性（consistency）。
+
+下面我们来看一个比较特殊的同步复制实现。
+
+#### 1.1.2 链式复制（Chain Replication）
+
+ChainReplication（[Object Storage on CRAQ: High-throughput chain replication for read-mostly workloads](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/terrace/terrace.pdf)）是同步复制的一种。
+
+一个集群中有多条链，一条链由多个节点组成。一个链式结构如下图：
+
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributing%20data%20replication/chain%20replication1.png)
+
+写操作只能在头结点进行，并且按链复制到尾结点。只有尾结点写成功了，头结点的写请求才返回（Committed）。读操作可以在任意结点进行，因此为了达到一致性，CR 在使用 MVCC（Multi-Version Concurrent Control）的同时，还有其独特的方法：
+
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributing%20data%20replication/chain%20replication2.jpeg)
+
+初始所有的节点都保存数据 V1。对于新的写操作 V2，节点并不直接用 V2 覆盖 V1，而是将 V1 和 V2 并存。如果节点的读操作发现有多个版本的数据，先去尾节点询问它所保存的数据的最新版本。如果 V2 的变化已经复制到尾结点了，说明写操作 V2 已经 Commit，这时就可以将 V2 返回给客户端。否则的话还是返回旧版本的数据 V1。
+
+那么什么时候才能删除旧版本 V1 呢？注意到写操作是从头结点链式复制到尾结点，那么写操作的结果（ACK）就是从尾结点链式传递到头结点。每个结点收到下一个结点的 ACK 时，就可以删除旧版本的数据了。
+
+链式复制和主从复制很像，例如写操作都是单向的复制（Paxos 和 Viewstamped Replication 都有可能产生双向复制）以及没有用到任何分布式一致性协议等。当一条链只有 2 个节点时（HEAD 和 TAIL），链式复制看起来和主从复制没有什么不同。然而如果有多于 2 个节点时，链式复制和主从复制就有很大区别了：
+
+1. 链式复制的每个节点（除了尾结点）都会产生写复制操作，而主从复制的写复制操作集中在主节点，这样就增加了主节点的负担；
+2. 主从复制要想提供强一致性（consistency），一般都会用上分布式一致性（consensus）算法；而链式复制由于写复制的顺序性，更容易实现强一致性。
+
+当然链式复制也有缺点，就是写操作相比主从复制要慢。链式复制的写复制不能并行，只能沿着链传递。实现上可以有一些优化，例如利用 Multicast 来节省写复制和 ACK 的时间；或者是将写复制 batch（pipeline）化。但是两者本质上还是 Serial VS Parallel。
+
+#### 1.1.3 异步复制
+
+写操作在主库成功后直接返回。大部分的数据库都支持这种模式。
+
+#### 1.1.4 半同步复制
+
+一部分从库与主库保持同步复制，另一部分从库与主库使用异步复制。
+
+MySQL 支持半同步复制。在 5.7 版本中，新增了一个真正的不丢数据的半同步复制方法，[Loss-Less Semisync](https://my-replication-life.blogspot.com/2013/09/loss-less-semi-synchronous-replication.html)。
+
+写操作首先在主库上做好准备，而后直到确认相应的 binlog 复制到从库之后，才在主库上生效（对客户端可见）。
+
+
+### 1.2 Replication In Practice: The Log
+
+实现主从复制的通常方法是日志（Replication Log）。常见有以下4种：
+
+#### 1.2.1 Statement-based Replication
+
+这是最简单的复制方法。Leader 把每个写请求记录到日志中，复制到 Replica；Replica 直接重新执行这些写请求。这种复制方法有以下几个缺点：
+
+1. 如果写请求调用了非确定性的函数，例如 MySQL 的获取时间函数 NOW() 或者产生随机数函数 RAND()，那么这些函数返回的结果就有可能不同。从而造成了 Leader 和 Replica 之间的数据不一致；
+2. 写请求在 Replica 的“重放”必须与 Leade r完全一致，否则就可能产生不一致的结果。例如，MySQL 中两条写操作同时依赖自增 ID，那么这两条写操作在从库的执行顺序必须与主库相同。这种顺序性的要求就限制了复制过程的吞吐量和速度。
+3. 如果写操作有`side-effect`，那么还是有可能造成不一致（除非`side-effect`是确定性的）。例如 Redis 在 2.8 版本对`expire`命令的复制，就有可能造成 key 在主从库之间的过期时间不同。
+
+这种复制方法也有优点，就是 Replication Log 可以非常小，方便传输。例如，执行一条影响 100 行的`update`语句，如果使用 Statement-based Replication，那么体现在 Replication Log 中可能就是一行；而如果使用 Row-based Replication，那么 Replication Log 可能会有 100 行。
+
+MySQL 在 5.1 版本之前使用这种复制模式。现在，MySQL 默认使用的复制模式是 Row-based Replication。
+
+#### 1.2.2 Write-ahead log (WAL) shipping
+
+某些数据库在 apply 变更之前，先把变更写入一个日志，这个日志就是 Write-ahead log（WAL）。WAL shipping 就是把 Leader 的 WAL 直接发送给 Replica，从而 Replica 可以构建出与 Leader 一模一样的数据集。注意这种方式和 Statement-based Replication 有一个根本的不同之处，在于 WAL 并不是写请求（Statement），而是相对底层的，数据库内部的变更。所以上文讨论的 Statement-based Replication 的缺点不适用于 WAL shipping。
+
+WAL shipping 有自己的缺点，就是日志格式和数据库底层存储引擎密切相关。一旦数据库所使用的存储引擎发生了变化，例如从 B-Tree 变更为 LSM-Tree，WAL 通常不可能适应（PS：Statement-based Replication 就没有这个问题）。
+
+PostgreSQL使用这种复制方式。
+
+#### 1.2.3 Logical (row-based) log replication
+
+如果把上文提及的 WAL 抽象一下，制定一个与底层存储引擎无关的数据变更日志格式，再复制这个日志，不就可以避免 WAL shipping 的缺点了吗？Logical log replication 正是基于这种想法。例如 MySQL 就在行（row）层面上的做了抽象：
+
+1. 对于一条新插入的行，Logical Log 包含了所有列（column）的数据；
+2. 对于被删除的一行，Logical Log含有足够的信息来唯一定位这一行；
+3. 对于被更新的一行，Logical Log 除了含有足够的信息来唯一定位这一行以外，还包含了更新的数据。
+
+这种复制方式还带来了其他好处，就是我们可以独立解析 Logical Log，“伪装”成一个 Replica，将数据另做它用。例如阿里巴巴的 MySQL 异步复制工具 Canal，或者 Facebook 的 Wormhole。
+
+#### 1.2.4 Trigger-based Replication
+
+这种复制方式其实可以认为是独立于数据库之外的一种方式。这种方式允许业务代码来决定具体的复制逻辑。例如 MySQL 的 Trigger，我们可以在触发时自己将数据写到其他地方。
+
+## 二、The Dynamo-style
+
+我们讨论的复制方式都是基于一个“主从复制”的概念，即数据库的不同节点各有角色（主或从），数据变更的复制操作由主节点或从节点发起，最终达到主从之间的数据一致。
+
+2007年，亚马逊发布了著名的 Dynamo 论文`Dynamo: Amazon's Highly Available Key-value Store`，使一种特殊的“复制”方式引起了广泛关注：Leaderless Replication。使用 Leaderless Replication 的数据库集群中，各节点没有主从之分，都是独立的。在这种数据库中，数据一致性并不是最重要的，最重要的是集群的可用性。（相当于在 CP 和 AP 中选择了 AP。）
+
+Riak，Cassandra 和 Voldemort 是3个受 Dynamo 启发的，使用了 Leaderless Replication 的开源数据库，所以这一类数据库也被称为`Dynamo-style`数据库。
+
+## 三、The Lag Problem
 
 ## 参考链接
 - [Distributing Data: Replication(1) -- The Basic](https://zhuanlan.zhihu.com/p/34841946)
