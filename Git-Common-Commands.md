@@ -113,7 +113,7 @@ $ git commit [file1] [file2] ... -m [message]
 - 删除远程分支  
 `$ git push origin --delete [branch-name]`
 - 新增远程仓库  
-`git remote add [branch-name] [branch-url]`
+`git remote add [repo-name] [repo-url]`
 
 ## 标签
 - 列出所有tag  
