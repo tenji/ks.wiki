@@ -6,6 +6,20 @@
 
 ## 三、Java 多线程
 
+### 3.1 synchronized
+
+### 3.2 Lock
+
+#### 3.2.1 AQS
+
+#### 3.2.2 ReentrantLock
+
+- 原理
+
+- 公平锁与非公平锁
+
+#### 3.2.3 ReentrantReadWriteLock
+
 ## 四、Java 虚拟机
 
 ## 五、MySQL （Inno DB）
