@@ -101,6 +101,50 @@ PostgreSQL使用这种复制方式。
 
 Riak，Cassandra 和 Voldemort 是3个受 Dynamo 启发的，使用了 Leaderless Replication 的开源数据库，所以这一类数据库也被称为`Dynamo-style`数据库。
 
+### 2.1 quorum-write and quorum-read
+
+在 Leaderless 的数据库集群中，客户端把读写请求直接（或通过一个 coordinator proxy 间接）发往多个节点，通过合并多个节点的执行结果来判断此次请求成功与否。于是我们有了第一个问题：如何判断读写请求是否成功？
+
+在一个有 n 个节点的数据库集群中，我们把读写请求同时发往所有节点。我们定义“w”为写操作成功的节点数，“r”为读操作成功的节点数；只要 w + r > n，我们就能确定集群中至少有1个节点是在读操作时返回了最新数据的，因为读操作的节点集合和写操作的节点集合必然有交集：
+
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributing%20data%20replication/quorum-write%20and%20quorum-read.jpeg)
+
+我们称满足在至少 w 个节点执行成功的写操作为“quorum-write”，在至少 r 个节点执行成功的读操作为“quorum-read”。只要客户端（或 coordinator proxy）发现此次操作是quorum-write 或 quorum-read，那么它就可以判断此次操作成功了。
+
+> 注意：quorum 不等于 majority（n / 2 + 1），只要满足读操作成功集合和写操作成功集合有交集即可。通常选取 quorum = majority，是因为这样选择在满足 w + r > n 时，还可以容忍至多 n / 2 个节点失败。在上图的例子中，n = 5，w = r = 3，但是我们可以使 w = r = 2，同时加上条件“读或写必须在节点3上执行成功”。这样也可以形成 quorum-write 和 quorum-read。
+
+在 dynamo-style 的数据库中，w 和 r 一般是可以调整的。例如在读多写少的场景中，我们可以设置 w = n，r = 1。这样做使得读操作在实现时可以随机选择任意一个节点，保证了读操作的快速；缺点也是很显然的：写操作必须在所有节点上生效，因此任何一个节点不可用都会造成写操作失败（quorum-write 失败）。
+
+### 2.2 read-repair and anti-entropy
+
+在 quorum-write 中，w可以小于 n。这就意味着某些节点的数据并不一定是最新的，例如当一个节点刚刚从不可用中恢复时。为了保证数据的一致性，dynamo-style 的数据库一般有两种方法：
+
+#### 2.2.1 read-repair
+
+当客户端在 quorum-read 中读取到了旧的数据时，它可以把更新的数据写回包含旧数据的节点中。如下图：
+
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributing%20data%20replication/read-repair%20and%20anti-entropy.jpeg)
+
+user2345 的读操作返回后，发现 Replica3 返回了旧的数据（version = 6）。于是 user2345 随后向 Replica3 发起一次写请求，把新数据（version = 7）写入。
+
+#### 2.2.2 anti-entropy
+
+这种方式是指数据库集群中另有一个独立进程，不断地比较各节点中数据的一致性并修复。
+
+read-repair 适用于读操作比较频繁的数据。如果读操作不频繁，含有旧数据的节点就迟迟无法更新；这个时候我们就需要 anti-entropy，使得读操作即使不发生，我们也能保障数据的一致。所以这两种方式通常需要结合起来进行。
+
+### 2.3 strict-quorum and sloppy-quorum
+
+我们提到的以 quorum-read 和 quorum-write 来判断读写是否成功的方式，通常被称为“strict-quorum”。在 Leaderless 数据库集群中，可用性通常是最优先的目标；而 strict-quorum 有时并不能达到最高的可用性。例如在发生了网络分区的情况下，某些客户端只能连通一部分（不包含 w 或 r 的）数据库节点，从而无法形成 quorum-read 或 quorum-write，造成读或写失败。
+
+在实际的数据库集群中，数据通常是分片（sharding）存储的。因此上面提到的 n 并不一定是集群中的总节点数。例如一个集群有5个节点 ABCDE，用户1的数据按分片规则保存在节点 ABC 上，那么 n = 3，w 和 r 在 ABC 3个节点中选出。
+
+结合数据分片存储的特性，为了提高可用性，我们可以使用“sloppy-quorum”：w 和 r 可以在 n 个节点之外选取。换言之，在一个总节点数为 m（大于 n）的集群中，w 和 r 可以在 m 中任意选取，而不必只能限制在 n 个节点之内。使用上文的例子，m = 5，n = 3，w = r = 2，当节点 B 或 C 不可用时，用户1的数据可以写到 D 或 E，从而保证了可用性。
+
+但是当 B 或 C 恢复后，quorum 只能在 ABC 当中选取，写到 DE 的数据岂不是相当于丢失了吗？为了解决这个问题，我们有“hinted-handoff”：用户1的数据在写入节点 D 或 E 时，会额外加上一些信息指明这些数据是本应该被写入 B 或 C 的；当 BC 恢复时，DE 会把用户1的数据写回 BC。
+
+sloppy-quorum 加上 hinted-handoff，最大程度地保障了数据库的可用性，但是也进一步增大了数据不一致的可能性。而这种选择也正是适合 dynamo-style 数据库的特性：choose "AP" over "CP"。
+
 ## 三、The Lag Problem
 
 ## 参考链接
