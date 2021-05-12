@@ -10,15 +10,17 @@
 
 ### 3.2 Lock
 
-#### 3.2.1 AQS
+#### 3.2.1 CAS
 
-#### 3.2.2 ReentrantLock
+#### 3.2.2 AQS
+
+#### 3.2.3 ReentrantLock
 
 - 原理
 
 - 公平锁与非公平锁
 
-#### 3.2.3 ReentrantReadWriteLock
+#### 3.2.4 ReentrantReadWriteLock
 
 ## 四、Java 虚拟机
 
