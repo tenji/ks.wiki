@@ -6,7 +6,7 @@
 ```Java
 public class SpinLock {
 
-  private AtomicReference<Thread> sign =new AtomicReference<>();
+  private AtomicReference<Thread> sign = new AtomicReference<>();
 
   public void lock(){
     Thread current = Thread.currentThread();
