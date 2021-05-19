@@ -7,7 +7,11 @@
 
 为了减少 CPU 等待 IO 的时间，让 CPU 有更多的时间是花在运算上，最简单的思路就是减少 IO 等待的时间，基于这个思路所以就有了高速缓存增加了高速缓存（L1, L2, L3, 主存）。
 
+![](https://github.com/tenji/ks/blob/master/wiki/concurrent/Three%20Root%20Causes%20of%20Concurrency%20Problems/4.jpeg)
+
 在计算机系统中，CPU 高速缓存是用于减少处理器访问内存所需的时间，其容量远小于内存，但其访问速度却是内存 IO 的几十上百倍。当处理器发出内存访问请求时，会先查看高速缓存内是否有请求数据。如果存在（命中），则不需要访问内存直接返回该数据；如果不存在（失效），则要先把内存中的相应数据载入缓存，再将其返回处理器。
+
+![](https://github.com/tenji/ks/blob/master/wiki/concurrent/Three%20Root%20Causes%20of%20Concurrency%20Problems/5.jpeg)
 
 ### 并发问题根源之二：缓存导致的可见性问题
 
@@ -16,6 +20,8 @@
 然后 CPU 再对缓存里面的数据进行更新等操作，最后 CPU 把缓存区里面的数据更新到内存。
 
 磁盘、内存、CPU缓存会按如下形式协作。
+
+![](https://github.com/tenji/ks/blob/master/wiki/concurrent/Three%20Root%20Causes%20of%20Concurrency%20Problems/6.png)
 
 缓存导致的可见性问题就是指我们在操作 CPU 缓存过程中，由于多个 CPU 缓存之间独立不可见的特性，导致共享变量的操作结果无法预期。
 
