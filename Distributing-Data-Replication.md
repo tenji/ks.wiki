@@ -147,6 +147,42 @@ sloppy-quorum 加上 hinted-handoff，最大程度地保障了数据库的可用
 
 ## 三、The Lag Problem
 
+异步复制作为一种最常见的复制方式，我们有必要知道异步复制所引起的一些数据一致性方面的问题。异步复制是写操作在主库上生效后，立刻返回给客户端；相应的数据变更随后异步复制到从库。因此这里有一个主从库之间数据**不一致**的`时间窗口`，或者说`Replication Lag`。如果客户端没有意识到这个 Replication Lag 的存在，并加以防范的话，很容易引发各种问题。
+
+下面我们讨论3种因为 Replication Lag 的存在导致数据不一致，可能产生的问题和解决方法。
+
+### 3.1 read-your-writes
+
+read-your-writes consistency 是单用户的写操作的结果需要立刻对其后续的读操作可见。注意这里重点是**读取自己所做的变更**，其他用户所做的变更不需要立即可见。
+
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributing%20data%20replication/read-your-writes.png)
+
+如图，用户在主库插入一条记录。在这条记录还没复制到从库之前，就向从库发起了读请求；读请求返回空。这在用户看来，就是他刚刚插入的记录丢失了。
+
+解决方法可以是在用户向主库的写操作完成之后，一段时间（大于主从同步延迟）内，所有依赖该写操作的读操作都请求主库。
+
+### 3.2 monotonic-reads
+
+monotonic-reads（单调读）consistency 是指用户不会读取到“回退（backwards in time）”的数据。
+
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributing%20data%20replication/monotonic-reads.png)
+
+例如上图，用户 B 在从库1上已经读取到了用户 A 插入的动态，接着又重新发起一次相同的请求；新的请求在从库2上被执行，而从库2此时还没有复制到用户A插入的动态，因此从库2给用户B返回空。这在用户 B 看来，就是读的数据丢失或者回退了。
+
+要获得单调读的一致性，可以将用户的 session 和读取的从库做一个绑定。例如用户 A 只读从库1，用户 B 只读从库2，从而避免从库之间数据不一致带来的非单调读。
+
+我们在使用多个从库时，要特别小心保证单调读一致性。
+
+### 3.3 consistent prefix reads
+
+这种不一致常见于数据被分片了的数据库中。每个数据分片有独立的主从，独立的 Replication Lag；因此，当多个有先后顺序（或因果关系）的写操作分散到不同的分片中时，读操作（或观察者）可能读取（观察）到不同顺序的数据变更，从而违背了写操作的先后顺序（因果关系）。
+
+![](https://github.com/tenji/ks/blob/master/wiki/distributed/distributing%20data%20replication/consistent%20prefix%20reads.png)
+
+如上图，用户A顺序插入两条动态，写到两个分片当中；用户 B 监听（subscribe）A 的动态变更。由于两个分片的主从复制延迟时间不同，B 有可能看到 A 的错误顺序的动态。
+
+consistent prefix 意味着读操作观察到之前的（“prefix”）数据变更顺序必须和写操作顺序是一致的（“consistent”）。因此我们可以把需要顺序生效或者有因果关系的写操作都放在同一个数据分片中，从而提供 consistent prefix read。
+
 ## 参考链接
 - [Distributing Data: Replication(1) -- The Basic](https://zhuanlan.zhihu.com/p/34841946)
 - [Distributing Data: Replication(2) -- The Dynamo-style](https://zhuanlan.zhihu.com/p/35679495)
