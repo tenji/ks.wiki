@@ -11,6 +11,7 @@
     *   [处理性能异常低下](#处理性能异常低下)
 *   [让分析线程堆变得更容易的编码方法](#让分析线程堆变得更容易的编码方法)
     *   [给线程命名](#给线程命名)
+    *   [获取更详细的信息](#获取更详细的信息)
 *   [注意事项](#注意事项)
 
 JVM线程转储（JVM Thread Dump）是在指定时间获取的线程快照，它可以提供所有创建的Java线程的完整列表。
@@ -154,7 +155,96 @@ Java线程可以分为两种：
 第二个原因是**连接异常**。 当与DBMS的连接一直异常时，线程会一直等待直到超时。在这种情况下，即使多次抓取线程快照并比较，你可以发现与DBMS相关的线程会一直处于 BLOCKED 状态。然后通过调整超时时间等数值，可以在一定程度上提高系统处理性能。
 <h2 id="让分析线程堆变得更容易的编码方法">让分析线程堆变得更容易的编码方法</h2>
 
-<h2 id="给线程命名">给线程命名（Naming Threads）</h2>
+<h3 id="给线程命名">给线程命名（Naming Threads）</h3>
+
+当使用`java.lang.Thread`对象创建线程时，该线程将被命名为 Thread-(Number)。当使用`java.util.concurrent.DefaultThreadFactory`对象创建线程时，该线程将被命名为 pool-(Number)-thread-(Number)。当分析应用程序的数万到数千个线程时，如果所有线程仍然有其默认名称，分析它们就变得非常困难，因为很难区分要分析的线程。
+
+因此，建议你养成创建新线程时为线程命名的习惯。
+
+当您使用`java.lang.Thread`创建线程时，您可以通过使用 creator 参数为线程指定一个自定义名称。
+
+```Java
+public Thread(Runnable target, String name);
+public Thread(ThreadGroup group, String name);
+public Thread(ThreadGroup group, Runnable target, String name);
+public Thread(ThreadGroup group, Runnable target, String name, long stackSize);
+```
+
+当你使用`java.util.concurrent.ThreadFactory`创建线程时，你可以通过生成你自己的 ThreadFactory 来命名它。如果你不需要特殊功能，那么您可以使用 MyThreadFactory，如下所述：
+
+```Java
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class MyThreadFactory implements ThreadFactory {
+  private static final ConcurrentHashMap<String, AtomicInteger> POOL_NUMBER =
+                                                       new ConcurrentHashMap<String, AtomicInteger>();
+  private final ThreadGroup group;
+  private final AtomicInteger threadNumber = new AtomicInteger(1);
+  private final String namePrefix;
+
+  public MyThreadFactory(String threadPoolName) {
+
+      if (threadPoolName == null) {
+          throw new NullPointerException("threadPoolName");
+      }
+            POOL_NUMBER.putIfAbsent(threadPoolName, new AtomicInteger());
+
+      SecurityManager securityManager = System.getSecurityManager();
+      group = (securityManager != null) ? securityManager.getThreadGroup() :
+                                                    Thread.currentThread().getThreadGroup();
+
+      AtomicInteger poolCount = POOL_NUMBER.get(threadPoolName);
+
+      if (poolCount == null) {
+            namePrefix = threadPoolName + " pool-00-thread-";
+      } else {
+            namePrefix = threadPoolName + " pool-" + poolCount.getAndIncrement() + "-thread-";
+      }
+  }
+
+  public Thread newThread(Runnable runnable) {
+      Thread thread = new Thread(group, runnable, namePrefix + threadNumber.getAndIncrement(), 0);
+
+      if (thread.isDaemon()) {
+            thread.setDaemon(false);
+      }
+
+      if (thread.getPriority() != Thread.NORM_PRIORITY) {
+            thread.setPriority(Thread.NORM_PRIORITY);
+      }
+
+      return thread;
+  }
+}
+```
+
+<h3 id="获取更详细的信息">使用 MBean 获取更详细的信息（Obtaining More Detailed Information by Using MBean）</h3>
+
+你可以使用 MBean 获取 ThreadInfo 对象。你还可以通过使用 ThreadInfo 获取通过线程转储难以获取的更多信息。
+
+```Java
+ThreadMXBean mxBean = ManagementFactory.getThreadMXBean();
+long[] threadIds = mxBean.getAllThreadIds();
+ThreadInfo[] threadInfos =
+                mxBean.getThreadInfo(threadIds);
+
+for (ThreadInfo threadInfo : threadInfos) {
+  System.out.println(
+      threadInfo.getThreadName());
+  System.out.println(
+      threadInfo.getBlockedCount());
+  System.out.println(
+      threadInfo.getBlockedTime());
+  System.out.println(
+      threadInfo.getWaitedCount());
+  System.out.println(
+      threadInfo.getWaitedTime());
+}
+```
+
+您可以通过 ThreadInfo 中的方法获取线程`WAITed`或`BLOCKED`的时间，通过该方法还可以获取异常长时间不活动的线程列表。
 
 ## 注意事项
 - Linux下，执行`jstack`命令的用户需和进程启动用户一致；
