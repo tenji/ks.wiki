@@ -74,60 +74,110 @@ $ git commit [file1] [file2] ... -m [message]
 ```
 
 ## 状态及日志
-- 显示有变更的文件  
-`$ git status`
-- 显示当前分支的版本历史  
-`$ git log`
-- 查看最近一次提交所有更改过的文件  
-`$ git log -n 1 --stat`
-- 查看最近一次提交所有更改的细节  
-`$ git log -n 1 -p`
-- 显示暂存区和工作区的差异  
-`$ git diff`
-- 显示暂存区和工作区单个文件的差异  
-`$ git diff [file]`
-- 显示暂存区中文件的修改  
-- `$ git diff -staged`
-- 查看某个commit点的文件修改记录  
-- `$ git show [commit]`
+- 显示有变更的文件
+```shell
+$ git status
+```
+- 显示当前分支的版本历史
+```shell
+$ git log
+```
+- 查看最近一次提交所有更改过的文件
+```shell
+$ git log -n 1 --stat
+```
+- 查看最近一次提交所有更改的细节
+```shell
+$ git log -n 1 -p
+```
+- 显示暂存区和工作区的差异
+```shell
+$ git diff
+```
+- 显示暂存区和工作区单个文件的差异
+```shell
+$ git diff [file]
+```
+- 显示暂存区中文件的修改
+```shell
+$ git diff -staged
+```
+- 查看某个commit点的文件修改记录
+```shell
+$ git show [commit]
+```
 
 ## 分支
-- 列出本地所有分支  
-`$ git branch`
-- 列出远程所有分支  
-`$ git branch -r`
-- 切换到指定分支，并更新工作区  
-`$ git checkout [branch-name]`
-- 新建一个分支，并停留在当前分支  
-`$ git branch [branch-name]`
-- 新建一个分支，并切换到该分支  
-`$ git checkout -b [branch-name]`
-- 新建一个分支，与指定的远程分支建立追踪关系  
-`$ git branch --track [branch-name] [remote-branch]`
-- 新建一个分支，与指定的commit点建立追踪关系  
-`$ git branch -b [branch-name] [SHA1]`
-- 删除本地分支  
-`$ git branch -d [branch-name]`
-- 强制本地删除分支  
-`$ git branch -D [branch-name]`
-- 删除远程分支  
-`$ git push origin --delete [branch-name]`
-- 新增远程仓库  
-`git remote add [repo-name] [repo-url]`
+- 列出本地所有分支
+```shell
+$ git branch
+```
+- 列出远程所有分支
+```shell
+$ git branch -r
+```
+- 切换到指定分支，并更新工作区
+```shell
+$ git checkout [branch-name]
+```
+- 新建一个分支，并停留在当前分支
+```shell
+$ git branch [branch-name]
+```
+- 新建一个分支，并切换到该分支
+```shell
+$ git checkout -b [branch-name]
+```
+- 新建一个分支，与指定的远程分支建立追踪关系
+```shell
+$ git branch --track [branch-name] [remote-branch]
+```
+- 新建一个分支，与指定的commit点建立追踪关系
+```shell
+$ git branch -b [branch-name] [SHA1]
+```
+- 删除本地分支
+```shell
+$ git branch -d [branch-name]
+```
+- 强制本地删除分支
+```shell
+$ git branch -D [branch-name]
+```
+- 删除远程分支
+```shell
+$ git push origin --delete [branch-name]
+```
+- 新增远程仓库
+```shell
+git remote add [repo-name] [repo-url]
+```
 
 ## 标签
-- 列出所有tag  
-`$ git tag`
-- 删除本地tag  
-`$ git tag -d [tag]`
-- 删除远程tag  
-`$ git push origin :refs/tags/[tagName]`
-- 查看tag信息  
-`$ git show [tag]`
-- 提交指定tag  
-`$ git push [remote] [tag]`
-- 新建一个分支，指向某个tag  
-`$ git checkout -b [branch] [tag]`
+- 列出所有tag
+```shell
+$ git tag
+```
+- 删除本地tag
+```shell
+$ git tag -d [tag]
+```
+- 删除远程tag
+```shell
+$ git push origin :refs/tags/[tagName]
+```
+- 查看tag信息
+```shell
+$ git show [tag]
+```
+- 提交指定tag
+```shell
+$ git push [remote] [tag]
+```
+- 新建一个分支，指向某个tag
+```shell
+$ git checkout -b [branch] [tag]
+```
 
 ## 远程同步
 - 下载远程仓库的所有变动
@@ -164,44 +214,78 @@ $ git commit [file1] [file2] ... -m [message]
 ```
 
 ## 撤销
-- 重置暂存区与工作区，与上一次commit保持一致  
-`$ git reset --hard`
-- 重置当前分支的指针为指定commit，同时重置暂存区，但工作区不变  
-`$ git reset [commit]`
-- 重置当前分支的HEAD为指定commit，同时重置暂存区和工作区，与指定commit一致  
-`$ git reset --hard [commit]`
-- 保存当前的工作进度。会分别对暂存区和工作区的状态进行保存  
-`$ git stash`
-- 显示进度列表。此命令显然暗示了git stash 可以多次保存工作进度，并用在恢复时候进行选择  
-`$ git stash list`
-- 显示保存的工作进度内容  
-`$ git stash show [--index] [<stash>]`
-- 恢复指定工作进度，但是不将工作进度从工作进度列表中删除  
-`$ git stash apply [--index] [<stash>]`
-- 恢复最新保存的工作进度，并将恢复的工作进度从存储的工作进度列表中清除  
-`$ git stash pop [--index] [<stash>]`
-- 删除保存的指定工作进度  
-`$ git stash drop [--index] [<stash>]`
-- 删除所有存储的进度  
-`$ git stash clear`
+- 重置暂存区与工作区，与上一次commit保持一致
+```shell
+$ git reset --hard
+```
+- 重置当前分支的指针为指定commit，同时重置暂存区，但工作区不变
+```shell
+$ git reset [commit]
+```
+- 重置当前分支的HEAD为指定commit，同时重置暂存区和工作区，与指定commit一致
+```shell
+$ git reset --hard [commit]
+```
+- 保存当前的工作进度。会分别对暂存区和工作区的状态进行保存
+```shell
+$ git stash
+```
+- 显示进度列表。此命令显然暗示了git stash 可以多次保存工作进度，并用在恢复时候进行选择
+```shell
+$ git stash list
+```
+- 显示保存的工作进度内容
+```shell
+$ git stash show [--index] [<stash>]
+```
+- 恢复指定工作进度，但是不将工作进度从工作进度列表中删除
+```shell
+$ git stash apply [--index] [<stash>]
+```
+- 恢复最新保存的工作进度，并将恢复的工作进度从存储的工作进度列表中清除
+```shell
+$ git stash pop [--index] [<stash>]
+```
+- 删除保存的指定工作进度
+```shell
+$ git stash drop [--index] [<stash>]
+```
+- 删除所有存储的进度
+```shell
+$ git stash clear
+```
 
 ## 代理设置
-- 设置当前分支HTTP代理  
-`$ git config http.proxy http://127.0.0.1:3128`
-- 设置全局HTTP代理  
-`$ git config --global http.proxy http://127.0.0.1:3128`
-- 设置当前分支HTTPS代理  
-`$ git config https.proxy https://127.0.0.1:3128`
-- 设置HTTPS代理  
-`$ git config --global https.proxy https://127.0.0.1:3128`
-- 忽略SSL证书错误  
-`$ git config --global https.proxy https://127.0.0.1:3128`
+- 设置当前分支HTTP代理
+```shell
+$ git config http.proxy http://127.0.0.1:3128
+```
+- 设置全局HTTP代理
+```shell
+$ git config --global http.proxy http://127.0.0.1:3128
+```
+- 设置当前分支HTTPS代理
+```shell
+$ git config https.proxy https://127.0.0.1:3128
+```
+- 设置HTTPS代理
+```shell
+$ git config --global https.proxy https://127.0.0.1:3128
+```
+- 忽略SSL证书错误
+```shell
+$ git config --global https.proxy https://127.0.0.1:3128
+```
 
 ## 其它
-- 设置当前分支代码提交模板  
-`$ git config [template-file-path]`
-- 设置全局代码提交模板  
-`$ git config --config [template-file-path]`
+- 设置当前分支代码提交模板
+```shell
+$ git config [template-file-path]
+```
+- 设置全局代码提交模板
+```shell
+$ git config --config [template-file-path]
+```
 
 ## 参考链接
 - [Git常用命令](http://www.ruanyifeng.com/blog/2015/12/git-cheat-sheet.html)
