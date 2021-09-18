@@ -1,4 +1,58 @@
 # HBase Shell常用命令
+## 分组
+
+### general
+
+status, table_help, version, whoami
+
+### ddl
+
+alter, alter_async, alter_status, create, describe, disable, disable_all, drop, drop_all,enable , enable_all, exists, get_table, is_disabled, is_enabled, list, locate_region, show_filters
+
+### namespace
+
+alter_namespace, create_namespace, describe_namespace, drop_namespace, list_namespace,list_namespace_tables
+
+### dml
+
+append, count, delete, deleteall, get, get_counter, get_splits, incr, put, scan, truncate, truncate_preserve
+
+### tools
+
+assign, balance_switch, balancer, balancer_enabled, catalogjanitor_enabled, catalogjanitor_run, catalogjanitor_switch, close_region, compact, compact_mob, compact_rs, flush, major_compact, major_compact_mob, merge_region, move, normalizer_enabled, normalize, normalizer_switch, split, trace, unassign, wal_roll, zk_dump
+
+### replication
+
+add_peer, append_peer_tableCFs, disable_peer, disable_table_replication, enable_peer, enable_table_replication, get_peer_config, list_peer_configs, list_peers, list_replicated_tables, remove_peer, remove_peer_tableCFs, set_peer_tableCFs, show_peer_tableCFs, update_peer_config
+
+### snapshots
+
+clone_snapshot, delete_all_snapshot, delete_snapshot, list_snapshots, restore_snapshot, snapshot
+
+### configuration
+
+update_all_config, update_config
+
+### quotas
+
+list_quotas, set_quota
+
+### security
+
+grant, list_security_capabilities, revoke, user_permission
+
+### procedures
+
+abort_procedure, list_procedures
+
+### visibility labels
+
+add_labels, clear_auths, get_auths, list_labels, set_auths, set_visibility
+
+### rsgroup
+
+add_rsgroup, balance_rsgroup, get_rsgroup, get_server_rsgroup, get_table_rsgroup, list_rsgroups, move_servers_rsgroup, move_tables_rsgroup, remove_rsgroup
+
 ## 表管理
 - 查看有哪些表  
 `$ hbase(main)> list`
@@ -88,3 +142,4 @@ RowKey中以6352bba7aaab443aa1d9943efc586a68为前缀的数据
 ## 配置管理
 ## 参考链接
 - [HBase Shell Commands in Practice](http://hadooptutorial.info/hbase-shell-commands-in-practice/)
+- [HBase Shell Commands Cheat Sheet](https://sparkbyexamples.com/hbase/hbase-shell-commands-cheat-sheet/)
