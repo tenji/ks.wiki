@@ -1,4 +1,9 @@
 # Sublime 常用插件
+
+## [Package Control](https://packagecontrol.io/)
+
+Package Control 是一个管理 Sublime Text 插件的插件，通过 Package Control 我们可以直接使用 Sublime Text 控制台来安装其他插件，快捷简单。安装此插件比较简单，点击菜单栏中的 Tools > Command Palette 进入 Sublime Text 命令面板，输入 install 从列表中选择 Install Package 回车即可完成在线安装。
+
 ## [Pretty Json](https://github.com/dzhibas/SublimePrettyJson)
 Json 格式化插件。
 
