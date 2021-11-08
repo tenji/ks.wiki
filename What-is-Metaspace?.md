@@ -59,3 +59,11 @@ Metaspace 的分配与 class loading 耦合。
 我们将更详细地讨论这一点，请参考：Sizing Metaspace
 
 ### Metaspace and GC
+
+仅当 GC 确实运行并卸载类加载器时才会释放 Metaspace。因此，在某些时候运行 GC 来清理过时的类元数据是有意义的，即使在常规 Java 堆中 GC 没有获得太多收益。包含 Metaspace 的 GC 在两种情况下被触发：
+
+- When allocating Metaspace：VM 持有一个阈值，超过该阈值之后，它会首先通过 GC 尝试收集旧的类加载器以便重用它们的元空间，如果空间还是不足，才会增长元空间。这个概念是 Metaspace GC 阈值。它可以防止 Metaspace 在不释放陈旧元数据的情况下增长。该阈值上下移动，大致跟随 committed metaspace 的总和一定的余量。
+- When encountering a Metaspace OOM - 当 committed memory 总和达到 MaxMetaspaceSize 上限或当我们用完 Compressed Class Space 时会发生这种情况 - GC 试图补救这种情况。如果它真的卸载了类加载器，这很好，否则即使我们有足够的 Java 堆，我们也可能会遇到糟糕的 GC 循环。
+
+### 参考链接
+- [What is Metaspace?](https://stuefe.de/posts/metaspace/what-is-metaspace/)
