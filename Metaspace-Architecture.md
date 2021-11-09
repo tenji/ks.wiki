@@ -79,3 +79,22 @@ ClassloaderData != ClassLoaderMetaspace
 #### So, again: when is memory returned to the OS?
 
 让我们再看看内存何时返回给操作系统。我们现在可以比 [Part 1](https://github.com/tenji/ks/wiki/What-is-Metaspace%3F) 末尾更详细地回答这个问题。
+
+当一个 VirtualSpaceListNode 中的所有块碰巧空闲时，该节点本身将被删除。该节点从 VirtualSpaceList 中删除。它的空闲块从 Metaspace 空闲列表中删除。节点被取消映射，其内存返回给操作系统。该节点被“[清除](http://hg.openjdk.java.net/jdk/jdk11/file/1ddf9a99e4ad/src/hotspot/share/memory/metaspace/virtualSpaceList.cpp#l74)”。
+
+要使节点中的所有 chunks 空闲，拥有这些 chunks 的所有类加载器都必须已死。
+
+这是否可能发生在很大程度上取决于碎片：
+
+一个 node 大小为 2MB；chunks 的大小从 1K-64K 不等；通常的负载是每个 node 约 150 - 200 个块。如果这些 chunks 都已由单个类加载器分配，则收集该加载器将释放 node 并将其内存释放给操作系统。
+
+但是，如果这些 chunks 由具有不同生命周期的不同类加载器拥有，则不会释放任何内容。当我们处理许多小型类加载器（例如匿名类的加载器或反射委托器）时，可能就是这种情况。
+
+另请注意，Metaspace（Compressed Class Space）的一部分永远不会释放回操作系统。
+
+### TL;DR
+
+- 内存从操作系统保留在 2MB 大小的区域中，并保存在全局链表中。这些区域是按需 committed 的。
+- 这些区域被切割成 chunks，交给类加载器。一个 chunk 属于一个类加载器。
+- 该 chunk 被进一步划分为更小的分配单元，称为 block。这些是分发给调用者的分配单元。
+- 当加载器死亡时，它拥有的 chunks 会被添加到全局空闲列表中并重新使用。部分内存可能会释放给操作系统，但这在很大程度上取决于碎片和运气。
