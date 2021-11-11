@@ -49,6 +49,16 @@ rm -rf /data/kafka/topic_name*
     ```console
     bin/kafka-topics.sh --zookeeper node01:2181 --describe
     ```
+
+- 获取最新的 Offset：
+    ```
+    ./bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list 127.0.0.1:9092 --time -1 --topic 1024_k6H9k6ijh2PxRSeeTio_stz_test
+    ```
+
+- 获取最早的 Offset：
+    ```
+    ./bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list 127.0.0.1:9092 --time -2 --topic 1024_k6H9k6ijh2PxRSeeTio_stz_test
+    ```
 ## 四、生产
 - 控制台向`Topic`生产数据（注意：生产数据时使用的是`broker`的端口）
     ```console
