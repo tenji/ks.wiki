@@ -31,3 +31,6 @@ Klass 结构的每个可能位置都必须在 4G（非移位模式）|32G（移�
 当通过系统 API（如 malloc(3) 或 mmap(3)）从系统分配内存时，地址由系统选择并且可以是适合类型范围的任何值。因此，在 64 位平台上，当然不能保证后续分配会产生范围限制内的地址。例如，一个 mmap(3) 调用可以映射在 0x0000000700000000，另外一个在 0x0000000f00000000。
 
 因此，我们必须使用单个 mmap() 调用来为 Klass 对象建立区域。所以我们需要预先知道这个区域的大小，它不能大于 32G。
+
+### 参考链接
+- [What is Compressed Class Space?](https://stuefe.de/posts/metaspace/what-is-compressed-class-space/)
