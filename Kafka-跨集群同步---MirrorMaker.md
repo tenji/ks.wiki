@@ -14,6 +14,10 @@ MirrorMaker 是 Kafka 附带的一个用于在 Kafka 集群之间制作镜像数
 
 检测 MirrorMaker 提交到源集群的位移。我们可以使用 kafka-consumer-groups 来检测分区的最新位移以及 MirrorMaker 提交的位移，通过计算差值得到落后间隔。
 
+```
+bin/kafka-consumer-groups.sh --bootstrap-server {Broker IP}:{Broker Port} --command-config consumer.properties --group mirrormaker --describe
+```
+
 ### 启动
 
 ```console
@@ -26,7 +30,7 @@ bin/kafka-mirror-maker.sh --consumer.config consumer.properties --producer.confi
 - producer.config # 生产者配置，详情参考 kafka producer 配置
 - whitelist # 需要 mirror 的 topic，支持 Java 正则表达式，例如：'ABTestMsg,AppColdStartMsg’
 - blacklist # 不需要拷贝的 topic，支持 Java 正则表达式
-- num.producers # producer 数量，默认为 1
+- num.producers # producer 数量，默认为 1，该参数在 0.9 版本之后已删除
 - num.streams # consumer 数量，默认为 1
 - queue.size # consumer 和 producer 之间缓存的 queue size，默认 10000
 
