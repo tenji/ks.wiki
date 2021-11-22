@@ -65,7 +65,7 @@ done < $C
 
     提供跟踪执行信息，将执行的每一条命令和结果依次打印出来。
 
-#### 文本处理三剑客
+#### 1.6 文本处理三剑客
 
 - grep (Global Regular Expression Print)
 
