@@ -8,6 +8,9 @@
 
 ### 2.1. Kafka Producer
 
+1. Producer 发送模型
+2. Producer Metadata 数据结构与读取、更新策略
+
 ### 2.2. Kafka Consumer
 
 ## 三、Server
