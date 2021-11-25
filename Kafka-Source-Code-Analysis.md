@@ -9,7 +9,7 @@
 ### 2.1. Kafka Producer
 
 1. Producer 发送模型
-2. Producer Metadata 数据结构与读取、更新策略
+2. [Producer Metadata 数据结构与读取、更新策略](https://github.com/tenji/ks/wiki/Producer-Metadata-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E8%AF%BB%E5%8F%96%E3%80%81%E6%9B%B4%E6%96%B0%E7%AD%96%E7%95%A5)
 
 ### 2.2. Kafka Consumer
 
