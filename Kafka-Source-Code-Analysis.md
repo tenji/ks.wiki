@@ -4,6 +4,8 @@
 
 ## 一、网络层
 
+1. [Kafka NIO 网络通信模型](https://github.com/tenji/ks/wiki/Kafka-NIO-%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1%E6%A8%A1%E5%9E%8B)
+
 ## 二、Client
 
 ### 2.1. Kafka Producer
