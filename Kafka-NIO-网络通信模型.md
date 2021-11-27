@@ -154,13 +154,59 @@ Processor 同 Acceptor 一样，也是一个线程类，继承了抽象类 Abstr
 
 下面先给出 Processor 处理器线程 run 方法执行的流程图：
 
+从上面的流程图中能够可以看出 Processor 处理器线程在其主流程中主要完成了这样子几步操作：
+
+1. 处理 newConnections 队列中的 socketChannel。遍历取出队列中的每个 socketChannel 并将其在 selector 上注册 OP_READ 事件；
+2. 处理 RequestChannel 中与当前 Processor 对应响应队列中的 Response。在这一步中会根据 responseAction 的类型（NoOpAction/SendAction/CloseConnectionAction）进行判断，若为“NoOpAction”，表示该连接对应的请求无需响应；若为“SendAction”，表示该Response需要发送给客户端，则会通过“selector.send”注册OP_WRITE事件，并且将该Response从responseQueue响应队列中移至inflightResponses集合中；“CloseConnectionAction”，表示该连接是要关闭的；
+3. 调用 selector.poll() 方法进行处理。该方法底层即为调用 nioSelector.select() 方法进行处理。
+4. 处理已接受完成的数据包队列 — completedReceives。在 processCompletedReceives 方法中调用“requestChannel.sendRequest”方法将请求 Request 添加至 requestChannel 的全局请求队列 — requestQueue 中，等待 KafkaRequestHandler 来处理。同时，调用“selector.mute”方法取消与该请求对应的连接通道上的 OP_READ 事件；
+5. 处理已发送完的队列 — completedSends。当已经完成将 response 发送给客户端，则将其从 inflightResponses 移除，同时通过调用“selector.unmute”方法为对应的连接通道重新注册 OP_READ 事件；
+6. 处理断开连接的队列。将该 response 从 inflightResponses 集合中移除，同时将 connectionQuotas 统计计数减 1；
+
 #### 2.4 RequestChannel
+
+在 Kafka 的网络通信层中，RequestChannel 为 Processor 处理器线程与 KafkaRequestHandler 线程之间的数据交换提供了一个数据缓冲区，是通信过程中 Request 和 Response 缓存的地方。因此，其作用就是在通信中起到了一个数据缓冲队列的作用。Processor 线程将读取到的请求添加至 RequestChannel 的全局请求队列 — requestQueue 中；KafkaRequestHandler 线程从请求队列中获取并处理，处理完以后将 Response 添加至 RequestChannel 的响应队列 — responseQueue 中，并通过 responseListeners 唤醒对应的 Processor 线程，最后 Processor 线程从响应队列中取出后发送至客户端。
 
 #### 2.5 KafkaRequestHandler
 
+KafkaRequestHandler 也是一种线程类，在 KafkaServer 实例启动时候会实例化一个线程池 — KafkaRequestHandlerPool 对象（包含了若干个 KafkaRequestHandler 线程），这些线程以守护线程的方式在后台运行。在 KafkaRequestHandler 的 run 方法中会循环地从 RequestChannel 中阻塞式读取 request，读取后再交由 KafkaApis 来具体处理。
+
 #### 2.6 KafkaApis
 
+KafkaApis 是用于处理对通信网络传输过来的业务消息请求的中心转发组件。该组件反映出 Kafka Broker Server 可以提供哪些服务。
+
+```Java
+ApiKeys.forId(request.requestId) match {
+  case ApiKeys.PRODUCE => handleProducerRequest(request)
+  case ApiKeys.FETCH => handleFetchRequest(request)
+  case ApiKeys.LIST_OFFSETS => handleOffsetRequest(request)
+  case ApiKeys.METADATA => handleTopicMetadataRequest(request)
+  case ApiKeys.LEADER_AND_ISR => handleLeaderAndIsrRequest(request)
+  case ApiKeys.STOP_REPLICA => handleStopReplicaRequest(request)
+  case ApiKeys.UPDATE_METADATA_KEY => handleUpdateMetadataRequest(request)
+  case ApiKeys.CONTROLLED_SHUTDOWN_KEY => handleControlledShutdownRequest(request)
+  case ApiKeys.OFFSET_COMMIT => handleOffsetCommitRequest(request)
+  case ApiKeys.OFFSET_FETCH => handleOffsetFetchRequest(request)
+  case ApiKeys.GROUP_COORDINATOR => handleGroupCoordinatorRequest(request)
+  case ApiKeys.JOIN_GROUP => handleJoinGroupRequest(request)
+  case ApiKeys.HEARTBEAT => handleHeartbeatRequest(request)
+  case ApiKeys.LEAVE_GROUP => handleLeaveGroupRequest(request)
+  case ApiKeys.SYNC_GROUP => handleSyncGroupRequest(request)
+  case ApiKeys.DESCRIBE_GROUPS => handleDescribeGroupRequest(request)
+  case ApiKeys.LIST_GROUPS => handleListGroupsRequest(request)
+  case ApiKeys.SASL_HANDSHAKE => handleSaslHandshakeRequest(request)
+  case ApiKeys.API_VERSIONS => handleApiVersionsRequest(request)
+  case ApiKeys.CREATE_TOPICS => handleCreateTopicsRequest(request)
+  case ApiKeys.DELETE_TOPICS => handleDeleteTopicsRequest(request)
+  case requestId => throw new KafkaException("Unknown api code " + requestId)
+}
+```
+
 ### 三、总结
+
+仔细阅读 Kafka 的 NIO 网络通信层的源码过程中还是可以收获不少关于 NIO 网络通信模块的关键技术。Apache 的任何一款开源中间件都有其设计独到之处，值得借鉴和学习。对于任何一位使用 Kafka 这款分布式消息队列的同学来说，如果能够在一定实践的基础上，再通过阅读其源码能起到更为深入理解的效果，对于大规模 Kafka 集群的性能调优和问题定位都大有裨益。
+
+对于刚接触 Kafka 的同学来说，想要自己掌握其 NIO 网络通信层模型的关键设计，还需要不断地使用本地环境进行 debug 调试和阅读源码反复思考。
 
 ### 参考链接
 - [Kafka 源码解析之 Server 1+N+M 网络处理模型（二十三）](http://matt33.com/2018/06/27/kafka-server-process-model/)
