@@ -31,7 +31,25 @@ Migrate to HBase on S3 using Export and Import：
 4. 如何使用API调用？
 ...
 ## 四、Replication（实时）
-通过Hbase的replication机制实现Hbase集群的主从模式实时同步。
+通过 Hbase 的 replication 机制实现 Hbase 集群的主从模式实时同步。
+
+- 新增数据同步
+
+    ```
+    add_peer '1','node-master1khte.59a47ffd-aace-427f-87e7-69f9ecf93c44.com:2181:/hbase'
+    ```
+
+- 查询数据同步列表
+
+    ```
+    list_peers
+    ```
+
+- 查询数据同步情况
+
+    ```
+    status 'replication'
+    ```
 
 ## 五、Snapshot（备份实时，恢复需要disable）
 备份里面最经济划算的一个，可以每天在固定时间点对hbase表数据进行快照备份，然后如果出现问题了，可以直接恢复到某个时间点上的数据，适合修复指标计算错误的场景，然后从某个时间点上重新修复。快照备份不支持时间戳，不支持增量备份。
