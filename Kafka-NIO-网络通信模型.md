@@ -16,6 +16,8 @@ Kafka 的网络通信模型是基于 NIO 的 Reactor 多线程模型来设计的
 
 Kafka 网络通信层的完整框架图如下图所示：
 
+![Kafka 消息队列的通信层模型 - 1 + N + M 模型](https://github.com/tenji/ks/blob/master/wiki/distributed/distributed%20mq/kafka/kafka%20source%20code%20analysis/kafka%20nio%20network%20communication%20model/1%2Bn%2Bm.png)
+
 刚开始看到上面的这个框架图可能会有一些不太理解，并不要紧，这里可以先对 Kafka 的网络通信层框架结构有一个大致了解。本文后面会结合 Kafka 的部分重要源码来详细阐述上面的过程。这里可以简单总结一下其网络通信模型中的几个重要概念：
 
 1. Acceptor：1 个接收线程，负责监听新的连接请求，同时注册 OP_ACCEPT 事件，将新的连接按照`round robin`方式交给对应的 Processor 线程处理；
@@ -153,6 +155,8 @@ Processor 同 Acceptor 一样，也是一个线程类，继承了抽象类 Abstr
 3. selector：是一个类型为 KSelector 变量，用于管理网络连接；
 
 下面先给出 Processor 处理器线程 run 方法执行的流程图：
+
+![Kafk Processor 线程的处理流程图](https://github.com/tenji/ks/blob/master/wiki/distributed/distributed%20mq/kafka/kafka%20source%20code%20analysis/kafka%20nio%20network%20communication%20model/processor.png)
 
 从上面的流程图中能够可以看出 Processor 处理器线程在其主流程中主要完成了这样子几步操作：
 
