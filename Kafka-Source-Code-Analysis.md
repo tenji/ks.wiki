@@ -21,6 +21,8 @@
 
 ### 3.2. 日志管理
 
+1. [LogManager 的设计与实现](https://github.com/tenji/ks/wiki/Kafka-LogManager)
+
 ### 3.3. Controller
 1. Controller 选举及服务启动流程
 2. 副本状态机与分区状态机
