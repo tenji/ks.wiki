@@ -282,7 +282,205 @@ private def checkpointLogsInDir(dir: File): Unit = {
 
 ### 日志刷新
 
+日志管理器会定时调度 `flushDirtyLogs()` 方法，定期将页面缓存中的数据真正刷新到磁盘文件中。如果缓存中的数据（在 pagecache 中）在 flush 到磁盘之前，Broker 宕机了，那么会导致数据丢失（多副本减少了这个风险）。
+
+在 Kafka 中有两种策略，将日志刷新到磁盘上：
+
+- 时间策略，（`log.flush.interval.ms` 中配置调度周期，默认为无限大，即选择大小策略）;
+- 大小策略，（`log.flush.interval.messages` 中配置当未刷新的 msg 数超过这个值后，进行刷新）。
+
+LogManager 刷新日志的实现方法如下：
+
+```Java
+// note: LogManager 启动时，会启动一个周期性调度任务，调度这个方法，定时刷新日志。
+private def flushDirtyLogs() = {
+  debug("Checking for dirty logs to flush...")
+
+  for ((topicPartition, log) <- logs) {
+    try {
+      // note: 每个日志的刷新时间并不相同
+      val timeSinceLastFlush = time.milliseconds - log.lastFlushTime
+      debug("Checking if flush is needed on " + topicPartition.topic + " flush interval  " + log.config.flushMs +
+            " last flushed " + log.lastFlushTime + " time since last flush: " + timeSinceLastFlush)
+      if(timeSinceLastFlush >= log.config.flushMs)
+        log.flush
+    } catch {
+      case e: Throwable =>
+        error("Error flushing topic " + topicPartition.topic, e)
+    }
+  }
+}
+```
+
+LogManager 这个方法最后的结果还是调用了 `log.flush()` 进行刷新操作：
+
+```Java
+/**
+ * Flush all log segments
+ */
+def flush(): Unit = flush(this.logEndOffset)
+
+/**
+ * Flush log segments for all offsets up to offset-1
+ *
+ * @param offset The offset to flush up to (non-inclusive); the new recovery point
+ */
+def flush(offset: Long) : Unit = {
+  if (offset <= this.recoveryPoint)
+    return
+  debug("Flushing log '" + name + " up to offset " + offset + ", last flushed: " + lastFlushTime + " current time: " +
+        time.milliseconds + " unflushed = " + unflushedMessages)
+  // note: 刷新检查点到最新偏移量之间的所有日志分段
+  for(segment <- logSegments(this.recoveryPoint, offset))
+    segment.flush() // note: 刷新数据文件和索引文件（调用操作系统的 fsync）
+  lock synchronized {
+    if(offset > this.recoveryPoint) {
+      this.recoveryPoint = offset
+      lastflushedTime.set(time.milliseconds) // note: 更新刷新时间
+    }
+  }
+}
+```
+
+上面的内容实际上只是按 `log.flush.interval.ms` 设置去 flush 日志到磁盘，那么 `log.flush.interval.messages` 策略是在什么地方生效的呢？用心想一下，大家应该能猜出来，是在数据追加到 Log 中的时候，这时候会判断没有 flush 的数据大小是否达到阈值，具体实现如下所示：
+
+```Java
+// 其他部分这里暂时忽略了
+def append(records: MemoryRecords, assignOffsets: Boolean = true): LogAppendInfo = {
+  // now append to the log
+  segment.append(firstOffset = appendInfo.firstOffset,
+    largestOffset = appendInfo.lastOffset,
+    largestTimestamp = appendInfo.maxTimestamp,
+    shallowOffsetOfMaxTimestamp = appendInfo.offsetOfMaxTimestamp,
+    records = validRecords)
+
+  // increment the log end offset
+  updateLogEndOffset(appendInfo.lastOffset + 1)
+
+  trace("Appended message set to log %s with first offset: %d, next offset: %d, and messages: %s"
+    .format(this.name, appendInfo.firstOffset, nextOffsetMetadata.messageOffset, validRecords))
+
+  if (unflushedMessages >= config.flushInterval)
+    flush()
+}
+```
+
 ### 日志清理
+
+为了保证分区的总大小不超过阈值（`log.retention.bytes`），日志管理器会定时清理旧的数据。
+
+> 不过一般情况下，都是通过配置 `log.retention.hours` 来配置 segment 的保存时间，而不是通过单日志的总大小配置，因为不同的 topic，其 partition 大小相差很大，导致最后的保存时间可能也不一致，不利于管理。
+
+清理旧日志分段方法，主要有两种：
+
+1. 删除：超过时间或大小阈值的旧 segment，直接进行删除；
+2. 压缩：不是直接删除日志分段，而是采用合并压缩的方式进行。
+
+先看下 LogManager 中日志清除任务的实现：
+
+```Java
+/**
+ * Delete any eligible logs. Return the number of segments deleted.
+ * Only consider logs that are not compacted.
+ */
+// note: 日志清除任务
+def cleanupLogs() {
+  debug("Beginning log cleanup...")
+  var total = 0
+  val startMs = time.milliseconds
+  for(log <- allLogs; if !log.config.compact) {
+    debug("Garbage collecting '" + log.name + "'")
+    total += log.deleteOldSegments() // note: 清理过期的 segment
+  }
+  debug("Log cleanup completed. " + total + " files deleted in " +
+                (time.milliseconds - startMs) / 1000 + " seconds")
+}
+```
+
+日志清除任务的实现还是在 Log 的 `deleteOldSegments()` 中实现的：
+
+```Java
+/**
+  * Delete any log segments that have either expired due to time based retention
+  * or because the log size is > retentionSize
+  */
+def deleteOldSegments(): Int = {
+  if (!config.delete) return 0
+  deleteRetenionMsBreachedSegments() + deleteRetentionSizeBreachedSegments()
+}
+
+// note: 清除保存时间满足条件的 segment
+private def deleteRetenionMsBreachedSegments() : Int = {
+  if (config.retentionMs < 0) return 0
+  val startMs = time.milliseconds
+  deleteOldSegments(startMs - _.largestTimestamp > config.retentionMs)
+}
+
+// note: 清除保存大小满足条件的 segment
+private def deleteRetentionSizeBreachedSegments() : Int = {
+  if (config.retentionSize < 0 || size < config.retentionSize) return 0
+  var diff = size - config.retentionSize
+  def shouldDelete(segment: LogSegment) = {
+    if (diff - segment.size >= 0) {
+      diff -= segment.size
+      true
+    } else {
+      false
+    }
+  }
+  deleteOldSegments(shouldDelete)
+}
+```
+
+清除日志的两个方法：
+
+1. `deleteRetenionMsBreachedSegments()`：如果 segment 保存时间超过设置的时间，那么进行删除；
+2. `deleteRetentionSizeBreachedSegments()`：如果当前最新的日志大小减少下一个即将删除的 segment 分段的大小超过阈值，那么就允许删除该 segment，否则就不允许。
+
+调用 `deleteOldSegments()` 方法删除日志数据文件及索引文件的具体实现如下：
+
+```Java
+// note: 清除相应的 segment 及相应的索引文件
+// note: 其中 predicate 是一个高阶函数，只有返回值为 true 该 segment 才会被删除
+private def deleteOldSegments(predicate: LogSegment => Boolean): Int = {
+  lock synchronized {
+    val deletable = deletableSegments(predicate)
+    val numToDelete = deletable.size
+    if (numToDelete > 0) {
+      // we must always have at least one segment, so if we are going to delete all the segments, create a new one first
+      if (segments.size == numToDelete)
+        roll()
+      // remove the segments for lookups
+      deletable.foreach(deleteSegment) // note: 删除 segment
+    }
+    numToDelete
+  }
+}
+
+private def deleteSegment(segment: LogSegment) {
+  info("Scheduling log segment %d for log %s for deletion.".format(segment.baseOffset, name))
+  lock synchronized {
+    segments.remove(segment.baseOffset) // note:  从映射关系表中删除数据
+    asyncDeleteSegment(segment) // note: 异步删除日志 segment
+  }
+}
+
+/**
+ * Perform an asynchronous delete on the given file if it exists (otherwise do nothing)
+ *
+ * @throws KafkaStorageException if the file can't be renamed and still exists
+ */
+private def asyncDeleteSegment(segment: LogSegment) {
+  segment.changeFileSuffixes("", Log.DeletedFileSuffix) // note: 先将 segment 的数据文件和索引文件后缀添加 `.deleted`
+  def deleteSeg() {
+    info("Deleting segment %d from log %s.".format(segment.baseOffset, name))
+    segment.delete()
+  }
+  scheduler.schedule("delete-file", deleteSeg, delay = config.fileDeleteDelayMs) // note: 异步调度进行删除
+}
+```
+
+从上面的讲解来看，Kafka LogManager 线程工作还是比较清晰简洁的，它的作用就是负责日志的创建、检索、清理，并不负责日志的读写等实际操作。
 
 ### 参考链接
 
