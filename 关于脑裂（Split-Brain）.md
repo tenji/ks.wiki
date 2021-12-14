@@ -84,6 +84,15 @@ HDFS NameNode 高可用需要两个 NN 节点，一个处于活动状态，另�
 - 两个 NN 中同时只有一个能向 DataNode 发出数据增删的指令；
 - 两个 NN 中同时只有一个能响应客户端的请求。
 
+为了实现 Fencing，成为活动 NN 的节点会在 ZK 中创建一个路径为 `/hadoop-ha/${dfs.nameservices}/ActiveBreadCrumb` 的持久 znode。当正常发生主备切换时，ZK Session 正常关闭的同时会一起删除上述 znode。但是，如果 NN 假死，ZK Session 异常关闭，`/hadoop-ha/${dfs.nameservices}/ActiveBreadCrumb` 这个 znode 就会残留下来。由热备升格为活动的 NN 会检测到这个节点，并执行 Fencing 逻辑：
+
+1. 尝试调用旧活动 NN 的 RPC 接口中的相关方法，强制将其转换成热备状态；
+2. 如果转换失败，那么就根据 `dfs.ha.fencing.methods` 执行 sshfence、shellfence 两种隔离措施。sshfence 就是通过 SSH 登录到该节点上，执行 fuser 命令通过定位端口号杀掉 NameNode 进程；shellfence 就是执行用户定义的 Shell 脚本来隔离 NameNode 进程。
+
+只有 Fencing 执行完毕之后，新的NN才会真正转换成活动状态并提供服务，所以能够避免脑裂。
+
+最后废话一句，JournalNode 集群区分新旧 NN 同样是靠纪元值，而它的可用性也是靠 Quorum 机制——即如果 JournalNode 集群有 2N + 1 个节点的话，最多可以容忍 N 个节点失败。
+
 ## 参考链接
 - [浅谈分布式系统脑裂现象与ZK、HDFS的避免方案](https://blog.csdn.net/nazeniwaresakini/article/details/106744043)
 - [分布式系统的“脑裂”到底是个什么玩意？](https://segmentfault.com/a/1190000040420527)
