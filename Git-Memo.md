@@ -18,6 +18,12 @@ git config https.proxy http://127.0.0.1:1080
 git config --unset http.proxy
 git config --unset https.proxy
 ```
+
+### 1.3 取消 SSL 认证
+
+```console
+git config --global http.sslVerify false
+```
 ## 二、修改提交作者和邮箱
 ### 2.1. 只最近一次提交
 如果只需要最近一次提交，那么很简单直接使用`git commit --amend`就可以搞定：
