@@ -24,7 +24,36 @@ DFS 全称是 Depth First Search，中文名是深度优先搜索，是一种用
 
 Java 实现：（搜索树，`LinkedList` 是 `Deque` 的实现，队列可以使用 `push` 和 `pop` 方法实现）
 
+```Java
+// 中序遍历
+public static void inOrderTraverse(TreeNode root) {
+    Deque<TreeNode> stack = new LinkedList<>();
+    TreeNode node = root;
+    while (node != null || !stack.isEmpty()) {
+        if (node != null) {
+            // node 不为空，则入栈并指向左子树
+            stack.push(node);
+            node = node.left;
+        } else {
+            // node 为空，说明没有左节点，则出栈并输出
+            TreeNode tem = stack.pop();
+            System.out.print(tem.val + "->");
+            node = tem.right;
+        }
+    }
+}
+```
 
+```Java
+// 中序遍历，递归实现
+public static void inOrderTraverseRecur(TreeNode root) {
+    if (root != null) {
+        inOrderTraverse(root.left);
+        System.out.print(root.val + "->");
+        inOrderTraverse(root.right);
+    }
+}
+```
 
 ### 二、广度优先搜索（BFS）
 
@@ -58,7 +87,24 @@ public class TreeNode {
 ```
 
 ```Java
-
+// 广度优先搜索
+public static void bfs(TreeNode root) {
+    if (root == null) {
+        return;
+    }
+    Deque<TreeNode> queue = new LinkedList<>(); // 使用 Deque 作为队列
+    queue.add(root);
+    while (!queue.isEmpty()) {
+        TreeNode node = queue.poll();
+        System.out.print(node.val + "->");
+        if (null != node.left) {
+            queue.add(node.left);
+        }
+        if (null != node.right) {
+            queue.add(node.right);
+        }
+    }
+}
 ```
 
 ### 三、Leetcode 题目
