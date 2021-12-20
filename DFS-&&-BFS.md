@@ -35,7 +35,7 @@ public static void inOrderTraverse(TreeNode root) {
             stack.push(node);
             node = node.left;
         } else {
-            // node 为空，说明没有左节点，则出栈并输出
+            // node 为空，说明没有左子树且栈顶元素为最左子树，则出栈并输出
             TreeNode tem = stack.pop();
             System.out.print(tem.val + "->");
             node = tem.right;
@@ -51,6 +51,80 @@ public static void inOrderTraverseRecur(TreeNode root) {
         inOrderTraverse(root.left);
         System.out.print(root.val + "->");
         inOrderTraverse(root.right);
+    }
+}
+```
+
+```Java
+// 先序遍历
+public static void preOrderTraverse(TreeNode root) {
+    Deque<TreeNode> stack = new LinkedList<>();
+    TreeNode node = root;
+    while (node != null || !stack.isEmpty()) {
+        if (node != null) {
+            // node 不为空，入栈并输出，然后指向左子树
+            System.out.print(node.val + "->");
+            stack.push(node);
+            node = node.left;
+        } else {
+            // node 为空，说明栈顶节点没有左子树，出栈并指向右子树
+            TreeNode tem = stack.pop();
+            node = tem.right;
+        }
+    }
+}
+```
+
+```Java
+// 先序遍历，递归方式
+public void preOrderTraverseRecur(TreeNode root) {
+    if (root != null) {
+        preOrderTraverseRecur(root.left);
+        preOrderTraverseRecur(root.right);
+        System.out.print(root.val + "->");
+    }
+}
+```
+
+```Java
+// 后序遍历
+public static void postOrderTraverse(TreeNode root) {
+    TreeNode cur, pre = null;
+
+    Deque<TreeNode> stack = new LinkedList<>();
+    stack.push(root);
+
+    while (!stack.isEmpty()) {
+        cur = stack.peek();
+        /*
+        满足以下条件出栈并输出：
+        1、没有左子树和右子树；
+        2、上一个出栈的节点是当前栈顶节点的左节点或者右节点；
+         */
+        if ((cur.left == null && cur.right == null) ||
+                (pre != null && (pre == cur.left || pre == cur.right))) {
+            System.out.print(cur.val + "->");
+            stack.pop();
+            pre = cur;
+        } else {
+            // 右子树不为空，则入栈
+            if (cur.right != null)
+                stack.push(cur.right);
+            // 左子树不为空，则入栈
+            if (cur.left != null)
+                stack.push(cur.left);
+        }
+    }
+}
+```
+
+```Java
+// 后序遍历，递归方式
+public static void postOrderTraverseRecur(TreeNode root) {
+    if (root != null) {
+        postOrderTraverseRecur(root.left);
+        postOrderTraverseRecur(root.right);
+        System.out.print(root.val + "->");
     }
 }
 ```
@@ -108,6 +182,8 @@ public static void bfs(TreeNode root) {
 ```
 
 ### 三、Leetcode 题目
+
+- [98 验证二叉搜索树](https://leetcode-cn.com/problems/validate-binary-search-tree/)
 
 ### 参考链接
 - [算法|深度优先搜索（DFS）与广度优先搜索（BFS）的Java实现](https://www.cnblogs.com/jlutiger/p/10791979.html)
