@@ -50,8 +50,34 @@ void backtracking(参数) {
 
 每一种解法包含一个不同的 **n 皇后问题** 的棋子放置方案，该方案中 'Q' 和 '.' 分别代表了皇后和空位。
 
+**示例1**：
+
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20algorithm/backtracking/queens.jpeg)
+
+```
+输入：n = 4
+输出：[[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]
+解释：如上图所示，4 皇后问题存在两个不同的解法。
+```
+
+**示例2**：
+
+```
+输入：n = 1
+输出：[["Q"]]
+```
+
+**提示**：
+
+- `1 <= n <= 9`
 
 #### 5.2 题目分析
+
+以 4 皇后问题为例，递归树如下：
+
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20algorithm/backtracking/queen1.webp)
+
+
 
 #### 5.3 代码实现
 
@@ -60,3 +86,4 @@ void backtracking(参数) {
 ### 参考链接
 
 - [从 DFS 到回溯法，再看 N 皇后问题](https://juejin.cn/post/7027695862390194212)
+- [回溯算法详解修订版](https://github.com/labuladong/fucking-algorithm/blob/master/%E7%AE%97%E6%B3%95%E6%80%9D%E7%BB%B4%E7%B3%BB%E5%88%97/%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E8%AF%A6%E8%A7%A3%E4%BF%AE%E8%AE%A2%E7%89%88.md)
