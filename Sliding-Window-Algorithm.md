@@ -66,15 +66,17 @@
 ### 四、伪代码模板
 
 ```
-int left = 0, right = 0;
+int left = 0, right = 0; // 初始化双指针
+
+// window 用于计数器，具体类型根据窗口内需要记录的内容而定，比如 HashSet、HashMap 等
 
 while (right < s.size()) {
     window.add(s[right]);
-    right++;
+    right++; // 移动右窗口
     
     while (valid) {
         window.remove(s[left]);
-        left++;
+        left++; // 移动左窗口
     }
 }
 ```
@@ -130,11 +132,49 @@ while (right < s.size()) {
 
 遇到子串问题，首先想到的就是滑动窗口技巧。
 
-类似之前的思路，使用 window 作为计数器记录窗口中的字符出现次数，然后先向右移动 right，当 window 中出现重复字符时，开始移动 left 缩小窗口，如此往复：
+类似之前的思路，使用 window 作为计数器记录窗口中的字符出现次数，然后先向右移动 right，当 window 中出现重复字符时，开始移动 left 缩小窗口，如此往复。
 
 #### 5.3 代码实现
 
+```Java
+public int lengthOfLongestSubstring(String s) {
+    /*
+    思路：最长子串，典型的连续子串问题，使用滑动窗口算法解决
+     */
+
+    int left = 0, right = 0;
+    Map<Character, Integer> window = new HashMap<>(); // 窗口计数器
+
+    int res = 0; // 记录最长长度
+    while (right < s.length()) {
+        char rightChar = s.charAt(right);
+        if (window.get(rightChar) == null) {
+            window.put(rightChar, 1);
+        } else {
+            window.put(rightChar, window.get(rightChar) + 1);
+        }
+        right++; // 移动右窗口
+
+        while (window.get(rightChar) > 1) {
+            // 如果窗口内有重复
+            char leftStr = s.charAt(left);
+            window.put(leftStr, window.get(leftStr) - 1);
+            left++; // 移动左窗口
+        }
+
+        res = Math.max(res, right - left);
+    }
+
+    return res;
+}
+```
+
+需要注意的是，因为我们要求的是最长子串，所以需要在每次移动 right 增大窗口时更新 res，而不是像之前的题目在移动 left 缩小窗口时更新 res。
+
 ### 六、Leecode 题目
+
+- [3 无重复字符的最长子串](https://leetcode-cn.com/problems/longest-substring-without-repeating-characters/)
+- [76 最小覆盖子串](https://leetcode-cn.com/problems/minimum-window-substring/)
 
 ### 参考链接
 
