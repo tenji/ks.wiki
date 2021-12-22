@@ -47,6 +47,8 @@
     - 4.1 如果满足，再判断是否需要更新最优解，如果需要则更新最优解
     - 4.2 如果不满足，则继续。
 
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20algorithm/slidingwindow/slidingwindow00.jpeg)
+
 #### 3.2 可变窗口大小
 
 对于可变窗口，我们同样固定初始化左右指针 l 和 r，分别表示的窗口的左右顶点。后面有所不同，我们需要保证：
@@ -58,6 +60,8 @@
     - 4.2 如果不满足，则继续。
 
 形象地来看的话，就是 r 指针不停向右移动，l 指针仅仅在窗口满足条件之后才会移动，起到窗口收缩的效果。
+
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20algorithm/slidingwindow/slidingwindow01.jpeg)
 
 ### 四、伪代码模板
 
