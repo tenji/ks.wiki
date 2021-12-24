@@ -54,6 +54,7 @@
 ### 六、Leecode 题目
 
 - [860 柠檬水找零](https://leetcode-cn.com/problems/lemonade-change/)
+- [1705 吃苹果的最大数目](https://leetcode-cn.com/problems/maximum-number-of-eaten-apples/)
 
 ### 参考链接
 
