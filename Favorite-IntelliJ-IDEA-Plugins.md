@@ -17,6 +17,12 @@ The steps of the calculation:
 - depending on the type of the node and the configuration associated with it create a new entry about the node. This entry contains everything necessary for further use (e.g. the node name, complexity increment, child nodes etc.)
 - show the sum of complexity of child nodes for methods and the maximum of child nodes for classes
 
+### [CheckStyle-IDEA](https://plugins.jetbrains.com/plugin/1065-checkstyle-idea)
+
+This plugin provides both real-time and on-demand scanning of Java files with CheckStyle from within IDEA.
+
+Please note this is not an official part of Checkstyle - they neither endorse nor bear responsibility for this plugin.
+
 ## 优化
 
 ### [lombok](https://github.com/mplushnikov/lombok-intellij-plugin)
