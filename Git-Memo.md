@@ -82,22 +82,16 @@ git config --global credential.helper store
 
 ## 六、迁移 Git 到新的仓库，且保存以前的提交记录
 
-1. 从原仓库 clone
+1. 从原仓库 clone 一份裸版本库，比如原本托管于 GitHub，或者本地私有仓库
 
 ```console
-git clone [origin-remote-git-address]
+git clone --bare [origin-remote-git-address]
 ```
 
-2. 添加新仓库作为新的远程仓库
+2. 以镜像推送的方式提交到新服务器上
 
 ```console
-git branch --track [remote-repo-name] [target-remote-git-address]
-```
-
-3. 提交代码到新仓库
-
-```console
-git push [remote-repo-name] [local-branch-name]/[remote-branch-name]
+git push --mirror [target-remote-git-address]
 ```
 ## 七、恢复已提交到暂存区的删除文件
 
