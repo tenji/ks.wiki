@@ -1,0 +1,158 @@
+# 链表（Linked List）
+
+链表是一种物理存储单元上非连续、非顺序的存储结构，链表中的元素使用指针链接。
+
+链表由 N 个节点组成的，每一个节点就是一个对象，每一个节点分为两部分：
+
+- 数据域（用于存储数据）
+- 指针域（用于连接各个链表）
+
+可以分为以下几种类型的链表：
+
+### 一、单链表（Singly Linked List）
+
+#### 1.1 节点结构
+
+```Java
+public class Node <E> {
+    private Node<E> next; // 指向下一个节点
+
+    private E e; // 数据域
+}
+```
+
+附加信息：头节点、尾节点、链表长度等
+
+```Java
+    // 声明头节点
+    private Node<E> head;
+    // 声明尾节点
+    private Node<E> last;
+    // 链表的大小
+    private int size;
+
+    /**
+     * 获取单链表中存储的元素总数
+     * 
+     * @return 返回 size 属性
+     */
+    public int size() {
+        return size;
+    }
+```
+
+#### 1.2 增加节点
+
+```Java
+public void add(E e) {
+    // 以 e 实例化一个节点
+    Node<E> node = new Node<E>(e);
+    // 往尾节点后加节点
+    last.setNext(node);
+    // 该节点设为最后一个节点
+    last = node;
+    size++;
+}
+```
+
+#### 1.3 删除节点
+
+```Java
+/**
+ * 删除指定的节点 e,并返回 e
+ */
+public E delete(int index) {
+
+    if (index < 0 || index > size)
+        return null;
+    if (index == 0) { // 当索引为 1 时，令头节点的下一个节点为头节点
+        Node<E> node2 = head.getNext();
+        head.setNext(node2.getNext());
+        size--;
+        return node2.getE();
+    }
+    // 获取要删除节点的前一个节点
+    Node<E> bNode = select(index - 1);
+    // 获取要删除的节点
+    Node<E> node = bNode.getNext();
+    // 获取要删除节点的后一个节点
+    Node<E> nNode = Node.getNext();
+
+    // 先建立删除节点的前一个节点和删除节点的后一个节点的关系
+    bNode.setNext(nNode);
+    // 清除 node 的下一个节点
+    node.setNext(null);
+    size--; // 计数器减 1
+    return node.getE();// 返回删除节点中的数据域
+}
+```
+
+#### 1.4 修改节点
+
+```Java
+/**
+ * 修改指点位置的数据域
+ */
+public E update(E x, int index) {
+    if (index < 0 || index > size || size == 0)
+        return null;
+    Node<E> xnode = new Node<E>(x); // 获取一个新节点
+    Node<E> node = select(index);
+    node.setE(xnode.getE());
+    return node.getE();
+}
+```
+
+#### 1.5 查询节点
+
+```Java
+/**
+ * 获取指定索引位置的节点对象
+ */
+private Node<E> select(int index) {
+    // 将头节点的下一个节点赋给 node
+    Node<E> node = head.getNext();
+    for (int i = 0; i < index; i++) {
+        node = node.getNext(); // 获取 node 的下一个节点
+    }
+    return node;
+}
+
+/**
+ * 找到指定节点的数据域，并返回
+ */
+public E getE(int index) {
+    if (index < 0 || index > size - 1)
+        return null;
+    Node<E> node = select(index); // 查找指定索引位置的节点对象
+    return node.getE(); // 获取节点中的数据域元素并返回
+}
+```
+
+以上部分组成了简单的单链表，有了以上部分就可以完成手写单链表的任务了。
+
+### 二、双链表（Doubly Linked List）
+
+#### 2.1 节点结构
+
+```Java
+public class Node <E> {
+    private Node<E> pre; // 指向上一个节点
+
+    private Node<E> next; // 指向下一个节点
+
+    private E e; // 数据域
+}
+```
+
+### 三、循环链表（Circular Linked List）
+
+...
+
+### 四、双循环链表（Doubly Circular linked list）
+
+...
+
+### 参考链接
+
+- [Types of Linked List](https://www.geeksforgeeks.org/types-of-linked-list/)
