@@ -166,3 +166,4 @@ public class Node <E> {
 ### 参考链接
 
 - [Types of Linked List](https://www.geeksforgeeks.org/types-of-linked-list/)
+- [看动画轻松理解「链表」实现「LRU缓存淘汰算法」](https://mp.weixin.qq.com/s?__biz=MzUyNjQxNjYyMg==&mid=2247484322&idx=1&sn=7a12bcef22dda2c97cffe8ad4d55ea9d&chksm=fa0e6c23cd79e53514cc85fb0a2bae55ab5965049eabf633ca537c0ecba1309db80119661b05&scene=21#wechat_redirect)
