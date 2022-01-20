@@ -65,4 +65,12 @@
 
 每个结点的值都大于或等于其左右孩子结点的值。
 
+### 4.2 二项堆（Binomial Heap）
+
+### 4.3 优先队列（PriorityQueue）
+
+关于优先队列，请参考：[PriorityQueue 源码解析](https://github.com/tenji/ks/wiki/PriorityQueue)
+
+### 4.4 斐波那契堆（Fibonacci Heap）
+
 ## 参考链接
