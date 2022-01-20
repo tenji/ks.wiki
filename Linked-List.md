@@ -7,9 +7,13 @@
 - 数据域（用于存储数据）
 - 指针域（用于连接各个链表）
 
+> 注意：头结点不存储数据，也就是说头结点的数据域为空。
+
 可以分为以下几种类型的链表：
 
 ### 一、单链表（Singly Linked List）
+
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Singly-Linked-List1.png)
 
 #### 1.1 节点结构
 
@@ -27,7 +31,7 @@ public class Node <E> {
     // 声明头节点
     private Node<E> head;
     // 声明尾节点
-    private Node<E> last;
+    private Node<E> tail;
     // 链表的大小
     private int size;
 
@@ -48,9 +52,9 @@ public void add(E e) {
     // 以 e 实例化一个节点
     Node<E> node = new Node<E>(e);
     // 往尾节点后加节点
-    last.setNext(node);
+    tail.setNext(node);
     // 该节点设为最后一个节点
-    last = node;
+    tail = node;
     size++;
 }
 ```
@@ -133,6 +137,8 @@ public E getE(int index) {
 
 ### 二、双链表（Doubly Linked List）
 
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Doubly-Linked-List.png)
+
 - 与单链表对比，双链表需要多一个指针用于指向前驱节点，因此如果存储同样多的数据，双向链表要比单链表占用更多的内存空间；
 - 双链表的插入和删除需要同时维护 next 和 prev 两个指针；
 - 双链表中的元素访问需要通过顺序访问，支持双向遍历，这就是双向链表操作的灵活性根本。
@@ -157,9 +163,13 @@ public class Node <E> {
 
 ### 三、循环链表（Circular Linked List）
 
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Circular-Linked-List.png)
+
 ...
 
 ### 四、双循环链表（Doubly Circular linked list）
+
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Doubly-Circular-Linked-List.png)
 
 ...
 
