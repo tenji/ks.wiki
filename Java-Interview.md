@@ -12,7 +12,15 @@
 
 #### 3.2.1 CAS
 
+关于 CAS，请参考：[Compare and Swap](https://github.com/tenji/ks/wiki/Compare-and-Swap)
+
 #### 3.2.2 AQS
+
+关于 AQS，请参考：[AbstractQueuedSynchronizer](https://github.com/tenji/ks/wiki/AbstractQueuedSynchronizer)
+
+##### 3.2.2.1 CLH
+
+关于 CLH，请参考：[Craig, Landin, and Hagersten](https://github.com/tenji/ks/wiki/Craig%2C-Landin%2C-and-Hagersten)
 
 #### 3.2.3 ReentrantLock
 
