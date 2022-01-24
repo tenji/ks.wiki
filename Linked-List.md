@@ -9,6 +9,16 @@
 
 > 注意：头结点不存储数据，也就是说头结点的数据域为空。
 
+为何引入头结点？
+
+1. 对链表的删除、插入操作时，第一个结点的操作更方便；
+
+    如果链表没有头结点，那么头指针指向的是链表的第一个结点，当在第一个结点前插入一个节点时，那么头指针要相应指向新插入的结点，把第一个结点删除时，头指针的指向也要更新。也就是说如果没有头结点，我们需要维护着头指针的指向更新，因为头指针指向的是链表的第一个结点。如果引入头结点的话，那么头结点的 next 始终都是链表的第一个结点。
+
+2. 统一空表和非空表的处理
+
+    有了头结点之后头指针指向头结点，不论链表是否为空，头指针总是非空，而且头结点的设置使得对链表的第一个位置上的操作与在表中其它位置上的操作一致，即统一空表和非空表的处理。
+
 可以分为以下几种类型的链表：
 
 ### 一、单链表（Singly Linked List）
@@ -171,9 +181,117 @@ public class Node <E> {
 
 ![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Doubly-Circular-Linked-List.png)
 
-...
+#### 4.1 节点结构
+
+```Java
+public class Node <E> {
+    private Node<E> pre; // 指向上一个节点
+
+    private Node<E> next; // 指向下一个节点
+
+    private E e; // 数据域
+}
+```
+
+附加信息：头节点、链表长度等
+
+```Java
+    // 声明头节点
+    private Node<E> head;
+    // 链表的大小
+    private int size;
+
+    /**
+     * 获取单链表中存储的元素总数
+     * 
+     * @return 返回 size 属性
+     */
+    public int size() {
+        return size;
+    }
+```
+
+链表初始化：
+
+```Java
+public DoublyLinkedList() {
+    /**
+     * 头结点不存储值，并且头结点初始化时，就一个头结点。（伪头结点）
+     */
+    head = new Node<>(null, null, null);
+    head.pre = head.next;
+    head = head.next;
+    size = 0;
+}
+```
+
+#### 4.2 增加节点
+
+```Java
+/**
+ * 添加元素（尾部插入）
+ *
+ * @param e 节点值
+ */
+public void add(E e) {
+    Node<E> cur = new Node<>(head.pre, head, e);
+    /*
+    1、新节点的前一个节点的后一个节点为新节点；
+    2、新节点的后一个节点的前一个节点是新节点；
+     */
+    head.pre.next = cur;
+    head.next = cur;
+    size++;
+    return;
+}
+
+/**
+ * 添加元素（头部插入）
+ *
+ * @param e 节点值
+ */
+public void addToHead(E e) {
+    Node<E> cur = new Node<>(head, head.next, e);
+    head.next.pre = cur;
+    head.next = cur;
+    size++;
+    return;
+}
+```
+
+#### 4.3 删除节点
+
+```Java
+/**
+ * 根据索引删除元素
+ *
+ * @param index 待删除节点对应的索引
+ */
+public void delete(int index) {
+    Node<E> cur = get(index);
+    cur.pre.next = cur.next;
+    cur.next.pre = cur.pre;
+    size--;
+    // 释放当前节点
+    cur = null;
+    return;
+}
+
+public void deleteHead() {
+    delete(0);
+}
+
+public void deleteTail() {
+    delete(size - 1);
+}
+```
+
+#### 4.4 修改节点
+
+#### 4.5 查询节点
 
 ### 参考链接
 
 - [Types of Linked List](https://www.geeksforgeeks.org/types-of-linked-list/)
 - [看动画轻松理解「链表」实现「LRU缓存淘汰算法」](https://mp.weixin.qq.com/s?__biz=MzUyNjQxNjYyMg==&mid=2247484322&idx=1&sn=7a12bcef22dda2c97cffe8ad4d55ea9d&chksm=fa0e6c23cd79e53514cc85fb0a2bae55ab5965049eabf633ca537c0ecba1309db80119661b05&scene=21#wechat_redirect)
+- [双向链表添加和删除 java](https://blog.csdn.net/Marlboro8023/article/details/86573676)
