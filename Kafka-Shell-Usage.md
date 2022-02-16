@@ -65,6 +65,20 @@ rm -rf /data/kafka/topic_name*
     bin/kafka-console-producer.sh --broker-list node01:9092 --topic t_cdr
     ```
 
+- 控制台向开启了 SSL 的集群生产数据
+    ```console
+    bin/kafka-console-producer.sh --broker-list node01:9093 --topic t_cdr --producer.config client_ssl.properties
+    ```
+
+    `client_ssl.properties`配置文件内容：
+    ```console
+    security.protocol=SSL
+    ssl.truststore.location=/root/stz/client.truststore.jks
+    ssl.keystore.location=/root/stz/client.keystore.jks
+    ssl.truststore.password=Y2hyb21lLi42OWk1N2owbDMuMzY1OWowajcmc291cmNlaWQ9Y2hyb21lJmllPVVURi04
+    ssl.keystore.password=Y2hyb21lLi42OWk1N2owbDMuMzY1OWowajcmc291cmNlaWQ9Y2hyb21lJmllPVVURi04
+    ```
+
 ## 五、消费
 - 控制台消费`Topic`的数据
     ```console
