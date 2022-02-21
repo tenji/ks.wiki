@@ -150,7 +150,7 @@ $ git push origin --delete [branch-name]
 ```
 - 新增远程仓库
 ```shell
-git remote add [repo-name] [repo-url]
+$ git remote add [repo-name] [repo-url]
 ```
 
 ## 标签
@@ -182,35 +182,43 @@ $ git checkout -b [branch] [tag]
 ## 远程同步
 - 下载远程仓库的所有变动
 ```console
-> git fetch [remote]
+$ git fetch [remote]
 ```
 - 显示所有远程仓库
 ```console
-> git remote -v
+$ git remote -v
 ```
 - 下载远程仓库的所有变动
 ```console
-> git fetch [remote]
+$ git fetch [remote]
 ```
 - 取回远程仓库的变化，并与本地分支合并
 ```console
-> git pull [remote] [branch]
+$ git pull [remote] [branch]
 ```
 - 取回远程仓库的变化，并与本地分支rebase
 ```console
-> git pull --rebase [remote] [branch]
+$ git pull --rebase [remote] [branch]
 ```
 - 上传本地指定分支到远程仓库
 ```console
-> git push [remote] [branch]
+$ git push [remote] [branch]
 ```
 - 强行推送当前分支到远程仓库，即使有冲突
 ```console
-> git push [remote] --force
+$ git push [remote] --force
 ```
 - 拉取更新远程分支列表
 ```console
-> git remote update [remote] --prune
+$ git remote update [remote] --prune
+```
+- 从其它分支拉取指定的 commit 到当前分支
+```console
+$ git cherry-pick [commitHash]
+```
+- 从其它分支拉取指定的多个 commit 到当前分支
+```console
+$ git cherry-pick [commitHashA] [commitHashB]
 ```
 
 ## 撤销
