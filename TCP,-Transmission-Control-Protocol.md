@@ -33,7 +33,7 @@ TCP/IP 意味着 TCP 和 IP 在一起协同工作。
 2. 服务器收到 SYN 包，必须确认客户的 SYN（ack = i + 1）,同时自己也发送一个 SYN 包（SYN = k）,即 SYN + ACK 包，此时服务器进入 `SYN-RECV` 状态;
 3. 客户端收到服务器的 SYN + ACK 包，向服务器发送确认报 ACK（ack = k + 1）,此包发送完毕，客户端和服务器进入 ESTABLISHED 状态，完成三次握手，客户端与服务器开始传送数据。
 
-### SYN 攻击
+### 5.1 SYN 攻击
 
 在三次握手过程中，Server 发送 SYN-ACK 之后，收到 Client 的 ACK 之前的 TCP 连接称为半连接（half-open connect），此时 Server 处于 SYN_RCVD 状态，当收到 ACK 后，Server 转入 ESTABLISHED 状态。SYN 攻击就是 Client 在短时间内伪造大量不存在的 IP 地址，并向 Server 不断地发送 SYN 包，Server 回复确认包，并等待 Client 的确认，由于源地址是不存在的，因此，Server 需要不断重发直至超时，这些伪造的 SYN 包将产时间占用未连接队列，导致正常的 SYN 请求因为队列满而被丢弃，从而引起网络堵塞甚至系统瘫痪。SYN 攻击时一种典型的 DDOS 攻击，检测 SYN 攻击的方式非常简单，即当 Server 上有大量半连接状态且源 IP 地址是随机的，则可以断定遭到SYN攻击了，使用如下命令可以让之现行：
 
@@ -52,7 +52,7 @@ netstat -nap | grep SYN_RECV
 3. 第三次挥手：Server 发送一个 FIN，用来关闭 Server 到 Client 的数据传送，Server 进入 `LAST_ACK` 状态。
 4. 第四次挥手：Client 收到 FIN 后，Client 进入 `TIME_WAIT` 状态，接着发送一个 ACK 给 Server，确认序号为收到序号 +1，Server 进入 CLOSED 状态，完成四次挥手。
 
-### 出现大量 CLOSE_WAIT 的原因
+### 6.1 出现大量 CLOSE_WAIT 的原因
 
 不要被图中的 client 和 server 所迷惑，你只要记住：主动关闭的一方发出 FIN 包，被动关闭的一方响应 ACK 包，此时，被动关闭的一方就进入了 CLOSE_WAIT 状态。如果一切正常，稍后被动关闭的一方也会发出 FIN 包，然后迁移到 LAST_ACK 状态。
 
@@ -66,7 +66,9 @@ netstat -nap | grep SYN_RECV
 
 ## 七、TCP 重传机制
 
-## 八、TCP 拥塞处理
+## 八、TPC 滑动窗口
+
+## 九、TCP 拥塞处理
 
 ## 参考链接
 
