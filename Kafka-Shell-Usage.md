@@ -59,6 +59,11 @@ rm -rf /data/kafka/topic_name*
     ```
     ./bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list 127.0.0.1:9092 --time -2 --topic 1024_k6H9k6ijh2PxRSeeTio_stz_test
     ```
+
+- 获取指定时间戳对应的 Offset：
+    ```
+    ./bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list 127.0.0.1:9092 --time 1645781546362 --topic 1024_k6H9k6ijh2PxRSeeTio_stz_test
+    ```
 ## 四、生产
 - 控制台向`Topic`生产数据（注意：生产数据时使用的是`broker`的端口）
     ```console
