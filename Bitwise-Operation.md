@@ -34,7 +34,20 @@
 
 例如：2 ^ -2
 
+##### 2.3.1 十六进制的异或运算（字符串转十六进制、十进制、二进制）
 
+```Java
+private static String oxr(String hexStrLeft, String hexStrRight) {
+    // 先通过 Integer.valueOf(String s, int radix) 方法转为十进制数字
+    int decLeft = Integer.valueOf(hexStrLeft, 16);
+    int decRight = Integer.valueOf(hexStrRight, 16);
+
+    int res = decLeft ^ decRight;
+
+    // 使用 Integer.toHexString(int i) 方法将异或计算的结果转成十六进制字符串
+    return Integer.toHexString(res).toUpperCase();
+}
+```
 
 #### 2.4 按位取反 ~
 
