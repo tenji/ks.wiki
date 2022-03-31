@@ -175,6 +175,7 @@ public int lengthOfLongestSubstring(String s) {
 
 - [3 无重复字符的最长子串](https://leetcode-cn.com/problems/longest-substring-without-repeating-characters/)
 - [76 最小覆盖子串](https://leetcode-cn.com/problems/minimum-window-substring/)
+- [2024 考试的最大困扰度](https://leetcode-cn.com/problems/maximize-the-confusion-of-an-exam/)
 
 ### 参考链接
 
