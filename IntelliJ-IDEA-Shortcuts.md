@@ -82,3 +82,13 @@ CTRL + ALT + B
 ```
 ALT + LEFT/RIGHT
 ```
+
+### 4.6 显示类继承关系图
+```
+CTRL + ALT + SHIFT + U
+```
+
+### 4.7 显示类继承关系图（弹出框）
+```
+CTRL + ALT + U
+```
