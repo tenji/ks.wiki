@@ -80,21 +80,21 @@ JUnit5 是最先进的（单元）测试。它正在积极开发并提供许多�
 
 #### 1.6.4 Mock Remote Service
 
-    为了测试 HTTP 客户端，我们需要模拟远程服务。为此，我经常使用 [OkHttp](https://github.com/square/okhttp/tree/master/mockwebserver) 的 WebMockServer。替代方案是 [WireMock](http://wiremock.org/) 或 [Testcontainer](https://www.testcontainers.org/modules/mockserver/) 的 Mockserver。
+为了测试 HTTP 客户端，我们需要模拟远程服务。为此，我经常使用 [OkHttp](https://github.com/square/okhttp/tree/master/mockwebserver) 的 WebMockServer。替代方案是 [WireMock](http://wiremock.org/) 或 [Testcontainer](https://www.testcontainers.org/modules/mockserver/) 的 Mockserver。
 
-    ```Java
-    MockWebServer serviceMock = new MockWebServer();
-    serviceMock.start();
-    HttpUrl baseUrl = serviceMock.url("/v1/");
-    ProductClient client = new ProductClient(baseUrl.host(), baseUrl.port());
-    serviceMock.enqueue(new MockResponse()
-        .addHeader("Content-Type", "application/json")
-        .setBody("{\"name\": \"Smartphone\"}"));
+```Java
+MockWebServer serviceMock = new MockWebServer();
+serviceMock.start();
+HttpUrl baseUrl = serviceMock.url("/v1/");
+ProductClient client = new ProductClient(baseUrl.host(), baseUrl.port());
+serviceMock.enqueue(new MockResponse()
+    .addHeader("Content-Type", "application/json")
+    .setBody("{\"name\": \"Smartphone\"}"));
 
-    ProductDTO productDTO = client.retrieveProduct("1");
+ProductDTO productDTO = client.retrieveProduct("1");
 
-    assertThat(productDTO.getName()).isEqualTo("Smartphone");
-    ```
+assertThat(productDTO.getName()).isEqualTo("Smartphone");
+```
 
 #### 1.6.5 Use Awaitility for Asserting Asynchronous Code
 #### 1.6.6 Spring Boot
