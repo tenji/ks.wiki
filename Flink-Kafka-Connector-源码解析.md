@@ -789,14 +789,105 @@ public final void notifyCheckpointComplete(long checkpointId) throws Exception {
 
 ### 1.7 HandOver 类
 
+Handover 是一个 Utility 类，用于将数据（记录的缓冲区）和异常从生产者线程切换到消费者线程。它的行为实际上就像一个“大小是一的阻塞队列”，在异常报告、关闭和唤醒线程方面有一些额外的功能，而不中断线程。这个类在 Flink Kafka Consumer 中用于在运行 KafkaConsumer 类的线程和主线程之间切换数据和异常。
+
 1. produce 方法
+
+    从生产者手中移交元素。如果 Handover 已经有一个尚未被 consumer 线程拾取的元素，则此调用将阻塞，直到 consumer 拾取前一个元素。
+
+    此行为类似于“大小是一”的阻塞队列。
+
+    ```Java
+    public void produce(final ConsumerRecords<byte[], byte[]> element)
+            throws InterruptedException, WakeupException, ClosedException {
+    
+        checkNotNull(element);
+    
+        synchronized (lock) {
+            while (next != null && !wakeupProducer) {
+                // 元素不为空，则阻塞等待 consumer 处理
+                lock.wait();
+            }
+    
+            wakeupProducer = false;
+    
+            // if there is still an element, we must have been woken up
+            // 如果元素依然不为空，说明线程被唤醒了
+            if (next != null) {
+                throw new WakeupException();
+            }
+            // if there is no error, then this is open and can accept this element
+            // 没有错误，则接受该元素
+            else if (error == null) {
+                next = element;
+                lock.notifyAll();
+            }
+            // an error marks this as closed for the producer
+            else {
+                throw new ClosedException();
+            }
+        }
+    }
+    ```
 
 2. pollNext 方法
 
+    轮询 Handover 中的下一个元素，可能会阻塞，直到下一个元素可用。此方法的行为类似于从阻塞队列轮询。
+
+    ```Java
+    public ConsumerRecords<byte[], byte[]> pollNext() throws Exception {
+        synchronized (lock) {
+            // 元素为空且错误为空，则阻塞等待
+            while (next == null && error == null) {
+                lock.wait();
+            }
+    
+            ConsumerRecords<byte[], byte[]> n = next;
+            if (n != null) {
+                // 元素置空并返回，同时唤醒等待的线程
+                next = null;
+                lock.notifyAll();
+                return n;
+            } else {
+                ExceptionUtils.rethrowException(error, error.getMessage());
+    
+                // this statement cannot be reached since the above method always throws an
+                // exception
+                // this is only here to silence the compiler and any warnings
+                return ConsumerRecords.empty();
+            }
+        }
+    }
+    ```
+
 3. reportError 方法
+
+    报告异常。如果给定的异常当前在 `pollNext()` 方法中被阻止，或者下次调用该方法时，consumer 将立即抛出该异常。
+
+    调用此方法后，`produce(ConsumerRecords)` 或 `pollNext()` 方法将始终返回异常。
+
+    ```Java
+    public void reportError(Throwable t) {
+        checkNotNull(t);
+    
+        synchronized (lock) {
+            // do not override the initial exception
+            // 配置异常，不覆盖原始异常
+            if (error == null) {
+                error = t;
+            }
+            next = null;
+            lock.notifyAll();
+        }
+    }
+    ```
 
 4. wakeupProducer 方法
 
+    唤醒 producer 线程。
+
 5. close 方法
+
+    
 
 ## 二、Flink Kafka Producer 源码
