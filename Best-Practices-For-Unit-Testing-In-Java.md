@@ -29,9 +29,103 @@ public void findProduct() {
 ```
 
 #### 1.1.2 Use the Prefixes “actual*” and “expected*”
+
+```Java
+// Don't
+ProductDTO product1 = requestProduct(1);
+
+ProductDTO product2 = new ProductDTO("1", List.of(State.ACTIVE, State.REJECTED))
+assertThat(product1).isEqualTo(product2);
+```
+
+如果要在等式断言中使用变量，请在变量前加上“actual”和“expected”。这增加了可读性并明确了变量的意图。此外，在 equals 断言中更难混淆它们。
+
+```Java
+// Do
+ProductDTO actualProduct = requestProduct(1);
+
+ProductDTO expectedProduct = new ProductDTO("1", List.of(State.ACTIVE, State.REJECTED))
+assertThat(actualProduct).isEqualTo(expectedProduct); // nice and clear.
+```
+
 #### 1.1.3 Use Fixed Data Instead of Randomized Data
 
+避免随机数据，因为它可能会导致难以调试的切换测试（toggling tests），并忽略错误消息，从而更难将错误追溯到代码。
+
+```Java
+// Don't
+Instant ts1 = Instant.now(); // 1557582788
+Instant ts2 = ts1.plusSeconds(1); // 1557582789
+int randomAmount = new Random().nextInt(500); // 232
+UUID uuid = UUID.randomUUID(); // d5d1f61b-0a8b-42be-b05a-bd458bb563ad
+```
+
+相反，对所有内容使用固定值。他们将创建高度可重复的测试，这些测试易于调试并创建可以轻松追溯到相关代码行的错误消息。
+
+```Java
+// Do
+Instant ts1 = Instant.ofEpochSecond(1550000001);
+Instant ts2 = Instant.ofEpochSecond(1550000002);
+int amount = 50;
+UUID uuid = UUID.fromString("00000000-000-0000-0000-000000000001");
+```
+
+你可以通过使用辅助函数（helper functions）来避免冗余的代码和工作量。
+
+#### 1.1.4 80% Test Coverage
+
+源代码更高的测试覆盖率总是有益的。然而，这并不是唯一要实现的目标。我们应该做出明智的决定，并选择一个更适合我们的实施、截止日期和团队的权衡。
+
+作为一个经验法则，**我们应该尝试通过单元测试覆盖 80% 的代码**。
+
+此外，我们可以使用 [JaCoCo](https://www.eclemma.org/jacoco/) 和 [Cobertura](https://cobertura.github.io/cobertura/) 等工具以及 Maven 或 Gradle 来生成代码覆盖率报告。
+
 ### 1.2 Write Small and Specific Tests
+
+#### 1.2.1 Heavily Use Helper Functions
+
+将细节或重复代码提取到子函数中，并给它们一个描述性的名称。这是保持测试简短和易于掌握测试要点的有力手段。
+
+```Java
+// Don't
+@Test
+public void categoryQueryParameter() throws Exception {
+    List<ProductEntity> products = List.of(
+            new ProductEntity().setId("1").setName("Envelope").setCategory("Office").setDescription("An Envelope").setStockAmount(1),
+            new ProductEntity().setId("2").setName("Pen").setCategory("Office").setDescription("A Pen").setStockAmount(1),
+            new ProductEntity().setId("3").setName("Notebook").setCategory("Hardware").setDescription("A Notebook").setStockAmount(2)
+    );
+    for (ProductEntity product : products) {
+        template.execute(createSqlInsertStatement(product));
+    }
+
+    String responseJson = client.perform(get("/products?category=Office"))
+            .andExpect(status().is(200))
+            .andReturn().getResponse().getContentAsString();
+
+    assertThat(toDTOs(responseJson))
+            .extracting(ProductDTO::getId)
+            .containsOnly("1", "2");
+}
+```
+
+```Java
+// Do
+@Test
+public void categoryQueryParameter2() throws Exception {
+    insertIntoDatabase(
+            createProductWithCategory("1", "Office"),
+            createProductWithCategory("2", "Office"),
+            createProductWithCategory("3", "Hardware")
+    );
+
+    String responseJson = requestProductsByCategory("Office");
+
+    assertThat(toDTOs(responseJson))
+            .extracting(ProductDTO::getId)
+            .containsOnly("1", "2");
+}
+```
 
 ### 1.3 Self-Contained Tests
 
