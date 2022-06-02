@@ -3,7 +3,7 @@
 ## 一、分类
 
 - 二叉树
-  - 二叉查找树（二分查找树，Binary Search Tree）
+  - 二叉查找树（二分查找树，二叉搜索树，Binary Search Tree）
   - 平衡二叉树（Balanced Binary Tree）
   - 平衡二叉查找树
     - AVL 树
