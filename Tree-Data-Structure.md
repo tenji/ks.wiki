@@ -45,11 +45,70 @@
 
 #### 2.1.3 删除元素
 
+需要分以下几种情况处理：
+
+
+- 无左子树，无右子树；
+- 无左子树，有右子树；
+- 有左子树，无右子树；
+- 有左子树，有右子树；
+
+```Java
+public TreeNode deleteNode(TreeNode root, int key) {
+
+    if (root == null) {
+        return null;
+    }
+
+    if (root.val == key) {
+        if (root.left == null && root.right == null) {
+            // 情况一：无左子树，无右子树，直接删除节点即可
+            return null;
+        } else if (root.left == null) {
+            // 情况二：无左子树，有右子树，则右子树上移
+            return root.right;
+        } else if (root.right == null) {
+            // 情况三：有左子树，无右子树，则左子树上移
+            return root.left;
+        } else {
+            // 情况四：有左子树，有右子树，则搜索右子树中最小的节点，并将待删除节点左子树下移
+            TreeNode curNode = root.right;
+            while (curNode.left != null) {
+                curNode = curNode.left;
+            }
+            curNode.left = root.left;
+
+            return root.right;
+        }
+    }
+
+    if (root.val > key) {
+        root.left = deleteNode(root.left, key);
+    }
+
+    if (root.val < key) {
+        root.right = deleteNode(root.right, key);
+    }
+
+    return root;
+}
+```
+
+
 #### 2.1.4 遍历元素
 
 ### 2.2 平衡二叉树
 
 ### 2.3 平衡二叉查找树
+
+#### 2.3.1 属性
+
+- 在二叉树的基础上，要求两个子树的高度差不能超过1；
+- 每次增删都会通过一次或多次旋转来平衡二叉树；
+
+调整平衡的基本思想：
+
+当在二叉排序树中插入一个节点时，首先检查是否因插入而破坏了平衡，若破坏，则找出其中的最小不平衡二叉树，在保持二叉排序树特性的情况下，调整最小不平衡子树中节点之间的关系，以达到新的平衡。所谓**最小不平衡子树**，指离插入节点最近且以平衡因子的绝对值大于 1 的节点作为根的子树。
 
 #### 2.3.1 AVL 树
 
@@ -84,3 +143,5 @@
 ### 4.4 斐波那契堆（Fibonacci Heap）
 
 ## 参考链接
+
+- [二分搜索树的删除节点操作](https://blog.csdn.net/qq_19782019/article/details/78882392)
