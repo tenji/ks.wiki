@@ -43,10 +43,36 @@
 
 #### 2.1.2 添加元素
 
+相对而言，二叉查找树添加元素比删除元素逻辑要简单很多：
+
+- 待插入节点比根节点小，则插入左子树；
+- 待插入节点比根节点大，则插入右子树；
+
+```Java
+public TreeNode insertIntoBST(TreeNode root, int val) {
+
+    // 当前节点为空，直接插入当前节点
+    if (root == null) {
+        return new TreeNode(val);
+    }
+
+    // 值比根节点小，插入左子树
+    if (val < root.val) {
+        root.left = insertIntoBST(root.left, val);
+    }
+
+    // 值比根节点大，插入右子树
+    if (val > root.val) {
+        root.right = insertIntoBST(root.right, val);
+    }
+
+    return root;
+}
+```
+
 #### 2.1.3 删除元素
 
 需要分以下几种情况处理：
-
 
 - 无左子树，无右子树；
 - 无左子树，有右子树；
