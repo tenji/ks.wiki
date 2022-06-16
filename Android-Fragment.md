@@ -90,10 +90,25 @@ public class MainActivity extends Activity {
 
 ### 8.1 单 Activity + 多 Fragment
 
+- 优点：单 Activity 占用内存、资源少，性能高，速度最快。（如：新版知乎 、Google 系 App）
+- 缺点：逻辑比较复杂，尤其当 Fragment 之间联动较多或者嵌套较深时，比较复杂。
+
 ### 8.2 分模块 Activity + 多 Fragment
+
+分模块，每个模块用单 Activity + 多 Fragment 组成，这样既有利于减少内存占用又降低应用难度。
+
+1. 登录注册流程：
+
+    LoginActivity + 登录 Fragment + 注册 Fragment + 填写信息 Fragment ＋ 忘记密码 Fragment
+
+2. 数据展示流程：
+
+    DataActivity + 数据列表 Fragment + 数据详情 Fragment ＋ …
+
+速度快，相比较单 Activity + 多 Fragment，更易维护。
 
 ## 九、Fragment 系统提供的子类
 
 ## 参考链接
 
-- [Fragment详解](https://www.cnblogs.com/Robin132929/p/13819409.html)
+- [Fragment 详解](https://www.cnblogs.com/Robin132929/p/13819409.html)
