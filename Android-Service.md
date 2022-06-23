@@ -152,4 +152,5 @@ Service(服务)是一个一种可以在后台执行长时间运行操作而没�
 
 ## 参考链接
 
-
+- [服务概览](https://developer.android.com/guide/components/services?hl=zh-cn)
+- [Android -- Service基础简介](https://blog.csdn.net/csdn_of_coder/article/details/76359270)
