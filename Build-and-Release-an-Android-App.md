@@ -76,13 +76,41 @@ Zipalign 是一个 android 平台上整理 APK 文件的工具，它对 apk 中�
 
 ## 五、APK 安装流程
 
+Android 应用安装有如下四种方式：
+
+1. 系统应用安装 - 开机时完成，没有安装界面；
+2. 网络下载应用安装 — 通过 market 应用完成，没有安装界面；
+3. ADB 工具安装 - 没有安装界面；
+4. 第三方应用安装 — 通过 SD 卡里的 APK 文件安装，有安装界面，由 packageinstaller.apk（程序安装器）应用处理安装及卸载过程的界面。
+
+应用安装涉及到如下几个目录：
+
+- system/app：系统自带的应用程序，获得 adb root 权限才能删除；
+- data/app：用户程序安装的目录。安装时把apk文件复制到此目录；
+- data/data：存放应用程序的数据；
+- data/dalvik-cache：将 apk 中的 dex 文件安装到 dalvik-cache 目录下
+
+在应用管理器中执行 .apk 安装需要经过以下几步：
+
 ### 5.1 拷贝文件到指定的目录
+
+在 Android 系统中，apk 安装文件是会被保存起来的，默认情况下，用户安装的 apk 首先会被拷贝到 `/data/app` 目录下，`/data/app` 目录是用户有权限访问的目录，在安装 apk 的时候会自动选择该目录存放用户安装的文件，而系统出场的 apk 文件则被放到了 /system 分区下，包括 /system/app，/system/vendor/app，以及 /system/priv-app 等等，该分区只有 ROOT 权限的用户才能访问，这也就是为什么在没有 Root 手机之前，我们没法删除系统出场的 app 的原因了。
 
 ### 5.2 解压缩 apk，保存文件，创建应用的数据目录
 
+为了加快 app 的启动速度，apk 在安装的时候，会首先将 app 的可执行文件 dex 拷贝到 /data/dalvik-cache 目录，缓存起来。然后，在 /data/data/ 目录下创建应用程序的数据目录(以应用的包名命名)，存放在应用的相关数据，如数据库、xml 文件、cache、二进制的 so 动态库等。
+
 ### 5.3 解析 apk 的 AndroidManifest.xml 文件
 
+Android 系统中，也有一个类似注册表的东西，用来记录当前所有安装的应用的基本信息，每次系统安装或者卸载了任何 apk 文件，都会更新这个文件。这个文件位于如下目录：`/data/system/packages.xml`。
+
+系统在安装这个 apk 的过程中，会解析 apk 的 AndroidManifest.xml 文件，提取出这个 apk 的重要信息写入到 packages.xml 文件中，这些信息包括：权限、应用包名、APK 的安装位置、版本、userID 等等。由此，我们就知道了为什么一些应用市场和软件管理类的 app 能够很清楚地知道当前手机所安装的所有 app，以及这些 app 的详细信息了。
+
+以上过程都是由 `PackageManagerService` 完成的，`PackageManagerService` 处理各种应用的安装，卸载，管理等工作，开机时由 systemServer 启动此服务。
+
 ### 5.4 显示快捷方式
+
+如果这些应用程序在 `PackageManagerService` 服务注册好了，如果我们想要在 Android 桌面上看到这些应用程序，还需要有一个 Home 应用程序，负责从 `PackageManagerService` 服务中把这些安装好的应用程序取出来，并以友好的方式在桌面上展现出来，例如以快捷图标的形式。在 Android 系统中，负责把系统中已经安装的应用程序在桌面中展现出来的 Home 应用就是 Launcher 了。
 
 ## 参考链接
 
