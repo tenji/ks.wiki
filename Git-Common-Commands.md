@@ -153,6 +153,16 @@ $ git push origin --delete [branch-name]
 $ git remote add [repo-name] [repo-url]
 ```
 
+- 修改远程仓库地址
+```shell
+$ git remote add [repo-name] [repo-url]
+```
+
+- 删除指定的远程仓库
+```shell
+$ git remote rm [repo-name]
+```
+
 ## 标签
 - 列出所有tag
 ```shell
