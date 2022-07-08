@@ -94,6 +94,7 @@ void backtracking(参数) {
 ### 六、Leecode 题目
 
 - [17. 电话号码的字母组合](https://leetcode.cn/problems/letter-combinations-of-a-phone-number/)
+- [22. 括号生成](https://leetcode.cn/problems/generate-parentheses/)
 
 ### 参考链接
 
