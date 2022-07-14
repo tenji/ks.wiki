@@ -23,7 +23,7 @@
 ```Java
 class TrieNode {
     Map<Character, TrieNode> sonMap;
-    boolean idEnd;
+    boolean isEnd;
     public TrieNode() {
         sonMap = new HashMap<>();
     }
@@ -43,7 +43,7 @@ public void insert(String word) {
         }
         node = node.sonMap.get(ch);
     }
-    node.idEnd = true;
+    node.isEnd = true;
 }
 ```
 
@@ -60,7 +60,7 @@ public boolean search(String word) {
         node = node.sonMap.get(ch);
     }
     // 必须标记为 true 证明有该字符串
-    return node.idEnd == true;
+    return node.isEnd == true;
 }
 ```
 
