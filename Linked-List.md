@@ -290,6 +290,10 @@ public void deleteTail() {
 
 #### 4.5 查询节点
 
+### 五、Leetcode 题目
+
+- [2. 两数相加](https://leetcode.cn/problems/add-two-numbers/)
+
 ### 参考链接
 
 - [Types of Linked List](https://www.geeksforgeeks.org/types-of-linked-list/)
