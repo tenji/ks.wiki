@@ -21,13 +21,13 @@ Buffer 缓冲区本质上就是一个特殊类型的数组对象，与普通数�
 
 ### 五、Buffer 主要操作
 
-#### 4.1 Put
+#### 5.1 Put
 
 顾名思义，put 操作就是就是将数据放入缓冲区中，每一次 put 操作，都会 position 加上 put 进去的数据长度。position 每加一，代表缓冲区内增加了一个字节的数据。
 
 如果送入的数据大小大于缓冲区剩余容量，则会抛出异常 `java.nio.BufferOverflowException`，虽然可能有实际部分数据被写入缓冲区，但是 flip 之后，limit 位置还是最后一次正确写入缓冲区的位置。
 
-#### 4.2 Flip
+#### 5.2 Flip
 
 Flip，从英文的直译为：翻转。但是，这并不是将数据翻转的意思，而其实是让 limit 指向当前 position 的位置，position 指向起始位置，此时 position = 0，进行这一部操作之后，就可以确定了当前缓冲区的有效数据。并且为数据读取做准备。
 
@@ -42,15 +42,15 @@ public final Buffer flip() {
 }
 ```
 
-#### 4.3 Get
+#### 5.3 Get
 
 Get 操作，就是按照 position 当前位置，取出缓冲区的数据，每一次取操作之后，position 都会 get 出的数据长度。同样，position 每加一，代表从缓冲区内读取到了一个字节的数据，不过数据并不会被删除，只是单纯的读取操作。
 
 如果，get 之后，position 值大于 limit 值，则抛出异常：`java.nio.BufferUnderflowException`
 
-#### 4.4 Mark & Reset
+#### 5.4 Mark & Reset
 
-#### 4.5 Clear
+#### 5.5 Clear
 
 Clear 操作很简单，就是清空缓冲区的所有数据。因此，所有标志位都会被恢复成默认值，包括 mark 值，但是记住，不是数据，写入缓冲区的数据仍然保留，如果这时候执行 get 操作，仍然可以将数据获取出来。
 
