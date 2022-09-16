@@ -98,6 +98,14 @@ $ git diff
 ```shell
 $ git diff [file]
 ```
+- 获取文件更改的个数、增加行数、删除行数
+```shell
+$ git diff --stat
+```
+- 表格形式获取增加行数和减少行数
+```shell
+$ git diff --numstat
+```
 - 显示暂存区中文件的修改
 ```shell
 $ git diff -staged
