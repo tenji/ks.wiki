@@ -110,9 +110,14 @@ $ git diff --numstat
 ```shell
 $ git diff -staged
 ```
-- 查看某个commit点的文件修改记录
+- 查看某个 commit 的文件修改记录
 ```shell
 $ git show [commit]
+```
+
+- 查看某个 commit 修改的文件列表
+```console
+$ git show [commit] --stat
 ```
 
 ## 分支
