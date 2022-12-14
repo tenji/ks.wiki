@@ -305,12 +305,23 @@ $ git config --global https.proxy https://127.0.0.1:3128
 
 ## 其它
 - 设置当前分支代码提交模板
-```shell
+```console
 $ git config [template-file-path]
 ```
+
 - 设置全局代码提交模板
-```shell
+```console
 $ git config --config [template-file-path]
+```
+
+- 查看全局配置
+```console
+$ git config --global --list
+```
+
+- 删除指定的全局配置
+```console
+$ git config --global --unset user.name
 ```
 
 ## 参考链接
