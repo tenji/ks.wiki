@@ -285,6 +285,12 @@ $ git stash drop [--index] [<stash>]
 ```shell
 $ git stash clear
 ```
+- 查看 stash 记录的时间
+```shell
+$ git stash list --date=relative
+$ git stash list --date=short
+$ git stash list --date=local
+```
 
 ## 代理设置
 - 设置当前分支HTTP代理
