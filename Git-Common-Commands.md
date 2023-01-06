@@ -335,5 +335,17 @@ $ git config --global --list
 $ git config --global --unset user.name
 ```
 
+- 检查 patch/diff 是否能正常打入
+```console
+$ git apply --check [path/to/xxx.patch]
+$ git apply --check [path/to/xxx.diff]
+```
+
+- 打入 patch/diff
+```console
+$ git apply [path/to/xxx.patch]
+$ git apply [path/to/xxx.diff]
+```
+
 ## 参考链接
 - [Git常用命令](http://www.ruanyifeng.com/blog/2015/12/git-cheat-sheet.html)
