@@ -23,6 +23,12 @@ This plugin provides both real-time and on-demand scanning of Java files with Ch
 
 Please note this is not an official part of Checkstyle - they neither endorse nor bear responsibility for this plugin.
 
+### [CodeLocator](https://plugins.jetbrains.com/plugin/17447-codelocator)
+
+CodeLocator is a powerful set of Android tools, which supports a variety of functions and needs to be integrated with the codelocator-sdk for use.
+
+For reference: https://github.com/bytedance/CodeLocator
+
 ## 优化
 
 ### [lombok](https://github.com/mplushnikov/lombok-intellij-plugin)
