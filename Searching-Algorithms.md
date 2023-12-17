@@ -13,7 +13,7 @@
 
 思想：从头到尾一个一个比较
 
-时间复杂度：O(n)
+时间复杂度：`O(n)`
 
 Java 实现：
 
@@ -35,7 +35,7 @@ public static int seqSearch(List<Integer> arr, int key) {
 
 限制：待查找的数组有序，且不能用于链表的查找
 
-时间复杂度：O(logn)
+时间复杂度：`O(logn)`
 
 Java 实现：
 
