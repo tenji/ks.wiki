@@ -24,6 +24,8 @@ DFS 全称是 Depth First Search，中文名是深度优先搜索，是一种用
 
 > Java 实现：（搜索树，`LinkedList` 是 `Deque` 的实现，栈可以使用 `push` 和 `pop` 方法实现）
 
+#### 1.1 中序遍历
+
 ```Java
 // 中序遍历
 public static void inOrderTraverse(TreeNode root) {
@@ -54,6 +56,7 @@ public static void inOrderTraverseRecur(TreeNode root) {
     }
 }
 ```
+#### 1.2 中序遍历
 
 ```Java
 // 先序遍历
@@ -85,6 +88,8 @@ public void preOrderTraverseRecur(TreeNode root) {
     }
 }
 ```
+
+#### 1.3 后序遍历
 
 ```Java
 // 后序遍历
@@ -129,7 +134,7 @@ public static void postOrderTraverseRecur(TreeNode root) {
 }
 ```
 
-### 二、广度优先搜索（BFS）
+### 二、广度优先搜索（BFS，也称层次遍历）
 
 BFS 全称是 Breadth First Search，中文名是广度优先搜索，与 DFS 并列，但两者除了都能遍历图的连通块以外，用途完全不同，很少有能混用两种算法的情况。深度优先搜索要尽可能的远离起始点，而广度优先搜索则要尽可能的靠近起始点，它首先访问起始顶点的所有邻接点，然后再访问较远的区域，这种搜索不能用栈实现，而是用**队列**实现。
 
