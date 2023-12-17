@@ -26,6 +26,10 @@ DFS 全称是 Depth First Search，中文名是深度优先搜索，是一种用
 
 #### 1.1 中序遍历
 
+![中序遍历](https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Sorted_binary_tree_inorder.svg/440px-Sorted_binary_tree_inorder.svg.png)
+
+输出顺序：`A, B, C, D, E, F, G, H, I`
+
 ```Java
 // 中序遍历
 public static void inOrderTraverse(TreeNode root) {
@@ -56,7 +60,11 @@ public static void inOrderTraverseRecur(TreeNode root) {
     }
 }
 ```
-#### 1.2 中序遍历
+#### 1.2 先序遍历
+
+![先序遍历](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Sorted_binary_tree_preorder.svg/440px-Sorted_binary_tree_preorder.svg.png)
+
+输出顺序：`F, B, A, D, C, E, G, I, H`
 
 ```Java
 // 先序遍历
@@ -90,6 +98,10 @@ public void preOrderTraverseRecur(TreeNode root) {
 ```
 
 #### 1.3 后序遍历
+
+![后序遍历](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sorted_binary_tree_postorder.svg/440px-Sorted_binary_tree_postorder.svg.png)
+
+输出顺序：`A, C, E, D, B, H, I, G, F`
 
 ```Java
 // 后序遍历
@@ -151,6 +163,10 @@ BFS 全称是 Breadth First Search，中文名是广度优先搜索，与 DFS �
 3. 如果因为队列为空而不能执行规则 2，则搜索结束。
 
 > Java 实现：（搜索树，`LinkedList` 是 `Deque` 的实现，队列可以使用 `add` 和 `poll` 方法实现）
+
+![广度优先搜索](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Sorted_binary_tree_breadth-first_traversal.svg/440px-Sorted_binary_tree_breadth-first_traversal.svg.png)
+
+输出顺序：`F, B, G, A, D, I, C, E, H`
 
 ```Java
 // 树结构
