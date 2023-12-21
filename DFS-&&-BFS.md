@@ -202,7 +202,34 @@ public static void bfs(TreeNode root) {
 }
 ```
 
-### 三、Leetcode 题目
+### 三、树的构造
+
+```Java
+/**
+ * 构建树，递归方式
+ *
+ * @param treeArr 节点数组
+ * @param index   节点对应的数组下标
+ * @return
+ */
+public static TreeNode createTree(Integer[] treeArr, int index) {
+    TreeNode treeNode = null;
+    if (index < treeArr.length) {
+        Integer value = treeArr[index];
+        if (value == null) {
+            return null;
+        }
+
+        treeNode = new TreeNode(value);
+        treeNode.left = createTree(treeArr, 2 * index + 1);
+        treeNode.right = createTree(treeArr, 2 * index + 2);
+    }
+
+    return treeNode;
+}
+```
+
+### 四、Leetcode 题目
 
 - [98 验证二叉搜索树](https://leetcode-cn.com/problems/validate-binary-search-tree/)
 
