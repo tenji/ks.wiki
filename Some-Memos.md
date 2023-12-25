@@ -14,3 +14,20 @@ Java 16 之后：
 ```Java
 List<Integer> list = Arrays.stream(ints).boxed().toList();
 ```
+
+### 02. ArrayList 初始化
+
+- 匿名内部内进行初始化
+
+```Java
+List<Integer> list = new ArrayList<Integer>(){{
+    add(1);
+    add(2);
+}};
+```
+
+- Arrays.asList
+
+```Java
+List<Integer> list = Arrays.asList(1, 2);
+```
