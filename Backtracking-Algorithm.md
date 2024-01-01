@@ -100,6 +100,12 @@ def backtrack(路径, 选择列表):
 
 ### 六、Leecode 题目
 
+#### 6.1 排列
+
+- [46. 全排列](https://leetcode.cn/problems/permutations/)
+
+#### 6.2 组合
+
 - [17. 电话号码的字母组合](https://leetcode.cn/problems/letter-combinations-of-a-phone-number/)
 - [22. 括号生成](https://leetcode.cn/problems/generate-parentheses/)
 - [39. 组合总和](https://leetcode.cn/problems/combination-sum/)
