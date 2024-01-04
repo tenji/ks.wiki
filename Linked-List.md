@@ -25,7 +25,11 @@
 
 有头结点的单链表结构：
 
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Linked-List-with-Headnode.webp)
+
 无头结点的单链表结构：
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Linked-List-without-Headnode.webp)
 
 可以分为以下几种类型的链表：
 
