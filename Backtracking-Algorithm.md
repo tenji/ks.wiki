@@ -110,6 +110,11 @@ def backtrack(路径, 选择列表):
 - [22. 括号生成](https://leetcode.cn/problems/generate-parentheses/)
 - [39. 组合总和](https://leetcode.cn/problems/combination-sum/)
 
+#### 6.3 子集
+
+- [78. 子集](https://leetcode.cn/problems/subsets/)
+- [90. 子集 II](https://leetcode.cn/problems/subsets-ii/)
+
 ### 参考链接
 
 - [从 DFS 到回溯法，再看 N 皇后问题](https://juejin.cn/post/7027695862390194212)
