@@ -114,6 +114,7 @@ def backtrack(路径, 选择列表):
 
 - [78. 子集](https://leetcode.cn/problems/subsets/)
 - [90. 子集 II](https://leetcode.cn/problems/subsets-ii/)
+- [39. 组合总和](https://leetcode.cn/problems/combination-sum/)
 
 ### 参考链接
 
