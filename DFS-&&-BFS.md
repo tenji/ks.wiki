@@ -41,7 +41,7 @@ public static void inOrderTraverse(TreeNode root) {
             stack.push(node);
             node = node.left;
         } else {
-            // node 为空，说明没有左子树且栈顶元素为最左子树，则出栈并输出
+            // node 为空，说明没有左子树且栈顶元素为最左子树，则出栈并输出，然后指向右子树
             TreeNode tem = stack.pop();
             System.out.print(tem.val + "->");
             node = tem.right;
