@@ -15,6 +15,13 @@ Java 16 之后：
 List<Integer> list = Arrays.stream(ints).boxed().toList();
 ```
 
+List<Integer> 转 int[]：
+
+```Java
+List<Integer> list = Arrays.asList(1, 2);
+int[] ints = list.stream().mapToInt(Integer::intValue).toArray();
+```
+
 ### 02. ArrayList 初始化
 
 - 匿名内部内进行初始化
