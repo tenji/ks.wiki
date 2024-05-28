@@ -31,3 +31,17 @@ List<Integer> list = new ArrayList<Integer>(){{
 ```Java
 List<Integer> list = Arrays.asList(1, 2);
 ```
+
+### 03. print int[]
+
+```Java
+int[] ints = {1, 2, 3};
+System.out.println(Arrays.toString(ints));
+```
+
+### 04. sum int[]
+
+```Java
+int[] ints = {1, 2, 3};
+Arrays.stream(ints).sum();
+```
