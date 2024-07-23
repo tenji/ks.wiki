@@ -47,4 +47,3 @@ OSI 参考模型描述了可以执行 Load Balance 的各个层，表面上看�
 
 ## 参考链接
 - [四层、七层负载均衡的区别](https://www.jianshu.com/p/fa937b8e6712)
-- [Layer 7 Load Balancing](https://kemptechnologies.com/load-balancing/layer-7-load-balancing/?utm_source=google&utm_medium=cpc&utm_campaign=USlayer&utm_term=Layer47&utm_content=layer7&gclid=CjwKCAjwte71BRBCEiwAU_V9h5DuIWKpQvN6T9aCKyQGYtoOwtIYf_AshvyTgtckeqNxAj1lMH2H9xoC6KAQAvD_BwE)
