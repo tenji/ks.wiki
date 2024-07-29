@@ -63,6 +63,10 @@
 
 ### 跳表
 
+关于跳表，[传送门](https://github.com/tenji/ks/wiki/Skip-List)
+
+#### 为什么用跳表而不用平衡树？
+
 ### quicklist
 
 ### listpack
