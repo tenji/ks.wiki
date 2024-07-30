@@ -148,3 +148,4 @@ There are a few reasons:
 ...
 
 ## ∞、参考资料
+- [Redis 数据结构](https://xiaolincoding.com/redis/data_struct/data_struct.html)
