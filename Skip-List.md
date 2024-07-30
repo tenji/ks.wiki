@@ -2,18 +2,22 @@
 
 跳跃表（简称跳表）由美国计算机科学家 **William Pugh 发明于 1989 年**。他在论文《[Skip lists: a probabilistic alternative to balanced trees](https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf)》中详细介绍了跳表的数据结构和插入删除等操作。
 
-## 复杂度
+跳表对标的是平衡树（AVL Tree），是一种 插入/删除/搜索 都是 `O(log n)` 的数据结构。原理是在原有的有序链表上面**增加了多级索引，通过索引来实现快速查找**。它最大的优势是原理简单、容易实现、方便扩展、效率更高。因此在一些热门的项目里用来替代平衡树，如 redis, leveldb 等。
+
+## 一、基本思想
+
+## 二、复杂度
 
 - 期望空间复杂度：`O(n)`
 - 期望时间复杂度都：`O(logn)`
 
-## 复杂度证明
+## 三、复杂度证明
 
 ...
 
-## 实现跳表
+## 四、实现跳表
 
-### 类结构
+### 4.1 类结构
 
 对于每个节点 `SkipNode` 类，包含 right, down 两个指针。
 
@@ -50,7 +54,7 @@ public class SkipList <T> {
 }
 ```
 
-### 查询
+### 4.2 查询
 
 ```Java
 public SkipNode search(int key) {
@@ -77,11 +81,11 @@ public SkipNode search(int key) {
 }
 ```
 
-### 删除
+### 4.3 删除
 
-### 插入
+### 4.4 插入
 
-## LeetCode 题目
+## 五、LeetCode 题目
 
 ## ∞、参考链接
 
