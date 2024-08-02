@@ -52,3 +52,10 @@ System.out.println(Arrays.toString(ints));
 int[] ints = {1, 2, 3};
 Arrays.stream(ints).sum();
 ```
+
+### 05. print int[][]
+
+```Java
+int[] matrix = {{1, 2, 3}, {4, 5, 6}};
+Arrays.deepToString(matrix);
+```
