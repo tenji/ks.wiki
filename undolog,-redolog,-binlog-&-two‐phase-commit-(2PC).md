@@ -73,6 +73,16 @@ MySQL 在完成一条更新操作后，Server 层还会生成一条 binlog，等
 
 ## 六、两阶段提交
 
+### 为什么需要两阶段提交？
+
+关于两阶段提交，[传送门](https://github.com/tenji/ks/wiki/Two%E2%80%90Phase-Commit)
+
+### 两阶段提交的过程是怎样的？
+
+### 异常重启会出现什么现象？
+
+在 MySQL 的 InnoDB 存储引擎中，开启 binlog 的情况下，MySQL 会同时维护 binlog 日志与 InnoDB 的 redo log，为了保证这两个日志的一致性，MySQL 使用了内部 XA 事务，内部 XA 事务由 binlog 作为协调者，存储引擎是参与者。
+
 ## ∞、参考链接
 
 - [MySQL 日志：undo log、redo log、binlog 有什么用？](https://xiaolincoding.com/mysql/log/how_update.html)
