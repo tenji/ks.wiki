@@ -53,11 +53,11 @@
 
 ### 基本流程图
 
-...
+![基本流程图](https://github.com/tenji/ks/blob/master/wiki/distributed/protocol/two-phase%20commit/seq-diagram.png)
 
 ## 五、状态转换
 
-...
+![状态转换](https://github.com/tenji/ks/blob/master/wiki/distributed/protocol/two-phase%20commit/state-transition.png)
 
 ## 六、问题和挑战
 
@@ -70,3 +70,4 @@
 ## ∞、参考链接
 
 - [二阶段提交](https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%98%B6%E6%AE%B5%E6%8F%90%E4%BA%A4) 维基百科
+- [分布式系统 - 分布式事务及实现方案](https://pdai.tech/md/arch/arch-z-transection.html)
