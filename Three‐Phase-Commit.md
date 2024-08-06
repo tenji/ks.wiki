@@ -50,11 +50,11 @@
 
 ### 基本流程图
 
-...
+![基本流程图](https://github.com/tenji/ks/blob/master/wiki/distributed/protocol/three-phase%20commit/seq-diagram.png)
 
 ## 状态转换
 
-...
+![状态转换](https://github.com/tenji/ks/blob/master/wiki/distributed/protocol/three-phase%20commit/state-transition.png)
 
 ## 2PC vs 3PC
 
