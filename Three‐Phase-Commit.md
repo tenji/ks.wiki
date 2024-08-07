@@ -2,7 +2,7 @@
 
 三阶段提交（英语：Three-phase commit），也叫三阶段提交协议（英语：Three-phase commit protocol），是在电脑网络及数据库的范畴下，令一个分布式系统内的所有节点能够执行事务的提交的一种分布式算法。三阶段提交是为了解决[两阶段提交协议](https://github.com/tenji/ks/wiki/Two%E2%80%90Phase-Commit)的缺点而设计的。
 
-## 基本算法
+## 一、基本算法
 
 ### 第一阶段（CanCommit 准备阶段）
 
@@ -52,11 +52,11 @@
 
 ![基本流程图](https://github.com/tenji/ks/blob/master/wiki/distributed/protocol/three-phase%20commit/seq-diagram.png)
 
-## 状态转换
+## 二、状态转换
 
 ![状态转换](https://github.com/tenji/ks/blob/master/wiki/distributed/protocol/three-phase%20commit/state-transition.png)
 
-## 2PC vs 3PC
+## 三、2PC vs 3PC
 
 2PC 和 3PC 是分布式事务中两种常见的协议，3PC 可以看作是 2PC 协议的改进版本，相比于 2PC 它有两点改进：
 
@@ -65,7 +65,7 @@
 
 也就是说，3PC 相比于 2PC，因为引入了超时机制，所以发生阻塞的几率变小了；同时 3PC 把之前 2PC 的准备阶段一分为二，变成了两步，这样就多了一个缓冲阶段，保证了在最后提交阶段之前各参与节点的状态是一致的。
 
-## 数据一致性问题和解决方案
+## 四、数据一致性问题和解决方案
 
 3PC 虽然可以减少同步阻塞问题和单点故障问题，但依然存在数据一致性问题（概率很小），而解决数据一致性问题的方案有很多，比如 Paxos 算法或柔性事物机制等。
 
