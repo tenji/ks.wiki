@@ -98,6 +98,8 @@ MySQL 为了避免出现两份日志之间的逻辑不一致的问题，使用�
 
 当客户端执行 commit 语句或者在自动提交的情况下，MySQL 内部开启一个 XA 事务，分两阶段来完成 XA 事务的提交，如下图：
 
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/database/sql/mysql/mysql%20logs/two-phase-commit-seq.webp)
+
 从图中可看出，事务的提交过程有两个阶段，就是将 redo log 的写入拆成了两个步骤：prepare 和 commit，中间再穿插写入binlog，具体如下：
 
 - **prepare 阶段**：将 XID（内部 XA 事务的 ID） 写入到 redo log，同时将 redo log 对应的事务状态设置为 prepare，然后将 redo log 持久化到磁盘（innodb_flush_log_at_trx_commit = 1 的作用）；
@@ -106,6 +108,8 @@ MySQL 为了避免出现两份日志之间的逻辑不一致的问题，使用�
 ### 异常重启会出现什么现象？
 
 我们来看看在两阶段提交的不同时刻，MySQL 异常重启会出现什么现象？下图中有时刻 A 和时刻 B 都有可能发生崩溃：
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/database/sql/mysql/mysql%20logs/two-phase-commit-seq-2.webp)
 
 不管是时刻 A（redo log 已经写入磁盘， binlog 还没写入磁盘），还是时刻 B （redo log 和 binlog 都已经写入磁盘，还没写入 commit 标识）崩溃，**此时的 redo log 都处于 prepare 状态**。
 
