@@ -2,9 +2,9 @@
 
 ## 一、基本概念
 
-- OLTP (OnLine Transaction Processing): 联机事务处理，OLTP 是传统的关系型数据库的主要应用，主要是基本的、日常的事务处理，例如银行交易。OLTP 主要重点是**记录当前事务的更新、插入和删除**。
-- OLAP (OnLine Analytical Processing): 联机分析处理，OLAP 是数据仓库系统的主要应用，支持复杂的分析操作，侧重决策支持，并且提供直观易懂的查询结果。OLAP 主要重点是**复杂的查询**。
-- HTAP (Hybrid Transaction Analytical Processing): 混合事务/分析处理，是数据库技术领域的新名词，是 OLTP 和 OLAP 合称简写，即（HTAP = OLAP + OLTP）, HTAP 既可以在线交易事务，又可以在线实时分析。
+- `OLTP (OnLine Transaction Processing)`: 联机事务处理，OLTP 是传统的关系型数据库的主要应用，主要是基本的、日常的事务处理，例如银行交易。OLTP 主要重点是**记录当前事务的更新、插入和删除**。
+- `OLAP (OnLine Analytical Processing)`: 联机分析处理，OLAP 是数据仓库系统的主要应用，支持复杂的分析操作，侧重决策支持，并且提供直观易懂的查询结果。OLAP 主要重点是**复杂的查询**。
+- `HTAP (Hybrid Transaction Analytical Processing)`: 混合事务/分析处理，是数据库技术领域的新名词，是 OLTP 和 OLAP 合称简写，即（HTAP = OLAP + OLTP）, HTAP 既可以在线交易事务，又可以在线实时分析。
 
 ## 二、OLTP
 
@@ -84,6 +84,8 @@ TiDB 作为典型的 OLTP 行存数据库，同时兼具强大的 OLAP 性能，
 
 ### 5.1 相似点
 
+RDS 和 Redshift 都使用 SQL 来访问数据。它们都管理计算和存储基础设施，以提供可扩展性、可用性和安全功能。对于软件来说，数据被分组在逻辑数据库（databases）和模式（schemas）中，存储在表（tables）中，并组织成行（rows）和列（columns）。Amazon Redshift 基于广泛使用的数据库引擎 postgreSQL。两者都为应用程序所有者提供了一种编程方式来存储和访问数据并将其提供给最终用户。
+
 ### 5.2 不同点
 
 **结构**。RDS 和 Redshift 之间最重要的区别在于它们的数据处理设计。RDS 遵循 OLTP 设计，而 Redshift 遵循 OLAP 设计。
@@ -98,7 +100,7 @@ RDS 旨在为需要立即响应的实时交易提供在线服务。 Redshift 适
 
 **费用**。
 
-## 参考链接
+## ∞、参考链接
 
 - [When to use Amazon RDS vs. Redshift](https://www.techtarget.com/searchcloudcomputing/tip/When-to-use-Amazon-RDS-vs-Redshift)
 - [RDS, Redshift, DynamoDB, and Aurora – How Do They Compare?](https://dzone.com/articles/rds-redshift-dynamodb-and-aurora-how-do-aws-manage)
