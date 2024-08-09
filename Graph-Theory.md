@@ -51,7 +51,7 @@ It stands to reason, within all this letters, that `U` is used because it's alph
 - 顶点集：
 - 弧集：
 
-关于 DAG 和拓扑排序，[传送门]()
+关于 DAG 和拓扑排序，[传送门](https://github.com/tenji/ks/wiki/DAG-vs-Topological-Sort)
 
 ## ∞、参考链接
 
