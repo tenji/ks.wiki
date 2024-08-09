@@ -31,3 +31,6 @@ Kahn's algorithm is almost a BFS.
 ### Leetcode 题目
 
 ## ∞、参考链接
+
+- [拓扑排序](https://oi-wiki.org/graph/topo/) OI Wiki
+- [Topological Sort](https://www.interviewcake.com/concept/java/topological-sort)
