@@ -36,20 +36,26 @@ It stands to reason, within all this letters, that `U` is used because it's alph
 
 #### 无向完全图（Undirected Complete Graph）
 
-- 顶点集：
-- 边集：
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/graph/undirected-complete-graph.png)
+
+- 顶点集：`V = {1, 2, 3, 4}`
+- 边集：`E = {(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)}`
 
 ### 有向图（Directed Graph）
 
 #### 有向完全图（Directed Complete Graph）
 
-- 顶点集：
-- 弧集：
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/graph/directed-complete-graph.png)
+
+- 顶点集：`V = {1, 2, 3, 4}`
+- 弧集：`E = {<1, 2>, <2, 1>, <1, 3>, <3, 1>, <1, 4>, <4, 1>, <2, 3>, <3, 2>, <2, 4>, <4, 2>, <3, 4>, <4, 3>}`
 
 #### 有向无环图（Directed Acyclic Graph, DAG）
 
-- 顶点集：
-- 弧集：
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/graph/directed-acyclic-graph.png)
+
+- 顶点集：`V = {1, 2, 3, 4}`
+- 弧集：`E = {<1, 2>, <1, 3>, <1, 4>, <3, 2>, <4, 3>}`
 
 关于 DAG 和拓扑排序，[传送门](https://github.com/tenji/ks/wiki/DAG-vs-Topological-Sort)
 
