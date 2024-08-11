@@ -30,6 +30,9 @@ Kahn's algorithm is almost a BFS.
 
 ### Leetcode 题目
 
+- [207. 课程表](https://leetcode.cn/problems/course-schedule/)
+- [210. 课程表 II](https://leetcode.cn/problems/course-schedule-ii/)
+
 ## ∞、参考链接
 
 - [拓扑排序](https://oi-wiki.org/graph/topo/) OI Wiki
