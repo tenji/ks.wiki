@@ -59,6 +59,39 @@ It stands to reason, within all this letters, that `U` is used because it's alph
 
 关于 DAG 和拓扑排序，[传送门](https://github.com/tenji/ks/wiki/DAG-vs-Topological-Sort)
 
+### 稀疏图（Sparse Graph）
+
+有很少条边或弧（边的条数 `|E|` 远小于 `|V|²`）的图称为稀疏图（Sparse Graph）。
+
+### 稠密图（Dense Graph）
+
+边的条数 `|E|` 接近 `|V|²`，称为稠密图（Dense Graph）
+
+> 稀疏图和稠密图有绝对的边界吗？
+
+稠密图与稀疏图判断方式没有绝对的标准，可以依据定义来判断，比如边的条数 `|E|` 很接近 `|V|²`，那么毫无疑问是个稠密图。现在主要的说法是以 `m = nlogn` 作为区别稀疏图与稠密图的标准，实际上这个说法也不是很准确，但是考虑到实际场景中的数据，我们构造的图的边大多数时候是很显然远大于 nlogn 或者远小于 nlogn 的，所以用这个方式判断也是合理的。
+
+## 三、图的表示
+
+### 3.1 邻接矩阵（Adjacency Matrix）
+
+...
+
+### 3.2 邻接表（Adjacency List）
+
+对于边数相对顶点较少的图，领接矩阵存在对存储空间的极大浪费的。可以考虑对边或弧使用链式存储的方式来避免空间浪费的问题。也就是说，**对于稀疏图，使用邻接表存储会是一个更好的选择**。
+
+领接表是由两部分组成。顶点用一个一维数组存储。而每个顶点的所有邻接点构成一个线性表，由于领接点的个数不定，所以用单链表存储，无向图称为顶点 vi 的**边表**，有向图则称为顶点 vi 作为弧尾的**出边表**。
+
+**Java 中使用邻接表表示图**
+
+- 顶点：如果顶点是 0 ~ N 的数字，那么可以直接用数字 N 表示顶点即可。否则的话，可以使用 List<String> 来存储顶点；
+- 邻接点：如果顶点是 0 ~ N 的数字，那么可以直接使用 List<List<String>> 来存储邻接点。否则的哈，可以使用 Map<String, List<String>> 来存储邻接点。
+
+### 3.3 十字链表（Orthogonal Linked List）
+
+...
+
 ## ∞、参考链接
 
 - [Glossary of graph theory](https://en.wikipedia.org/wiki/Glossary_of_graph_theory) 维基百科
