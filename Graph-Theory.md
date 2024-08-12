@@ -88,6 +88,10 @@ It stands to reason, within all this letters, that `U` is used because it's alph
 - 顶点：如果顶点是 0 ~ N 的数字，那么可以直接用数字 `N` 表示顶点即可。否则的话，可以使用 `List<String>` 来存储顶点；
 - 邻接点：如果顶点是 0 ~ N 的数字，那么可以直接使用 `List<List<String>>` 来存储邻接点。否则的哈，可以使用 `Map<String, List<String>>` 来存储邻接点。
 
+```Java
+
+```
+
 ### 3.3 十字链表（Orthogonal Linked List）
 
 ...
