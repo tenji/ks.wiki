@@ -86,10 +86,34 @@ It stands to reason, within all this letters, that `U` is used because it's alph
 **Java 中使用邻接表表示图**
 
 - 顶点：如果顶点是 0 ~ N 的数字，那么可以直接用数字 `N` 表示顶点即可。否则的话，可以使用 `List<String>` 来存储顶点；
-- 邻接点：如果顶点是 0 ~ N 的数字，那么可以直接使用 `List<List<String>>` 来存储邻接点。否则的哈，可以使用 `Map<String, List<String>>` 来存储邻接点。
+- 邻接点：如果顶点是 0 ~ N 的数字，那么可以直接使用 `List<List<Integer>>` 来存储邻接点。否则的哈，可以使用 `Map<String, List<String>>` 来存储邻接点。
 
 ```Java
+// Driver code
+public static void main(String[] args)
+{
+    // Number of nodes
+    int V = 4;
 
+    // Edges
+    List<List<Integer> > edges = new ArrayList<>();
+    edges.add(Arrays.asList(0, 1));
+    edges.add(Arrays.asList(1, 2));
+    edges.add(Arrays.asList(3, 1));
+    edges.add(Arrays.asList(3, 2));
+
+    // Graph represented as an adjacency list
+    List<List<Integer> > adjacencyList = new ArrayList<>(V);
+    for (int i = 0; i < V; i++) {
+        adjacencyList.add(new ArrayList<>());
+    }
+
+    for (List<Integer> i : edges) {
+        adjacencyList.get(i.get(0)).add(i.get(1));
+    }
+
+    topologicalSort(adjacencyList, V);
+}
 ```
 
 ### 3.3 十字链表（Orthogonal Linked List）
