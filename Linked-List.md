@@ -2,14 +2,14 @@
 
 链表是一种物理存储单元上非连续、非顺序的存储结构，链表中的元素使用指针链接。
 
-链表由 N 个节点组成的，每一个节点就是一个对象，每一个节点分为两部分：
+链表由 `N` 个节点组成的，每一个节点就是一个对象，每一个节点分为两部分：
 
-- 数据域（用于存储数据）
-- 指针域（用于连接各个链表）
+- `数据域`（用于存储数据）
+- `指针域`（用于连接各个链表）
 
 > 注意：头结点不存储数据，其数据域一般无意义（当然有些情况下也可存放链表的长度、用做监视哨等等）。
 
-为何引入头结点？
+> 为何引入头结点？
 
 1. 对链表的删除、插入操作时，第一个结点的操作更方便；
 
@@ -19,7 +19,7 @@
 
     有了头结点之后头指针指向头结点，不论链表是否为空，头指针总是非空，而且头结点的设置使得对链表的第一个位置上的操作与在表中其它位置上的操作一致，即统一空表和非空表的处理。
 
-头指针和头结点的区别？
+> 头指针和头结点的区别？
 
 链表中第一个结点的存储位置叫做头指针。头结点是为了操作的统一与方便而设立的，放在第一个元素结点之前。**链表中可以没有头结点，但不能没有头指针**。如果链表有头结点，那么头指针是指向头结点的指针，如果没有头结点，那么头指针就是指向第一个元素结点的指针。
 
@@ -33,11 +33,13 @@
 
 可以分为以下几种类型的链表：
 
-### 一、单链表（Singly Linked List）
+## 一、单链表（Singly Linked List）
 
 ![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Singly-Linked-List1.png)
 
-#### 1.1 节点结构
+### 1.1 代码实现
+
+#### 节点结构
 
 ```Java
 public class Node <E> {
@@ -67,7 +69,7 @@ public class Node <E> {
     }
 ```
 
-#### 1.2 增加节点
+#### 增加
 
 ```Java
 public void add(E e) {
@@ -81,11 +83,11 @@ public void add(E e) {
 }
 ```
 
-#### 1.3 删除节点
+#### 删除
 
 ```Java
 /**
- * 删除指定的节点 e,并返回 e
+ * 删除指定的节点 e，并返回 e
  */
 public E delete(int index) {
 
@@ -108,12 +110,13 @@ public E delete(int index) {
     bNode.setNext(nNode);
     // 清除 node 的下一个节点
     node.setNext(null);
-    size--; // 计数器减 1
-    return node.getE();// 返回删除节点中的数据域
+    size--;
+    // 返回删除节点中的数据域
+    return node.getE();
 }
 ```
 
-#### 1.4 修改节点
+#### 修改
 
 ```Java
 /**
@@ -129,7 +132,7 @@ public E update(E x, int index) {
 }
 ```
 
-#### 1.5 查询节点
+#### 访问（Access）
 
 ```Java
 /**
@@ -139,25 +142,45 @@ private Node<E> select(int index) {
     // 将头节点的下一个节点赋给 node
     Node<E> node = head.getNext();
     for (int i = 0; i < index; i++) {
-        node = node.getNext(); // 获取 node 的下一个节点
+        // 获取 node 的下一个节点
+        node = node.getNext();
     }
     return node;
 }
 
 /**
- * 找到指定节点的数据域，并返回
+ * 获取指定索引位置的节点数据域
  */
 public E getE(int index) {
     if (index < 0 || index > size - 1)
         return null;
-    Node<E> node = select(index); // 查找指定索引位置的节点对象
-    return node.getE(); // 获取节点中的数据域元素并返回
+    // 查找指定索引位置的节点对象
+    Node<E> node = select(index);
+    return node.getE();
 }
 ```
 
-以上部分组成了简单的单链表，有了以上部分就可以完成手写单链表的任务了。
+#### 搜索（Search）
 
-### 二、双链表（Doubly Linked List）
+> 访问和搜索有什么区别？
+
+- Access: get A[i] element value，也就是根据指定索引位置获取节点对象或节点数据；
+- Search: find whether some value exists in array (and get it's index)，也就是根据指定数据判断该数据是否存在于链表中，并返回索引。
+
+### 1.2 复杂度
+
+- 时间复杂度：
+  - 访问（Access）：`O(n)`
+  - 查找（Search）：`O(n)`
+  - 插入（Add）：`O(1)`（指定节点）或 `O(n)`（指定索引）
+  - 删除（Delete）：`O(n)`
+- 空间复杂度：`O(n)`
+
+### 1.3 使用场景
+
+单链表适用于需要按顺序存储和处理数据的场景，如**文件系统**、**堆栈**等。由于单链表的插入和删除操作相对简单，因此在实现**动态数组**时也经常使用单链表。
+
+## 二、双链表（Doubly Linked List）
 
 ![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Doubly-Linked-List.png)
 
@@ -165,7 +188,9 @@ public E getE(int index) {
 - 双链表的插入和删除需要同时维护 next 和 prev 两个指针；
 - 双链表中的元素访问需要通过顺序访问，支持双向遍历，这就是双向链表操作的灵活性根本。
 
-#### 2.1 节点结构
+### 2.1 代码实现
+
+#### 节点结构
 
 ```Java
 public class Node <E> {
@@ -177,23 +202,59 @@ public class Node <E> {
 }
 ```
 
-#### 添加元素
+#### 添加
 
-#### 删除元素
+#### 删除
 
-#### 查询元素
+#### 修改
 
-### 三、循环链表（Circular Linked List）
+#### 访问（Access）
+
+#### 搜索（Search）
+
+### 2.2 复杂度
+
+- 时间复杂度：
+  - 访问（Access）：`O(n)`
+  - 查找（Search）：`O(n)`
+  - 插入（Add）：`O(1)`（指定节点）或 `O(n)`（指定索引）
+  - 删除（Delete）：`O(1)`（指定节点）或 `O(n)`（指定索引）
+- 空间复杂度：`O(n)`
+
+### 2.3 使用场景
+
+双向链表非常适合程序中的撤消（Undo）和重做（Redo）等功能，因为你可以在操作中前进和后退。
+
+1. Web Browsing
+2. Social Media Apps
+3. Video Streaming Platforms
+4. Board Games
+5. Audio Books
+
+> 双链表效率比单链表高，为什么还要保留单链表呢，甚至单链表的应用比双链表还要广泛？
+
+1. 单链表更简单，单链表的学习成本要双链表低，而且学习了单链表就能更好的理解双链表；
+2. 存储效率，每个双链表的节点要比单链表的节点多一个指针，也就意味着更高的内存开销，如果你对于效率和内存开销，更在意的是内存开销，又或者你的程序就没有指定节点插入或删除的操作，那这时候就可以用单链表。
+
+## 三、循环链表（Circular Linked List）
 
 ![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Circular-Linked-List.png)
 
+### 3.1 代码实现
+
 ...
 
-### 四、双循环链表（Doubly Circular linked list）
+### 3.2 复杂度
+
+### 3.3 使用场景
+
+循环链表适用于需要循环遍历的场景，如**环形缓冲区**、**轮询调度**等。由于循环链表的最后一个节点指向头节点，因此在实现**循环队列**时也经常使用循环链表。
+
+## 四、双循环链表（Doubly Circular linked list）
 
 ![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Doubly-Circular-Linked-List.png)
 
-#### 4.1 节点结构
+### 4.1 节点结构
 
 ```Java
 public class Node <E> {
@@ -237,7 +298,7 @@ public DoublyLinkedList() {
 }
 ```
 
-#### 4.2 增加节点
+### 4.2 增加节点
 
 ```Java
 /**
@@ -271,7 +332,7 @@ public void addToHead(E e) {
 }
 ```
 
-#### 4.3 删除节点
+### 4.3 删除节点
 
 ```Java
 /**
@@ -298,16 +359,17 @@ public void deleteTail() {
 }
 ```
 
-#### 4.4 修改节点
+### 4.4 修改节点
 
-#### 4.5 查询节点
+### 4.5 查询节点
 
-### 五、Leetcode 题目
+## 五、Leetcode 题目
 
 - [2. 两数相加](https://leetcode.cn/problems/add-two-numbers/)
 
-### 参考链接
+## ∞、参考链接
 
 - [Types of Linked List](https://www.geeksforgeeks.org/types-of-linked-list/)
 - [看动画轻松理解「链表」实现「LRU缓存淘汰算法」](https://mp.weixin.qq.com/s?__biz=MzUyNjQxNjYyMg==&mid=2247484322&idx=1&sn=7a12bcef22dda2c97cffe8ad4d55ea9d&chksm=fa0e6c23cd79e53514cc85fb0a2bae55ab5965049eabf633ca537c0ecba1309db80119661b05&scene=21#wechat_redirect)
 - [双向链表添加和删除 java](https://blog.csdn.net/Marlboro8023/article/details/86573676)
+- [What are real life examples of Double Linked List?](https://www.geeksforgeeks.org/what-are-real-life-examples-of-double-linked-list/)
