@@ -361,7 +361,7 @@ public void deleteTail() {
 }
 ```
 
-#### 修改节点
+#### 修改
 
 #### 访问
 
