@@ -43,15 +43,16 @@
 
 ```Java
 public class Node <E> {
-    private Node<E> next; // 指向下一个节点
+    private Node<E> next;
 
-    private E e; // 数据域
+    private E e;
 }
 ```
 
-附加信息：头节点、尾节点、链表长度等
+#### 单向链表类
 
 ```Java
+public class SingleLinkedList { 
     // 声明头节点
     private Node<E> head;
     // 声明尾节点
@@ -67,6 +68,7 @@ public class Node <E> {
     public int size() {
         return size;
     }
+}
 ```
 
 #### 增加
@@ -190,21 +192,218 @@ public E getE(int index) {
 
 ### 2.1 代码实现
 
+> 注：以下是只有头尾指针，没有头尾结点的写法。
+
 #### 节点结构
 
 ```Java
-public class Node <E> {
-    private Node<E> pre; // 指向上一个节点
+public class Node {
+    int data;
+    Node prev;
+    Node next;
 
-    private Node<E> next; // 指向下一个节点
+    public Node(int data)
+    {
+	this.data = data; 
+	this.prev = null; 
+	this.next = null; 
+    }
+}
+```
 
-    private E e; // 数据域
+#### 双向链表类
+
+```Java
+public class DoublyLinkedList { 
+    Node head; 
+    Node tail; 
+
+    public DoublyLinkedList() 
+    { 
+	this.head = null; 
+	this.tail = null; 
+    } 
 }
 ```
 
 #### 添加
 
+- 在链表开头插入（`O(1)`）
+
+```Java
+public void insertAtBeginning(int data) {
+    Node temp = new Node(data);
+    if (head == null) {
+	// 当前链表为空，头尾指针都指向新插入的结点
+	head = temp;
+	tail = temp;
+    } else {
+	temp.next = head;
+	head.prev = temp;
+	head = temp;
+    }
+}
+```
+
+- 在链表指定位置插入（`O(n)`）
+
+```Java
+public void insertAtPosition(int data, int position) { 
+    Node temp = new Node(data); 
+    if (position == 1) { 
+	insertAtBeginning(data);
+    } else {
+	Node current = head; 
+	int currPosition = 1;
+	// 找到待插入位置对应的结点
+	while (current != null && currPosition < position) { 
+	    current = current.next; 
+	    currPosition++; 
+	}
+
+	if (current == null) {
+	    insertAtEnd(data); 
+	} else {
+	    temp.next = current;
+	    temp.prev = current.prev;
+	    current.prev.next = temp;
+	    current.prev = temp;
+	}
+    }
+}
+```
+
+- 在链表末尾插入（`O(1)`）
+
+```
+public void insertAtEnd(int data) {
+    Node temp = new Node(data);
+    if (tail == null) {
+        // 当前链表为空，头尾指针都指向新插入的结点
+	head = temp;
+	tail = temp;
+    } else {
+	tail.next = temp;
+	temp.prev = tail;
+	tail = temp;
+    }
+}
+```
+
 #### 删除
+
+- 删除链表中的第一个节点（`O(1)`）
+
+```Java
+public void deleteAtBeginning() {
+    if (head == null) {
+	return;
+    }
+
+    // 当前链表只有一个结点
+    if (head == tail) {
+	head = null;
+	tail = null;
+	return;
+    }
+
+    // 需要注意第一个节点被删除后，next 要置空
+    Node temp = head;
+    head = head.next;
+    head.prev = null;
+    temp.next = null;
+}
+```
+
+- 删除链表中指定位置的节点（`O(n)`）
+
+```Java
+public void delete(int pos) { 
+    if (head == null) {
+	return;
+    }
+
+    if (pos == 1) {
+	deleteAtBeginning();
+	return;
+    }
+
+    Node current = head;
+    int count = 1;
+
+    // 找到待删除位置对应的结点
+    while (current != null && count != pos) {
+	current = current.next;
+	count++;
+    }
+
+    // 指定位置的结点不存在
+    if (current == null) {
+	System.out.println("Position wrong");
+	return;
+    }
+
+    if (current == tail) {
+	deleteAtEnd();
+	return;
+    }
+
+    current.prev.next = current.next;
+    current.next.prev = current.prev;
+    current.prev = null;
+    current.next = null;
+}
+```
+
+- 删除链表中的最后一个节点（`O(1)`）
+
+```Java
+public void deleteAtEnd() { 
+    if (tail == null) {
+	return;
+    }
+
+    // 当前链表只有一个结点
+    if (head == tail) {
+	head = null;
+	tail = null;
+	return;
+    }
+
+    // 需要注意最后一个节点被删除后，prev 要置空
+    Node temp = tail;
+    tail = tail.prev;
+    tail.next = null;
+    temp.prev = null;
+}
+```
+
+- 删除链表指定节点（`O(1)`）
+
+```Java
+public void delete(Node node) { 
+    if (node == null) {
+	    return;
+    }
+
+    // 这是第一个结点
+    if (node.prev == null) {
+	    deleteAtBeginning();
+	    return;
+    }
+
+    // 这是最后一个结点
+    if (node.next == null) {
+        deleteAtEnd();
+        return;
+    }
+
+    node.prev.next = node.next;
+    node.next.prev = node.prev;
+    node.prev = null;
+    node.next = null;
+}
+```
 
 #### 修改
 
@@ -378,6 +577,6 @@ public void deleteTail() {
 ## ∞、参考链接
 
 - [Types of Linked List](https://www.geeksforgeeks.org/types-of-linked-list/)
-- [看动画轻松理解「链表」实现「LRU缓存淘汰算法」](https://mp.weixin.qq.com/s?__biz=MzUyNjQxNjYyMg==&mid=2247484322&idx=1&sn=7a12bcef22dda2c97cffe8ad4d55ea9d&chksm=fa0e6c23cd79e53514cc85fb0a2bae55ab5965049eabf633ca537c0ecba1309db80119661b05&scene=21#wechat_redirect)
-- [双向链表添加和删除 java](https://blog.csdn.net/Marlboro8023/article/details/86573676)
+- [Introduction to Doubly Linked Lists in Java](https://www.geeksforgeeks.org/introduction-to-doubly-linked-lists-in-java/)
 - [What are real life examples of Double Linked List?](https://www.geeksforgeeks.org/what-are-real-life-examples-of-double-linked-list/)
+- [看动画轻松理解「链表」实现「LRU缓存淘汰算法」](https://mp.weixin.qq.com/s?__biz=MzUyNjQxNjYyMg==&mid=2247484322&idx=1&sn=7a12bcef22dda2c97cffe8ad4d55ea9d&chksm=fa0e6c23cd79e53514cc85fb0a2bae55ab5965049eabf633ca537c0ecba1309db80119661b05&scene=21#wechat_redirect)
