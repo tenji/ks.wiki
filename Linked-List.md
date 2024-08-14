@@ -254,7 +254,9 @@ public class Node <E> {
 
 ![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/linkedlist/Doubly-Circular-Linked-List.png)
 
-### 4.1 节点结构
+### 4.1 代码实现
+
+#### 节点结构
 
 ```Java
 public class Node <E> {
@@ -298,7 +300,7 @@ public DoublyLinkedList() {
 }
 ```
 
-### 4.2 增加节点
+#### 增加
 
 ```Java
 /**
@@ -332,7 +334,7 @@ public void addToHead(E e) {
 }
 ```
 
-### 4.3 删除节点
+#### 删除
 
 ```Java
 /**
@@ -359,9 +361,15 @@ public void deleteTail() {
 }
 ```
 
-### 4.4 修改节点
+#### 修改节点
 
-### 4.5 查询节点
+#### 访问
+
+#### 搜索
+
+### 4.2 复杂度
+
+### 4.3 使用场景
 
 ## 五、Leetcode 题目
 
