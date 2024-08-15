@@ -8,4 +8,8 @@
 
 ## 关键函数解析
 
+### `put`
+
 ## ∞、参考链接
+
+- [HashMap in Java](https://www.geeksforgeeks.org/hash-table-data-structure/)
