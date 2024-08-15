@@ -37,6 +37,8 @@ Java 集合与常用数组的区别如下：
 
 ### HashMap
 
+更多关于 HashMap，[传送门](https://github.com/tenji/ks/wiki/HashMap)
+
 ### LinkedHashMap
 
 ### TreeMap
