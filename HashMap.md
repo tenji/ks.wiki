@@ -340,3 +340,4 @@ final Node<K,V>[] resize() {
 
 - [HashMap in Java](https://www.geeksforgeeks.org/java-util-hashmap-in-java-with-examples/)
 - [HashMap 中 hash 方法的作用](https://blog.csdn.net/weixin_52394141/article/details/131987773)
+- [HashMap 源码详细分析(JDK1.8)](https://segmentfault.com/a/1190000012926722)
