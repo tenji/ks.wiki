@@ -4,7 +4,7 @@
 
 ## 一、Java 中 HashMap 的继承关系
 
-继承关系图待添加...
+![](https://github.com/tenji/ks/blob/master/wiki/java/javase/collection/hashmap/hashmap-class-diagram.png)
 
 ## 二、底层数据结构
 
@@ -119,7 +119,7 @@ static final int hash(Object key) {
 1. 计算 key 的哈希值：`h = key.hashCode()`；
 2. 哈希值（int 类型，长度为 `32` 位）和右移 `16` 位（前 16 位补零）的哈希值做异或运算，得到最终的哈希值并返回。（相当于混合了原哈希值中的高位和低位，增大了随机性）
 
-计算过程图待添加...
+![](https://github.com/tenji/ks/blob/master/wiki/java/javase/collection/hashmap/hash.png)
 
 > 怎么根据哈希值计算数组坐标？
 
@@ -131,7 +131,7 @@ i = (n - 1) & hash
 
 本质上就是取模运算，而且是使用位运算 `&` 替代取模运算 `%`，因为位运算的效率更高。但是需要注意的是，只有在 b 为 2 的 n 次方时，这个公式 `a % b = a & (b-1)` 才成立，也就是说，**只有数组长度是 2 的 n 次方时，使用 & 才会取余成功**，这也是为什么，我们对 hashmap 进行扩容时，必须是 2 倍扩容了。
 
-计算过程图待添加...
+![](https://github.com/tenji/ks/blob/master/wiki/java/javase/collection/hashmap/hash-1.png)
 
 #### `get`
 
