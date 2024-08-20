@@ -252,7 +252,11 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
 
 方法流程：
 
-1. 确认扩容后的容量（capacity）和阈值（threshold）；
+1. 确认扩容后的容量（capacity）和阈值（threshold），分别用 newCap 和 newThr 代替；
+2. 根据计算出的 newCap 创建新的桶数组，桶数组 table 也是在这里进行初始化的；
+3. 将键值对节点重新映射到新的桶数组里。
+    - 如果是红黑树实现，则需要拆分红黑树；
+    - 如果是单链表实现，则节点按原顺序进行分组。（链表拆分成高位和低位两个链表，根据 `e.hash & oldCap` 的值决定重新映射的索引位置）
 
 ```Java
 final Node<K,V>[] resize() {
@@ -293,6 +297,7 @@ final Node<K,V>[] resize() {
             if ((e = oldTab[j]) != null) {
                 oldTab[j] = null;
                 if (e.next == null)
+                    // 如果该数组位置上只有单个元素，那就简单了，简单迁移这个元素就可以了
                     newTab[e.hash & (newCap - 1)] = e;
                 else if (e instanceof TreeNode)
                     ((TreeNode<K,V>)e).split(this, newTab, j, oldCap);
@@ -335,6 +340,14 @@ final Node<K,V>[] resize() {
     return newTab;
 }
 ```
+
+> 为什么链表要拆分成高位和低位两个链表？拆分条件为什么是 `(e.hash & oldCap) == 0`？
+
+HashMap 的扩容都是扩大为原来大小的两倍，假设 HashMap 原来的长度是 `8`，需要扩容。那么 `oldCap = 8, newCap = 16`。也就是 8 --> 16，从二进制上看，1000 --> 10000；`n - 1` 就是 7 --> 15，从二进制上看，111 --> 1111，也就是高位多了一个 1；
+
+而我们计算数组坐标的公式是：`i = (n - 1) & hash`，那么扩容前和扩容后用这个公式计算的结果，**主要是看 key 的哈希值和高位的 1 与运算的结果**，如果运算的结果是零（也就是 `(e.hash & oldCap) == 0`），那么扩容前和扩容后数组坐标是不变的。否则的话，扩容后数组坐标就是变化的，变成：**原索引 + 旧数组长度**。
+
+链表拆分过程图待补充。。。
 
 ## ∞、参考链接
 
