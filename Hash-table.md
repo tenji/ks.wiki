@@ -88,6 +88,8 @@
 4. 迭代器：HashTable 的迭代器是通过 Enumeration 实现的，而 HashMap 的迭代器是通过 Iterator 实现的。Iterator 比 Enumeration 更加灵活，因此 HashMap 的迭代器可以使用更多的方法；
 5. 继承关系：HashTable 继承自 Dictionary 类，而 HashMap 继承自 AbstractMap 类。由于 Dictionary 类已经被废弃，因此 Hashtable 也不再推荐使用。‌
 
+更多关于 HashMap，[传送门](https://github.com/tenji/ks/wiki/HashMap)
+
 ### LinkedHashMap
 
 底层数据结构
