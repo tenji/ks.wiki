@@ -140,6 +140,8 @@ public TreeNode deleteNode(TreeNode root, int key) {
 
 #### 2.3.2 红黑树
 
+更多关于红黑树，[传送门](https://github.com/tenji/ks/wiki/Red%E2%80%93black-Tree)
+
 ### 2.4 完全二叉树
 
 ### 2.5 满二叉树
