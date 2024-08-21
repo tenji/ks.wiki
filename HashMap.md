@@ -347,7 +347,33 @@ HashMap 的扩容都是扩大为原来大小的两倍，假设 HashMap 原来的
 
 而我们计算数组坐标的公式是：`i = (n - 1) & hash`，那么扩容前和扩容后用这个公式计算的结果，**主要是看 key 的哈希值和高位的 1 与运算的结果**，如果运算的结果是零（也就是 `(e.hash & oldCap) == 0`），那么扩容前和扩容后数组坐标是不变的。否则的话，扩容后数组坐标就是变化的，变成：**原索引 + 旧数组长度**。
 
-链表拆分过程图待补充。。。
+下面看一个例子。先来回顾一下 hash 求余的过程：
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/java/javase/collection/hashmap/hashmap-resize.webp)
+
+上图中，桶数组大小 n = 16，hash1 与 hash2 不相等。但因为只有后 4 位参与求余，所以结果相等。当桶数组扩容后，n 由 16 变成了 32，对上面的 hash 值重新进行映射：
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/java/javase/collection/hashmap/hashmap-resize-1.webp)
+
+扩容后，参与模运算的位数由 4 位变为了 5 位。由于两个 hash 第 5 位的值是不一样，所以两个 hash 算出的结果也不一样。上面的计算过程并不难理解，继续往下分析。
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/java/javase/collection/hashmap/hashmap-resize-2.webp)
+
+假设我们上图的桶数组进行扩容，扩容后容量 n = 16，重新映射过程如下：
+
+依次遍历链表，并计算节点 `hash & oldCap` 的值。如下图所示
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/java/javase/collection/hashmap/hashmap-resize-3.webp)
+
+如果值为 0，将 loHead 和 loTail 指向这个节点。如果后面还有节点 hash & oldCap 为 0 的话，则将节点链入 loHead 指向的链表中，并将 loTail 指向该节点。如果值为非 0 的话，则让 hiHead 和 hiTail 指向该节点。完成遍历后，可能会得到两条链表，此时就完成了链表分组：
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/java/javase/collection/hashmap/hashmap-resize-4.webp)
+
+最后再将这两条链接存放到相应的桶中，完成扩容。如下图：
+
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/java/javase/collection/hashmap/hashmap-resize-5.webp)
+
+从上图可以发现，重新映射后，两条链表中的节点顺序并未发生变化，还是保持了扩容前的顺序。
 
 ## ∞、参考链接
 
