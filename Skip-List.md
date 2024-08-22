@@ -232,6 +232,8 @@ public void insert(int value) {
 
 ## 六、LeetCode 题目
 
+- [1206. 设计跳表](https://leetcode.cn/problems/design-skiplist/)
+
 ## ∞、参考链接
 
 - [跳表──没听过但很犀利的数据结构](https://lotabout.me/2018/skip-list/)
