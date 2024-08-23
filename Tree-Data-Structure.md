@@ -10,7 +10,7 @@
     - 红黑树
   - 完全二叉树（Complete Binary Tree）
   - 满二叉树（Full Binary Tree）
-- 多路查找树
+- 多路查找树（Multi-way Search Trees）
   - B 树（B- 树、B_ 树）
   - B+ 树
   - 2-3 树
