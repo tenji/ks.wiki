@@ -4,7 +4,7 @@ AVL 树（以发明人 Adelson-Velsky 和 ​​Landis 命名）是一种**自�
 
 ## 历史
 
-AVL 树以其两位苏联发明者 Georgy Adelson-Velsky 和 ​​Evgenii Landis 的名字命名，他们在 1962 年的论文“信息组织算法”中发表了该树。它是被发明的最古老的自平衡二叉搜索树数据结构。
+AVL 树以其两位苏联发明者 Georgy Adelson-Velsky 和 ​​Evgenii Landis 的名字命名，他们在 1962 年的论文“信息组织算法”（An algorithm for the organization of information）中发表了该树。它是被发明的最古老的自平衡二叉搜索树数据结构。
 
 ## 基本概念
 
@@ -18,6 +18,19 @@ $BF(X) := Height(RightSubtree(X)) - Height(LeftSubtree(X))$
 
 带平衡因子的 AVL 树待补充。。。
 
+## AVL 树的特性
+
+1. 特性1：对于任何一颗子树的 root 根结点而言，它的左子树任何节点的 key 一定比 root 小，而右子树任何节点的 key 一定比 root 大；
+2. 特性2：对于 AVL 树而言，其中任何子树仍然是 AVL 树；
+3. 特性3：每个节点的左右子节点的高度之差的绝对值最多为 1；
+
+> AVL 树和 BST 是什么关系？
+
+1. AVL 本身首先是一棵 BST 二叉搜索树；
+2. AVL 带有平衡条件：每个结点的左右子树的高度之差的绝对值（平衡因子）最多为 1。
+
+也就是说，AVL 树，本质上是带了平衡功能的二叉搜索树。
+
 ## 基本操作
 
 ### 搜索（Searching）
@@ -29,6 +42,14 @@ $BF(X) := Height(RightSubtree(X)) - Height(LeftSubtree(X))$
 ### 删除（Delete）
 
 ## 再平衡（Rebalancing）
+
+### 左左结构失衡（LL型失衡）
+
+### 右右结构失衡（RR型失衡）
+
+### 左右结构失衡（LR型失衡）
+
+### 右左结构失衡（RL型失衡）
 
 > AVL 树再平衡最多需要多少次旋转？
 
