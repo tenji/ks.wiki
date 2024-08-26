@@ -16,7 +16,7 @@ $BF(X) := Height(RightSubtree(X)) - Height(LeftSubtree(X))$
 
 在 AVL 树中，平衡因子的取值范围是 -1, 0, 1，分别表示左子树比右子树高、左右子树高度相等、左子树比右子树矮。为了最大化实现查找、插入和删除操作的效率，AVL 树始终保持平衡因子绝对值不超过 1 的节点作为根节点。
 
-带平衡因子的 AVL 树待补充。。。
+![avl-tree-with-balance-factor](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/binarytree/avltree/avl-tree-with-balance-factor.png)
 
 ## AVL 树的特性
 
