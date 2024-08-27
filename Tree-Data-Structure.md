@@ -11,7 +11,7 @@
   - 完全二叉树（Complete Binary Tree）
   - 满二叉树（Full Binary Tree）
 - 多路查找树（Multi-way Search Trees）
-  - B 树（B- 树、B_ 树）
+  - B 树（B- 树，B_ 树，B-Tree）
   - B+ 树
   - 2-3 树
   - 2-3-4 树
@@ -147,6 +147,12 @@ public TreeNode deleteNode(TreeNode root, int key) {
 ### 2.5 满二叉树
 
 ## 三、多路查找树
+
+### 3.1 B 树
+
+更多关于 B 树，[传送门](https://github.com/tenji/ks/wiki/B%E2%80%90Tree)
+
+### 3.2 B+ 树
 
 ## 四、堆
 
