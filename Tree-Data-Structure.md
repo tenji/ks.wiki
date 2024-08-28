@@ -154,6 +154,8 @@ public TreeNode deleteNode(TreeNode root, int key) {
 
 ### 3.2 B+ 树
 
+更多关于 B+ 树，[传送门](https://github.com/tenji/ks/wiki/B-Plus-Tree)
+
 ## 四、堆
 
 堆是一种非线性结构，可以把堆看作一棵二叉树，也可以看作一个数组，即：**堆就是利用完全二叉树的结构来维护的一维数组**。
