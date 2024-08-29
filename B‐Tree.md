@@ -52,9 +52,9 @@ B 树是由 Rudolf Bayer 和 Edward M. McCreight 在波音研究实验室工作�
 
 ## 时间复杂度
 
-- 搜索（Search）：`O(log n)`
-- 插入（Insert）：`O(log n)`
-- 删除（Delete）：`O(log n)`
+- 搜索：`O(log n)`
+- 插入：`O(log n)`
+- 删除：`O(log n)`
 
 ## Java 实现
 
@@ -68,7 +68,16 @@ Princeton key-value pairs B-Tree Demo：https://algs4.cs.princeton.edu/code/edu/
 
 ## B 树 vs B+ 树
 
-...
+| **Aspect**         | **B-Tree**                                                           | **B+ Tree**                                                         |
+|---------------------|-----------------------------------------------------------------------|---------------------------------------------------------------------|
+| **Structure**       | Separate leaf nodes for data storage and internal nodes for indexing  | Nodes store both keys and data values                               |
+| **Leaf Nodes**      | Leaf nodes form a linked list for efficient range-based queries       | Leaf nodes do not form a linked list                                |
+| **Order**           | Higher order (more keys)                                              | Lower order (fewer keys)                                            |
+| **Key Duplication** | Typically allows key duplication in leaf nodes                        | Usually does not allow key duplication                              |
+| **Disk Access**     | Better disk access due to sequential reads in a linked list structure | More disk I/O due to non-sequential reads in internal nodes         |
+| **Applications**    | Database systems, file systems, where range queries are common        | In-memory data structures, databases, general-purpose use           |
+| **Performance**     | Better performance for range queries and bulk data retrieval          | Balanced performance for search, insert, and delete operations      |
+| **Memory Usage**    | Requires more memory for internal nodes                               | Requires less memory as keys and values are stored in the same node |
 
 更多关于 B+ 树，[传送门](https://github.com/tenji/ks/wiki/B-Plus-Tree)
 
