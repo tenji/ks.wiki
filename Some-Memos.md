@@ -59,3 +59,23 @@ Arrays.stream(ints).sum();
 int[] matrix = {{1, 2, 3}, {4, 5, 6}};
 Arrays.deepToString(matrix);
 ```
+
+### 05. copy int[]
+
+使用 `System` 类：
+
+```Java
+int[] array = {23, 43, 55};
+int[] copiedArray = new int[3];
+
+System.arraycopy(array, 0, copiedArray, 0, 3);
+```
+
+或者使用 `Arrays` 类：
+
+```Java
+int[] array = {23, 43, 55, 12};
+int newLength = array.length;
+
+int[] copiedArray = Arrays.copyOf(array, newLength);
+```
