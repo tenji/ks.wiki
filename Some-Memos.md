@@ -1,6 +1,6 @@
 ## 备忘录
 
-### 01. convert int[] into List<Integer>
+### 01. convert int[] into List<Integer> or List<Integer> to int[]
 
 Java 16 之前：
 
@@ -15,7 +15,7 @@ Java 16 之后：
 List<Integer> list = Arrays.stream(ints).boxed().toList();
 ```
 
-List<Integer> 转 int[]：
+#### List<Integer> 转 int[]：
 
 ```Java
 List<Integer> list = Arrays.asList(1, 2);
