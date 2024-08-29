@@ -14,6 +14,8 @@ B+ 树是 B 树数据结构的一种变体。在 B+ 树中，数据指针仅存�
 
 [B+ Tree Visualization](https://www.cs.usfca.edu/~galles/visualization/BPlusTree.html)
 
+可视化操作图待补充...
+
 ## B+ 树的结构
 
 B+ 树包含两种类型的节点：
