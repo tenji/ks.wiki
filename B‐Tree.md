@@ -36,7 +36,9 @@ B 树是由 Rudolf Bayer 和 Edward M. McCreight 在波音研究实验室工作�
 
 实际业务中 B 树的阶数**一般大于 100**，存储大量数据，B 树高度也会很低，查询效率会更高。
 
-### B 树可视化操作
+> 三层的 B 树，阶数为 1024，最多容纳多少个元素？
+
+#### B 树可视化操作
 
 [B-Tree Visualization](https://www.cs.usfca.edu/~galles/visualization/BTree.html)
 
@@ -49,6 +51,8 @@ B 树是由 Rudolf Bayer 和 Edward M. McCreight 在波音研究实验室工作�
 根节点的子节点数量与内部节点的上限相同，但没有下限。例如，当整棵树中的元素少于 L−1 时，根将是树中唯一没有子节点的节点。
 
 ### 叶子节点（Leaf nodes）
+
+B 树示例图待补充...
 
 ## 时间复杂度
 
@@ -83,7 +87,7 @@ Princeton key-value pairs B-Tree Demo：https://algs4.cs.princeton.edu/code/edu/
 
 ## ∞、参考链接
 
-- [B-tree](https://en.wikipedia.org/wiki/B-tree) 维基百科
+- [B-tree](https://en.wikipedia.org/wiki/B-tree) Wikipedia
 - [B-Tree in Java](https://www.geeksforgeeks.org/b-tree-in-java/)
 - [Introduction of B-Tree](https://www.geeksforgeeks.org/introduction-of-b-tree-2/)
 - [Difference between B tree and B+ tree](https://www.geeksforgeeks.org/difference-between-b-tree-and-b-tree/)
