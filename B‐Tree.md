@@ -42,9 +42,13 @@ B 树是由 Rudolf Bayer 和 Edward M. McCreight 在波音研究实验室工作�
 
 [B-Tree Visualization](https://www.cs.usfca.edu/~galles/visualization/BTree.html)
 
-## 基本概念
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/multiwaytree/btree/b-tree-visualization.gif)
 
-### 内部节点（Internal nodes）
+## 三、B 树的结构
+
+### 内部节点（Internal/Inner nodes）
+
+内部节点是除叶节点和根节点之外的所有节点。它们通常表示为一组有序的元素和子指针。
 
 ### 根节点（The root node）
 
@@ -52,15 +56,107 @@ B 树是由 Rudolf Bayer 和 Edward M. McCreight 在波音研究实验室工作�
 
 ### 叶子节点（Leaf nodes）
 
-B 树示例图待补充...
+根节点的子节点数量与内部节点的上限相同，但没有下限。
 
-## 时间复杂度
+**数据库存储引擎中使用 B 树实现的索引结构简单示意图：**
+
+B 树示例图（结合磁盘块信息）待补充...
+
+## 四、时间复杂度
 
 - 搜索：`O(log n)`
 - 插入：`O(log n)`
 - 删除：`O(log n)`
 
-## Java 实现
+## 五、Java 简单实现
+
+### B-Tree Class
+
+```Java
+// A BTree
+class Btree {
+    public BTreeNode root; // Pointer to root node
+    public int t; // Minimum degree
+ 
+    // Constructor (Initializes tree as empty)
+    Btree(int t)
+    {
+        this.root = null;
+        this.t = t;
+    }
+ 
+    // function to traverse the tree
+    public void traverse()
+    {
+        if (this.root != null)
+            this.root.traverse();
+        System.out.println();
+    }
+ 
+    // function to search a key in this tree
+    public BTreeNode search(int k)
+    {
+        if (this.root == null)
+            return null;
+        else
+            return this.root.search(k);
+    }
+}
+```
+
+### B-Tree Node Structure
+
+```Java
+// A BTree node
+class BTreeNode {
+    int[] keys; // An array of keys
+    int t; // Minimum degree (defines the range for number of keys)
+    BTreeNode[] C; // An array of child pointers
+    int n; // Current number of keys
+    boolean leaf; // Is true when node is leaf. Otherwise false
+ 
+    // Constructor
+    BTreeNode(int t, boolean leaf)
+    {
+        this.t = t;
+        this.leaf = leaf;
+        this.keys = new int[2 * t - 1];
+        this.C = new BTreeNode[2 * t];
+        this.n = 0;
+    }
+
+    ...
+
+}
+```
+
+### 搜索
+
+```
+// A function to search a key in the subtree rooted with this node.
+BTreeNode search(int k)
+{ // returns NULL if k is not present.
+
+    // Find the first key greater than or equal to k
+    int i = 0;
+    while (i < n && k > keys[i])
+        i++;
+
+    // If the found key is equal to k, return this node
+    if (keys[i] == k)
+        return this;
+
+    // If the key is not found here and this is a leaf
+    // node
+    if (leaf == true)
+        return null;
+
+    // Go to the appropriate child
+    return C[i].search(k);
+}
+```
+
+### 遍历
 
 Princeton key-value pairs B-Tree Demo：https://algs4.cs.princeton.edu/code/edu/princeton/cs/algs4/BTree.java.html
 
