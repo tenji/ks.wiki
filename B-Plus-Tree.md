@@ -305,6 +305,8 @@ B+ 树广泛应用于需要高效索引和快速检索的应用中，包括：
 - B+ 树天然**具备排序功能**：：B+ 树所有的叶子节点数据构成了一个有序链表，在查询大小区间的数据时候更方便，数据紧密性很高，缓存的命中率也会比 B 树高；
 - B+ 树**全节点遍历更快**：B+ 树遍历整棵树只需要遍历所有的叶子节点即可，而不需要像 B 树一样需要对每一层进行遍历，这有利于数据库做全表扫描。
 
+### 对比细节
+
 | **Aspect**         | **B-Tree**                                                           | **B+ Tree**                                                         |
 |---------------------|-----------------------------------------------------------------------|---------------------------------------------------------------------|
 | **Structure**       | Separate leaf nodes for data storage and internal nodes for indexing  | Nodes store both keys and data values                               |
@@ -315,6 +317,26 @@ B+ 树广泛应用于需要高效索引和快速检索的应用中，包括：
 | **Applications**    | Database systems, file systems, where range queries are common        | In-memory data structures, databases, general-purpose use           |
 | **Performance**     | Better performance for range queries and bulk data retrieval          | Balanced performance for search, insert, and delete operations      |
 | **Memory Usage**    | Requires more memory for internal nodes                               | Requires less memory as keys and values are stored in the same node |
+
+## 七、为什么 MySQL 选择 B+ 树作为索引？
+
+索引数据一般是存储在磁盘中的，但是计算数据都是要在内存中进行的，如果索引文件很大的话，并不能一次都加载进内存，所以在使用索引进行数据查找的时候是会进行多次磁盘 IO，将索引数据分批的加载到内存中，因此**一个好的索引的数据结构，在得到正确的结果前提下，一定是磁盘 IO 次数最少的**。另外，**根节点是常驻内存的**。
+
+另外，MySQL 是支持范围查找的，所以索引的数据结构不仅要能高效地查询某一个记录，而且也要能高效地执行范围查找。也就是说，MySQL 的索引需要满足下面的条件：
+
+1. 能在尽可能少的磁盘的 I/O 操作中完成查询工作；（B+ 树的层级更少，因此更适合）
+2. 要能高效地查询某一个记录，也要能高效地执行范围查找；（B+ 树的叶子节点数据构成了一个有序链表，范围查找、排序查找效率更高）
+
+数据库存储引擎中使用 B+ 树实现的索引结构（带模拟数据）示意图待补充...
+
+> 为什么不选择 Hash 作为索引？
+
+目前 MySQL 其实是有两种索引数据类型可以选择的，一个是 B-Tree（实际是B+ Tree）、一个是 Hash。但是为什么在实际的使用过程中，基本上大部分都是选择 B+ Tree 呢？主要原因是：
+
+- 但是像 `select * from Table where id > 15` 这种**范围查询，Hash 类型的索引就搞不定了**，对这种范围查询，会直接全表扫描，另外 Hash 类型的索引也搞不定排序；
+- 还有就是虽然 MySQL 底层做了一系列的处理，但还是不能完全的保证，不产生 Hash 碰撞。
+
+> MySQL 数据库单表超过两千万行记录就需要分表？原理是什么？
 
 ## ∞、参考链接
 
