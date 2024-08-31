@@ -43,11 +43,11 @@ B+ 树包含两种类型的节点：
 
 **数据库存储引擎中使用 B+ 树实现的索引结构简单示意图：**
 
-B+ 树示例图（结合磁盘块信息）待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/multiwaytree/bplustree/b-plus-tree-in-dbms)
 
 ## 四、Java 简单实现
 
-### B+ Tree Class
+### 4.1 B+ Tree Class
 
 ```Java
 // B+ Tree class with basic operations: insert and search
@@ -72,7 +72,7 @@ class BPlusTree {
 }
 ```
 
-### B+ Tree Node Structure
+### 4.2 B+ Tree Node Structure
 
 ```Java
 // B+ Tree Node class to represent
@@ -100,16 +100,148 @@ class BPlusTreeNode {
 }
 ```
 
-### 插入
+### 4.3 插入
 
 方法流程：
 
-1. 
+1. 找到需要插入的 Key 所在的叶子节点；
+2. 将 Key 插入所在叶子节点的 Key 数组；
+3. 判断所在叶子节点的 Key 数量是否已经大于 m - 1（m 是 B+ 树的阶数），大于的话需要分割叶子节点，否则流程结束；
+4. 如果该叶子节点是根节点，则生成一个新的根节点，流程结束；如果不是，需要将 Key 插入父节点（也就是内部节点）；
+    - 如果父节点（也就是内部节点）Key 数量不大于 m - 1（m 是 B+ 树的阶数），则流程结束；
+    - 如果父节点 Key 数量大于 m - 1，需要分割父节点，分割父节点和分割叶子结点流程一致。
 
 ```Java
+// Insert a key into the B+ Tree
+public void insert(int key) {
+    BPlusTreeNode leaf = findLeaf(key);
+    insertIntoLeaf(leaf, key);
+
+    // Split the leaf node if it exceeds the order
+    if (leaf.keys.size() > order - 1) {
+        splitLeaf(leaf);
+    }
+}
+
+// Find the appropriate leaf node for insertion
+private BPlusTreeNode findLeaf(int key) {
+    BPlusTreeNode node = root;
+    while (!node.isLeaf) {
+        int i = 0;
+        while (i < node.keys.size() && key >= node.keys.get(i)) {
+            i++;
+        }
+        node = node.children.get(i);
+    }
+    return node;
+}
+
+// Insert into the leaf node
+private void insertIntoLeaf(BPlusTreeNode leaf, int key) {
+    int pos = Collections.binarySearch(leaf.keys, key);
+    if (pos < 0) {
+        pos = -(pos + 1);
+    }
+    leaf.keys.add(pos, key);
+}
+
+// Split a leaf node and update parent nodes
+private void splitLeaf(BPlusTreeNode leaf) {
+    int mid = (order + 1) / 2;
+    BPlusTreeNode newLeaf = new BPlusTreeNode(true);
+
+    // Move half the keys to the new leaf node
+    newLeaf.keys.addAll(leaf.keys.subList(mid, leaf.keys.size()));
+    leaf.keys.subList(mid, leaf.keys.size()).clear();
+
+    newLeaf.next = leaf.next;
+    leaf.next = newLeaf;
+
+    // If the root splits, create a new root
+    if (leaf == root) {
+        BPlusTreeNode newRoot = new BPlusTreeNode(false);
+        newRoot.keys.add(newLeaf.keys.get(0));
+        newRoot.children.add(leaf);
+        newRoot.children.add(newLeaf);
+        root = newRoot;
+    } else {
+        insertIntoParent(leaf, newLeaf, newLeaf.keys.get(0));
+    }
+}
+
+// Insert into the parent node after a leaf split
+private void insertIntoParent(BPlusTreeNode left, BPlusTreeNode right, int key) {
+    BPlusTreeNode parent = findParent(root, left);
+
+    if (parent == null) {
+        throw new RuntimeException("Parent node not found for insertion");
+    }
+
+    int pos = Collections.binarySearch(parent.keys, key);
+    if (pos < 0) {
+        pos = -(pos + 1);
+    }
+
+    parent.keys.add(pos, key);
+    parent.children.add(pos + 1, right);
+
+    // Split the internal node if it exceeds the order
+    if (parent.keys.size() > order - 1) {
+        splitInternal(parent);
+    }
+}
+
+// Split an internal node
+private void splitInternal(BPlusTreeNode internal) {
+    int mid = (order + 1) / 2;
+    BPlusTreeNode newInternal = new BPlusTreeNode(false);
+
+    // Move half the keys to the new internal node
+    newInternal.keys.addAll(internal.keys.subList(mid + 1, internal.keys.size()));
+    internal.keys.subList(mid, internal.keys.size()).clear();
+
+    // Move half the children to the new internal node
+    newInternal.children.addAll(internal.children.subList(mid + 1, internal.children.size()));
+    internal.children.subList(mid + 1, internal.children.size()).clear();
+
+    // If the root splits, create a new root
+    if (internal == root) {
+        BPlusTreeNode newRoot = new BPlusTreeNode(false);
+        newRoot.keys.add(internal.keys.get(mid));
+        newRoot.children.add(internal);
+        newRoot.children.add(newInternal);
+        root = newRoot;
+    } else {
+        insertIntoParent(internal, newInternal, internal.keys.remove(mid));
+    }
+}
+
+// Find the parent node of a given node
+private BPlusTreeNode findParent(BPlusTreeNode current, BPlusTreeNode target) {
+    if (current.isLeaf || current.children.isEmpty()) {
+        return null;
+    }
+
+    for (int i = 0; i < current.children.size(); i++) {
+        BPlusTreeNode child = current.children.get(i);
+
+        if (child == target) {
+            // Parent found
+            return current; 
+        }
+
+        BPlusTreeNode possibleParent = findParent(child, target);
+        if (possibleParent != null) {
+            return possibleParent;
+        }
+    }
+
+    // Parent not found
+    return null; 
+}
 ```
 
-### 搜索
+### 4.4 搜索
 
 方法流程：
 
@@ -138,11 +270,33 @@ private BPlusTreeNode findLeaf(int key) {
 }
 ```
 
-### 遍历
+### 4.5 遍历
+
+```Java
+// Display the Tree (for debugging purposes)
+public void printTree() {
+    printNode(root, 0);
+}
+
+private void printNode(BPlusTreeNode node, int level) {
+    System.out.println("Level " + level + ": " + node.keys);
+    if (!node.isLeaf) {
+        for (BPlusTreeNode child : node.children) {
+            printNode(child, level + 1);
+        }
+    }
+}
+```
 
 完整的 Demo 实现，[传送门](https://github.com/tenji/My-Leetcode-Java/blob/main/src/main/java/tree/multiwaytrees/BPlusTree.java)
 
 ## 五、B+ 树的应用
+
+B+ 树广泛应用于需要高效索引和快速检索的应用中，包括：
+
+- 关系数据库的数据库索引；
+- 高效搜索、插入和删除至关重要的文件系统结构；
+- 需要通过范围查询排序数据的应用程序，例如内存数据库或缓存。
 
 ## 六、B+ 树 vs B 树
 
