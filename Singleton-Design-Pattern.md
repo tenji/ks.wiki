@@ -145,9 +145,30 @@ public class Singleton
 
 想象一下，如果实例化 instance 很消耗资源，我想让他延迟加载，另外一方面，我不希望在 Singleton 类加载时就实例化，因为我不能确保 Singleton 类还可能在其他的地方被主动使用从而被加载，那么这个时候实例化 instance 显然是不合适的。这个时候，这种方式相比第三和第四种方式就显得很合理。
 
-## 二、单例模式的优点
+## 二、什么时候适合使用单例模式？
+
+The main point of singletons isn't resources but domain modelling. If your class represents something, like a log file, that you only have one of, it should be a singleton. If not, it shouldn't.
+
+单例的实际使用场景：
+
+- 记录器（Logger）：管理整个系统的记录操作；
+- 数据库连接（Database Connection）：为数据库交互提供共享连接；
+- 配置管理器（Configuration Manager）：集中应用程序设置和属性；
+- 缓存管理器（Cache Manager）：处理缓存操作以提高性能；
+- 线程池（Thread Pool）：管理并发编程中的线程创建和执行。
 
 ## 三、什么时候不适合使用单例模式？
 
+Short answer: most of the time. Long answer: when it's simpler to pass an object resource as a reference to the objects that need it, rather than letting objects access the resource globally.
+
+Despite its benefits, the Singleton pattern has drawbacks:
+
+- 全局状态（Global State）：引入全局状态，使系统行为跟踪复杂化并可能导致错误；
+- 紧耦合（Tight Coupling）：直接访问 Singleton 可能会导致紧耦合，从而使将来的更改或替换变得困难；
+- 生命周期管理（Lifecycle Management）：管理单例的生命周期，尤其是重新初始化，可能很复杂；
+- 违反单一职责原则（Single Responsibility Principle Violation）：Singleton 类具有双重职责：实例创建和任务执行；
+- 违反开放封闭原则（Open Closed Principle Violation）：单例不开放扩展，因为它总是返回自己的实例。
+
 ## ∞、参考链接
 - [Singleton Design Pattern](https://sourcemaking.com/design_patterns/singleton)
+- [The Singleton Design Pattern](https://belatrix.globant.com/us-en/blog/tech-trends/the-singleton-design-pattern/)
