@@ -38,6 +38,8 @@ B 树是由 Rudolf Bayer 和 Edward M. McCreight 在波音研究实验室工作�
 
 > 三层的 B 树，阶数为 1024，最多容纳多少个元素？
 
+节点总数：1024<sup>1</sup> + 1024<sup>2</sup> + 1024<sup>3</sup> ~= 11 亿个节点，假如每个节点放一个元素就是 11 亿个。所以在 10 亿个数据中找目标值，**常规小于 3 次磁盘 IO 即可找到目标值**，比平衡二叉树的 30 次提升了不少。
+
 #### B 树可视化操作
 
 [B-Tree Visualization](https://www.cs.usfca.edu/~galles/visualization/BTree.html)
@@ -60,7 +62,7 @@ B 树是由 Rudolf Bayer 和 Edward M. McCreight 在波音研究实验室工作�
 
 **数据库存储引擎中使用 B 树实现的索引结构简单示意图：**
 
-B 树示例图（结合磁盘块信息）待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/data%20structure%20and%20algorithm/basic%20data%20structure/multiwaytree/btree/b-tree-in-dbms)
 
 ## 四、时间复杂度
 
@@ -70,7 +72,7 @@ B 树示例图（结合磁盘块信息）待补充...
 
 ## 五、Java 简单实现
 
-### B-Tree Class
+### 5.1 B-Tree Class
 
 ```Java
 // A BTree
@@ -104,7 +106,7 @@ class Btree {
 }
 ```
 
-### B-Tree Node Structure
+### 5.2 B-Tree Node Structure
 
 ```Java
 // A BTree node
@@ -130,7 +132,7 @@ class BTreeNode {
 }
 ```
 
-### 搜索
+### 5.3 搜索
 
 ```
 // A function to search a key in the subtree rooted with this node.
@@ -156,7 +158,7 @@ BTreeNode search(int k)
 }
 ```
 
-### 遍历
+### 5.4 遍历
 
 Princeton key-value pairs B-Tree Demo：https://algs4.cs.princeton.edu/code/edu/princeton/cs/algs4/BTree.java.html
 
