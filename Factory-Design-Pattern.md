@@ -12,75 +12,89 @@ Java 里边共有 23 种设计模式而工厂模式就有三种，它们分别�
 
 简单工厂模式不是一个正式的设计模式，但它是工厂模式的基础。它使用一个单独的工厂类来创建不同的对象，根据传入的参数决定创建哪种类型的对象。
 
-### 结构
+### 1.1 结构
 
 待补充...
 
-### 代码示例
+### 1.2 代码示例
+
+#### Phone 类：手机标准规范类（AbstractProduct）
 
 ```Java
-public interface Vehicle {
-    void printVehicle();
+public interface Phone {
+    void make();
 }
+```
 
-class TwoWheeler implements Vehicle {
+#### MiPhone 类：制造小米手机（Product1）
+
+```Java
+public class MiPhone implements Phone {
+    public MiPhone() {
+        this.make();
+    }
 
     @Override
-    public void printVehicle() {
-        System.out.println("I am two wheeler");
+    public void make() {
+        System.out.println("make xiaomi phone!");
     }
 }
+```
 
-class FourWheeler implements Vehicle {
+#### IPhone 类：制造苹果手机（Product2）
+
+```Java
+public class IPhone implements Phone {
+    public IPhone() {
+        this.make();
+    }
 
     @Override
-    public void printVehicle() {
-        System.out.println("I am four wheeler");
+    public void make() {
+        System.out.println("make iphone!");
     }
 }
+```
 
-// Factory class
-class VehicleFactory {
+#### PhoneFactory 类：手机代工厂（Factory）
 
-    public static Vehicle getVehicle(int type) {
-        private Vehicle vehicle;
-
-        if (type == 1) {
-            vehicle = new TwoWheeler();
-        } else if (type == 2) {
-            vehicle = new FourWheeler();
-        } else {
-            vehicle = null;
+```Java
+public class PhoneFactory {
+    public Phone makePhone(String phoneType) {
+        if(phoneType.equalsIgnoreCase("MiPhone")){
+            return new MiPhone();
+        } else if(phoneType.equalsIgnoreCase("iPhone")) {
+            return new IPhone();
         }
-
-        return vehicle;
+        return null;
     }
 }
+```
 
-// Driver program
-public class GFG {
-    public static void main(String[] args) {
+#### Driver Program
 
-        Vehicle vehicle = VehicleFactory.getVehicle(1);
-        if (vehicle != null) {
-            vehicle.printVehicle();
-        }
+```Java
+public class Demo {
+    public static void main(String[] arg) {
+        PhoneFactory factory = new PhoneFactory();
+        Phone miPhone = factory.makePhone("MiPhone"); // make xiaomi phone!
+        IPhone iPhone = (IPhone)factory.makePhone("iPhone"); // make iphone!
     }
 }
 ```
 
 > 简单工厂模式符合 OCP 吗？
 
-不符合。
+不符合。因为每次添加新产品就需要修改工厂类。
 
 开放封闭原则（OCP，Open Closed Principle）的定义：In object-oriented programming, the open–closed principle (OCP) states "software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification".
 
-### 优点
+### 1.3 优点
 
 - 封装（Encapsulation）：它对客户端代码**隐藏了具体的产品类**，从而减少了代码对特定实现的依赖。这提高了可维护性并减少了耦合；
 - 解耦（Decoupling）：简单工厂模式提供专门的工厂类用于创建对象，它将**对象创建逻辑与使用这些对象的客户端代码分开**。这使得代码更加灵活和可维护，因为创建过程的更改不需要修改客户端代码。
 
-### 缺点
+### 1.4 缺点
 
 不符合“开闭原则”，**每次添加新产品就需要修改工厂类**。在产品类型较多时，有可能造成工厂逻辑过于复杂，不利于系统的扩展维护，并且工厂类集中了所有产品创建逻辑，一旦不能正常工作，整个系统都要受到影响。为了解决简单工厂模式的问题，出现了工厂方法模式。
 
@@ -88,91 +102,89 @@ public class GFG {
 
 工厂方法模式定义了一个创建对象的接口，但由子类决定实例化哪个类。工厂方法**将对象的创建延迟到子类**。工厂方法模式是简单工厂的进一步深化， 在工厂方法模式中，我们不再提供一个统一的工厂类来创建所有的对象，而是针对不同的对象提供不同的工厂。也就是说**每个对象都有一个与之对应的工厂**。
 
-### 结构
+### 2.1 结构
 
 待补充...
 
-### 代码示例
+### 2.2 代码示例
+
+#### AbstractFactory 类：生产不同产品的工厂的抽象类
 
 ```Java
-public interface Vehicle {
-    void printVehicle();
+public interface AbstractFactory {
+    Phone makePhone();
 }
+```
 
-class TwoWheeler implements Vehicle {
+#### XiaoMiFactory 类：生产小米手机的工厂（ConcreteFactory1）
 
+```Java
+public class XiaoMiFactory implements AbstractFactory {
     @Override
-    public void printVehicle() {
-        System.out.println("I am two wheeler");
-    }
-}
-
-class FourWheeler implements Vehicle {
-
-    @Override
-    public void printVehicle() {
-        System.out.println("I am four wheeler");
-    }
-}
-
-// Factory Interface
-interface VehicleFactory {
-    Vehicle createVehicle();
-}
-
-// Concrete Factory for TwoWheeler
-class TwoWheelerFactory implements VehicleFactory {
-
-    @Override
-    public Vehicle createVehicle() {
-        return new TwoWheeler();
-    }
-}
-
-// Concrete Factory for FourWheeler
-class FourWheelerFactory implements VehicleFactory {
-
-    @Override
-    public Vehicle createVehicle() {
-        return new FourWheeler();
-    }
-}
-
-// Driver program
-public class GFG {
-    public static void main(String[] args) {
-        VehicleFactory twoWheelerFactory = new TwoWheelerFactory();
-        Vehicle twoWheeler = twoWheelerFactory.createVehicle();
-        twoWheeler.printVehicle();
-
-        VehicleFactory fourWheelerFactory = new FourWheelerFactory();
-        Vehicle fourWheeler = fourWheelerFactory.createVehicle();
-        fourWheeler.printVehicle();
+    public Phone makePhone() {
+        return new MiPhone();
     }
 }
 ```
 
-### 工厂方法模式 vs 模板方法模式
+#### AppleFactory类：生产苹果手机的工厂（ConcreteFactory2）
+
+```Java
+public class AppleFactory implements AbstractFactory {
+    @Override
+    public Phone makePhone() {
+        return new IPhone();
+    }
+}
+```
+
+#### Driver Program
+
+```Java
+public class Demo {
+    public static void main(String[] arg) {
+        AbstractFactory miFactory = new XiaoMiFactory();
+        AbstractFactory appleFactory = new AppleFactory();
+        miFactory.makePhone(); // make xiaomi phone!
+        appleFactory.makePhone(); // make iphone!
+    }
+}
+```
+
+### 2.3 工厂方法模式 vs 模板方法模式
 
 > 工厂方法模式是模板方法模式（Template Method Pattern）的一种特例吗？
 
+两者的相同点：
+
+- 依赖继承。
+
+两者的不同点：
+
+- 模板方法：**定义算法的步骤**，并将实现它们的任务留给子类。
+- 工厂方法：超类**定义了用于创建对象的接口**。子类决定实例化哪个具体类。
+
+两者都是**将对象的创建延迟到子类**，甚至可以认为定义对象创建接口也是定义算法的一种，这么看的话貌似可以把工厂方法模式看做是模板方法模式的一种特例。
+
+对比结构图待补充...
+
 更多关于模板方法模式，[传送门](https://github.com/tenji/ks/wiki/Template-Method-Design-Pattern)
 
-### 优点
+### 2.4 优点
 
 - 解耦（Decoupling）：它将对象创建逻辑与使用这些对象的客户端代码分开。这使得代码更加灵活和可维护，因为创建过程的更改不需要修改客户端代码；
 - 可扩展性（Extensibility）：无需更改客户端代码即可轻松引入新产品类型。您只需创建一个新的 Concrete Creator 子类并实现工厂方法即可生产新产品；
 - 代码可重用性（Code Reusability）：工厂方法可以在需要创建对象的应用程序的不同部分中重用。这促进了对象创建逻辑的集中和重用；
 - 封装（Encapsulation）：它对客户端代码隐藏了具体的产品类，从而减少了代码对特定实现的依赖。这提高了可维护性并减少了耦合。
 
-### 缺点
+### 2.5 缺点
 
 - 增加复杂性（Increased Complexity）：它引入了额外的类和接口，添加了一个抽象层，可以使代码更难以理解和维护，特别是对于那些不熟悉该模式的人来说；
 - 开销（Overhead）：使用多态性和动态绑定可能会对性能产生轻微影响，尽管这在大多数应用程序中通常可以忽略不计；
 - 对具体子类的依赖（Dependency on Concrete Subclasses）：客户端代码仍然依赖于抽象 Creator 类，需要了解其具体子类才能进行正确的工厂方法调用；
 - 过度使用的可能性（Potential for Overuse）：明智地使用工厂方法模式以避免过度设计应用程序非常重要。简单的对象创建通常可以直接处理，而不需要工厂。
 
-### 实际使用场景
+### 2.6 实际使用场景
 
 - Creational Frameworks:
     - JDBC（Java 数据库连接）广泛使用工厂来创建连接、语句和结果集。像 Spring 和 Guice 这样的依赖注入框架严重依赖工厂来创建和管理 bean。
@@ -187,14 +199,125 @@ public class GFG {
 
 抽象工厂模式提供一个创建一系列相关或互相依赖对象的接口，而无需指定它们具体的类。这个模式最不好理解，而且在实际应用中局限性也蛮大的，因为这个模式并不符合开闭原则。实际开发还需要做好权衡。抽象工厂模式是工厂方法的仅一步深化，在这个模式中的工厂类不单单可以创建一个对象，而是可以创建一组对象。这是和工厂方法最大的不同点。
 
-### 结构
+### 3.1 结构
 
 待补充...
 
-### 代码示例
+### 3.2 代码示例
+
+#### PC 类：定义 PC 产品的接口（AbstractPC）
 
 ```Java
+public interface PC {
+    void make();
+}
 ```
+
+#### MiPC 类：定义小米电脑产品（MIPC）
+
+```Java
+public class MiPC implements PC {
+    public MiPC() {
+        this.make();
+    }
+
+    @Override
+    public void make() {
+        System.out.println("make xiaomi PC!");
+    }
+}
+```
+
+#### MAC 类：定义苹果电脑产品（MAC）
+
+```Java
+public class MAC implements PC {
+    public MAC() {
+        this.make();
+    }
+
+    @Override
+    public void make() {
+        System.out.println("make MAC!");
+    }
+}
+```
+
+#### AbstractFactory 类：增加 PC 产品制造接口
+
+```Java
+public interface AbstractFactory {
+    Phone makePhone();
+    PC makePC();
+}
+```
+
+#### XiaoMiFactory 类：增加小米 PC 的制造（ConcreteFactory1）
+
+```Java
+public class XiaoMiFactory implements AbstractFactory {
+    @Override
+    public Phone makePhone() {
+        return new MiPhone();
+    }
+
+    @Override
+    public PC makePC() {
+        return new MiPC();
+    }
+}
+```
+
+#### AppleFactory 类：增加苹果 PC 的制造（ConcreteFactory2）
+
+```Java
+public class AppleFactory implements AbstractFactory {
+    @Override
+    public Phone makePhone() {
+        return new IPhone();
+    }
+
+    @Override
+    public PC makePC() {
+        return new MAC();
+    }
+}
+```
+
+#### Driver Program
+
+```Java
+public class Demo {
+    public static void main(String[] arg) {
+        AbstractFactory miFactory = new XiaoMiFactory();
+        AbstractFactory appleFactory = new AppleFactory();
+        miFactory.makePhone(); // make xiaomi phone!
+        miFactory.makePC(); // make xiaomi PC!
+        appleFactory.makePhone(); // make iphone!
+        appleFactory.makePC(); // make MAC!
+    }
+}
+```
+
+### 优点
+
+- Isolation of concrete classes:
+    - 抽象工厂模式可帮助你控制应用程序创建的对象的类；
+
+### 缺点
+
+- Complexity:
+    - 抽象工厂可能会给代码库带来额外的复杂性；
+    - 对于更简单的项目来说，拥有多个工厂和抽象产品接口可能有点过分了。
+- Increased Number of Classes:
+    - 当您引入更多的抽象工厂和产品系列时，系统中的类数量会快速增长；
+    - 这可能会使代码更难管理和理解，特别是对于较小的项目。
+- Dependency Inversion Principle Violation:
+    - 在某些情况下，抽象工厂模式可能会导致违反依赖倒置原则，特别是当客户端代码直接依赖于具体工厂实现而不是抽象接口时。
+- Limited Extensibility:
+    - 扩展抽象工厂层次结构或引入新的产品系列可能需要修改代码的多个部分，这可能会导致级联更改并降低系统的可扩展性。
+- Not Ideal for Simple Systems:
+    - 对于较小、不太复杂的系统来说，抽象工厂模式可能有点过分了，在这些系统中，定义抽象工厂和产品的开销超过了该模式的好处。
 
 ## 四、工厂方法模式 vs 抽象工厂模式
 
@@ -211,3 +334,4 @@ public class GFG {
 - [Factory method Design Pattern](https://www.geeksforgeeks.org/factory-method-for-designing-pattern/) geeksforgeeks
 - [Abstract Factory Pattern](https://www.geeksforgeeks.org/abstract-factory-pattern/) geeksforgeeks
 - [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison)
+- [设计模式之工厂模式（factory pattern）](https://www.cnblogs.com/yssjun/p/11102162.html)
