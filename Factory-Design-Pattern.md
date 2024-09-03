@@ -14,7 +14,60 @@ Java 里边共有 23 种设计模式而工厂模式就有三种，它们分别�
 
 ### 结构
 
+待补充...
+
 ### 代码示例
+
+```Java
+public interface Vehicle {
+    void printVehicle();
+}
+
+class TwoWheeler implements Vehicle {
+
+    @Override
+    public void printVehicle() {
+        System.out.println("I am two wheeler");
+    }
+}
+
+class FourWheeler implements Vehicle {
+
+    @Override
+    public void printVehicle() {
+        System.out.println("I am four wheeler");
+    }
+}
+
+// Factory class
+class VehicleFactory {
+
+    public static Vehicle getVehicle(int type) {
+        private Vehicle vehicle;
+
+        if (type == 1) {
+            vehicle = new TwoWheeler();
+        } else if (type == 2) {
+            vehicle = new FourWheeler();
+        } else {
+            vehicle = null;
+        }
+
+        return vehicle;
+    }
+}
+
+// Driver program
+public class GFG {
+    public static void main(String[] args) {
+
+        Vehicle vehicle = VehicleFactory.getVehicle(1);
+        if (vehicle != null) {
+            vehicle.printVehicle();
+        }
+    }
+}
+```
 
 > 简单工厂模式符合 OCP 吗？
 
@@ -37,19 +90,98 @@ Java 里边共有 23 种设计模式而工厂模式就有三种，它们分别�
 
 ### 结构
 
+待补充...
+
 ### 代码示例
+
+```Java
+public interface Vehicle {
+    void printVehicle();
+}
+
+class TwoWheeler implements Vehicle {
+
+    @Override
+    public void printVehicle() {
+        System.out.println("I am two wheeler");
+    }
+}
+
+class FourWheeler implements Vehicle {
+
+    @Override
+    public void printVehicle() {
+        System.out.println("I am four wheeler");
+    }
+}
+
+// Factory Interface
+interface VehicleFactory {
+    Vehicle createVehicle();
+}
+
+// Concrete Factory for TwoWheeler
+class TwoWheelerFactory implements VehicleFactory {
+
+    @Override
+    public Vehicle createVehicle() {
+        return new TwoWheeler();
+    }
+}
+
+// Concrete Factory for FourWheeler
+class FourWheelerFactory implements VehicleFactory {
+
+    @Override
+    public Vehicle createVehicle() {
+        return new FourWheeler();
+    }
+}
+
+// Driver program
+public class GFG {
+    public static void main(String[] args) {
+        VehicleFactory twoWheelerFactory = new TwoWheelerFactory();
+        Vehicle twoWheeler = twoWheelerFactory.createVehicle();
+        twoWheeler.printVehicle();
+
+        VehicleFactory fourWheelerFactory = new FourWheelerFactory();
+        Vehicle fourWheeler = fourWheelerFactory.createVehicle();
+        fourWheeler.printVehicle();
+    }
+}
+```
 
 ### 工厂方法模式 vs 模板方法模式
 
 > 工厂方法模式是模板方法模式（Template Method Pattern）的一种特例吗？
 
-更多关于模板方法模式，[传送门]()
+更多关于模板方法模式，[传送门](https://github.com/tenji/ks/wiki/Template-Method-Design-Pattern)
 
 ### 优点
 
+- 解耦（Decoupling）：它将对象创建逻辑与使用这些对象的客户端代码分开。这使得代码更加灵活和可维护，因为创建过程的更改不需要修改客户端代码；
+- 可扩展性（Extensibility）：无需更改客户端代码即可轻松引入新产品类型。您只需创建一个新的 Concrete Creator 子类并实现工厂方法即可生产新产品；
+- 代码可重用性（Code Reusability）：工厂方法可以在需要创建对象的应用程序的不同部分中重用。这促进了对象创建逻辑的集中和重用；
+- 封装（Encapsulation）：它对客户端代码隐藏了具体的产品类，从而减少了代码对特定实现的依赖。这提高了可维护性并减少了耦合。
+
 ### 缺点
 
+- 增加复杂性（Increased Complexity）：它引入了额外的类和接口，添加了一个抽象层，可以使代码更难以理解和维护，特别是对于那些不熟悉该模式的人来说；
+- 开销（Overhead）：使用多态性和动态绑定可能会对性能产生轻微影响，尽管这在大多数应用程序中通常可以忽略不计；
+- 对具体子类的依赖（Dependency on Concrete Subclasses）：客户端代码仍然依赖于抽象 Creator 类，需要了解其具体子类才能进行正确的工厂方法调用；
+- 过度使用的可能性（Potential for Overuse）：明智地使用工厂方法模式以避免过度设计应用程序非常重要。简单的对象创建通常可以直接处理，而不需要工厂。
+
 ### 实际使用场景
+
+- Creational Frameworks:
+    - JDBC（Java 数据库连接）广泛使用工厂来创建连接、语句和结果集。像 Spring 和 Guice 这样的依赖注入框架严重依赖工厂来创建和管理 bean。
+- Logging Frameworks:
+    - Log4j 和 Logback 等日志记录框架使用工厂来创建具有不同配置的记录器，从而能够控制日志记录级别和输出目的地。比如：`org.apache.log4j.spi.LoggerFactory`
+- Serialization and Deserialization:
+    - 对象序列化框架通常使用工厂从序列化数据创建对象，支持不同的序列化格式和版本控制。
+- Game Development:
+   - 游戏引擎通常使用工厂来创建不同类型的游戏对象、角色和关卡，从而促进代码组织和灵活性。
 
 ## 三、抽象工厂模式（Abstract Factory Pattern）
 
@@ -57,7 +189,12 @@ Java 里边共有 23 种设计模式而工厂模式就有三种，它们分别�
 
 ### 结构
 
+待补充...
+
 ### 代码示例
+
+```Java
+```
 
 ## 四、工厂方法模式 vs 抽象工厂模式
 
