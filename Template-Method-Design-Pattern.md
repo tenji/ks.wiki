@@ -17,3 +17,4 @@
 ## ∞、参考链接
 
 - [Template Method Design Pattern](https://sourcemaking.com/design_patterns/template_method)
+- [Template Method Design Pattern](https://www.geeksforgeeks.org/template-method-design-pattern/)
