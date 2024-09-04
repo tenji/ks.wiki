@@ -16,11 +16,68 @@ SOLID 代表：
 
 ## Single-responsibility Principle
 
-...
+单一职责原则：一个类发生变化的原因永远不应该超过一个。换句话说，每个类应该只有一个责任。
+
+**Bad Example**
+
+```Java
+public class Invoice {
+    public void AddInvoice() { 
+        // your logic
+    }
+
+    public void DeleteInvoice() { 
+        // your logic
+    }
+
+    public void GenerateReport() { 
+        // your logic
+    }
+
+    public void EmailReport() { 
+        // your logic
+    }
+}
+```
+
+
+
+**Good Example**
+
+```Java
+public class Invoice {
+    public void AddInvoice() {
+        // your logic
+    }
+
+    public void DeleteInvoice() {
+        // your logic
+    }
+}
+
+public class Report {
+
+    public void GenerateReport() {
+        // your logic
+    }
+}
+
+public class Email {
+    public void EmailReport() {
+        // your logic
+    }
+}
+```
+
+### Java 样例
 
 ## 二、Open-closed Principle (OCP)
 
 开闭原则 (OCP) ：对象或实体应该对扩展开放，但对修改关闭。
+
+### Java 样例
+
+可以参考简单工厂模式的代码示例，就是违反 OCP 原则的，因为**每次添加新产品都需要修改工厂类**，[传送门](https://github.com/tenji/ks/wiki/Factory-Design-Pattern#12-%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B)
 
 ## 三、Liskov Substitution Principle (LSP)
 
@@ -60,12 +117,29 @@ public class Ostrich extends Bird {}
 
 依赖倒置原则：实体必须依赖于抽象，而不是具体。它指出高级模块不能依赖于低级模块，但它们应该依赖于抽象。
 
-### Java 样例
+### 5.1 Java 样例
 
 **Bad Example**
 
 ```Java
+public class MySQLConnection
+{
+    public String connect()
+    {
+        // handle the database connection
+        return "Database connection";
+    }
+}
 
+public class PasswordReminder
+{
+    private MySQLConnection dbConnection;
+
+    public PasswordReminder(MySQLConnection dbConnection)
+    {
+        this.dbConnection = dbConnection;
+    }
+}
 ```
 
 
@@ -73,20 +147,53 @@ public class Ostrich extends Bird {}
 **Good Example**
 
 ```Java
+interface DBConnectionInterface
+{
+    public String connect();
+}
 
+class MySQLConnection implements DBConnectionInterface
+{
+    public String connect()
+    {
+        // handle the database connection
+        return "Database connection";
+    }
+}
+
+class PasswordReminder
+{
+    private DBConnectionInterface dbConnection;
+
+    public PasswordReminder(DBConnectionInterface dbConnection)
+    {
+        this.dbConnection = dbConnection;
+    }
+}
 ```
 
-### DIP 就是多态吗？
+### 5.2 DIP 就是多态吗？
 
 多态性确实在该原理中发挥了作用，但是多态不等于 DIP，而是**多态是用来实现倒置的**。
 
-### DIP vs IoC vs DI
+### 5.3 DIP vs IoC vs DI
 
-- IoC: Inversion of Control
-- DI: Dependency Injection
+IoC (Inversion of Control) 是一个**设计原则**，它提倡我们反转面向对象设计中的各种控制，以达到各个类之间的解耦。这里“控制”的含义是除了一个类本职之外的其它所有工作，如整个软件流程的控制，依赖对象的创建或绑定等。
+
+DI (Dependency Injection) 依赖注入是一种**编程技术**，其中对象或函数接收它所需的其他对象或函数，而不是在内部创建它们。
+
+> DI is about wiring, IoC is about direction, and DIP is about shape.
+
+- DIP 是一种设计原则，它认为上层代码不应该依赖下层的实现，而应该提供接口让下层实现
+- IoC 是一种设计原则，它认为代码本职之外的工作（比如依赖对象的创建或绑定）都应该由某个第三方（框架）完成
+- DI 是一种编程技术，将依赖通过“注入”的方式提供给需要的类，是 DIP 和 IoC 的具体实现
 
 简单汇总图待补充...
 
 ## ∞、参考链接
 
 - [SOLID](https://en.wikipedia.org/wiki/SOLID) Wikipedia
+- [Inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) Wikipedia
+- [Dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) Wikipedia
+- [DIP vs IoC vs DI](https://lotabout.me/2018/Dependency-Inversion-Principle/)
+- [Single Responsibility in SOLID Design Principle](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)
