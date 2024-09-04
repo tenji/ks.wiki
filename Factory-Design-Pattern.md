@@ -14,7 +14,7 @@ Java 里边共有 23 种设计模式而工厂模式就有三种，它们分别�
 
 ### 1.1 结构
 
-待补充...
+![Simple Factory Pattern](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/creational%20patterns/factory%20pattern/simple-factory.png)
 
 ### 1.2 代码示例
 
@@ -104,7 +104,7 @@ public class Demo {
 
 ### 2.1 结构
 
-待补充...
+![Factory Method Pattern](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/creational%20patterns/factory%20pattern/factory-method.png)
 
 ### 2.2 代码示例
 
@@ -201,7 +201,11 @@ public class Demo {
 
 ### 3.1 结构
 
-待补充...
+![Abstract Factory Pattern](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/creational%20patterns/factory%20pattern/abstract-factory.png)
+
+一个实际的例子：小米和苹果产品生产
+
+![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/creational%20patterns/factory%20pattern/abstract-factory-2.png)
 
 ### 3.2 代码示例
 
