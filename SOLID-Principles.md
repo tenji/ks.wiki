@@ -40,7 +40,7 @@ public class Invoice {
 }
 ```
 
-
+如果你看一下 Invoice 类，它现在正在处理多重职责，这不满足单一职责原则。因此，为了满足 Invoice 类的单一责任原则，我们将方法分为不同的类，其中一个类只负责一种责任。我们将把 AddInvoice() 和 DeleteInvoice() 方法合并到单个 Invoice 类中，因为它们执行类似的功能。而我们将分别为方法 GenerateReport() 和 EmailReport() 创建单独的类 Report 和 Email，因为它们是完全独立的并且具有不同的功能。
 
 **Good Example**
 
@@ -142,7 +142,7 @@ public class PasswordReminder
 }
 ```
 
-
+首先，MySQLConnection 是低级模块，而 PasswordReminder 是高级模块，上面的代码片段违反了 DIP 原则，因为 PasswordReminder 类被迫依赖于 MySQLConnection 类。稍后，如果您要更改数据库引擎，则还必须编辑 PasswordReminder 类，这将违反开闭原则。
 
 **Good Example**
 
@@ -184,11 +184,11 @@ DI (Dependency Injection) 依赖注入是一种**编程技术**，其中对象�
 
 > DI is about wiring, IoC is about direction, and DIP is about shape.
 
-- DIP 是一种设计原则，它认为上层代码不应该依赖下层的实现，而应该提供接口让下层实现
-- IoC 是一种设计原则，它认为代码本职之外的工作（比如依赖对象的创建或绑定）都应该由某个第三方（框架）完成
-- DI 是一种编程技术，将依赖通过“注入”的方式提供给需要的类，是 DIP 和 IoC 的具体实现
+- DIP 是一种**设计原则**，它认为上层代码不应该依赖下层的实现，而应该提供接口让下层实现
+- IoC 是一种**设计原则**，它认为代码本职之外的工作（比如依赖对象的创建或绑定）都应该由某个第三方（框架）完成
+- DI 是一种**编程技术**，将依赖通过“注入”的方式提供给需要的类，是 DIP 和 IoC 的具体实现
 
-简单汇总图待补充...
+![DIP vs IoC vs DI](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/solid/principles-and-patterns.png)
 
 ## ∞、参考链接
 
