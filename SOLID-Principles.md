@@ -18,6 +18,8 @@ SOLID 代表：
 
 单一职责原则：一个类发生变化的原因永远不应该超过一个。换句话说，每个类应该只有一个责任。
 
+### 1.1 Java 样例
+
 **Bad Example**
 
 ```Java
@@ -75,7 +77,7 @@ public class Email {
 
 开闭原则 (OCP) ：对象或实体应该对扩展开放，但对修改关闭。
 
-### Java 样例
+### 2.1 Java 样例
 
 可以参考简单工厂模式的代码示例，就是违反 OCP 原则的，因为**每次添加新产品都需要修改工厂类**，[传送门](https://github.com/tenji/ks/wiki/Factory-Design-Pattern#12-%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B)
 
@@ -83,7 +85,7 @@ public class Email {
 
 里氏替换原则：它基于“可替代性”的概念——面向对象编程中的一个原则，指出一个对象（例如类）可以被子对象（例如扩展第一个类的类）替换，而不会破坏程序。
 
-### Java 样例
+### 3.1 Java 样例
 
 **Bad Example**
 
