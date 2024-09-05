@@ -175,7 +175,7 @@ public class Demo {
 
 两者都是**将对象的创建延迟到子类**，甚至可以认为定义对象创建接口也是定义算法的一种，这么看的话貌似可以把工厂方法模式看做是模板方法模式的一种特例。
 
-对比结构图待补充...
+![Factory Method vs Template Method](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/creational%20patterns/factory%20pattern/factory-vs-template.png)
 
 更多关于模板方法模式，[传送门](https://github.com/tenji/ks/wiki/Template-Method-Design-Pattern)
 
