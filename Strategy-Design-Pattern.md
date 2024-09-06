@@ -139,6 +139,8 @@ public class Client {
 
 - 两种模式均基于组合：它们通过将一些工作委托给辅助对象来改变上下文的行为。
 
+时序图的对比待补充...
+
 更多关于状态模式，[传送门](https://github.com/tenji/ks/wiki/State-Design-Pattern)
 
 ## 七、策略模式 vs 模板模式
