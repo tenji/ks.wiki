@@ -6,7 +6,7 @@
 
 Day1：需要一个泡茶的类（包含烧水、酿造、添加调味品等流程），于是新增了一个类
 
-Day2：需要一个泡咖啡的类（包含烧水、酿造、添加调味品等流程），于是有新增了一个类
+Day2：需要一个泡咖啡的类（包含烧水、酿造、添加调味品等流程），于是又新增了一个类
 
 ...
 
@@ -16,11 +16,11 @@ DayN：需要一个泡XX的类（包含烧水、酿造、添加调味品等流�
 
 ## 一、结构
 
-待补充...
+![template-method-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/template%20pattern/template-method-structure.png)
 
 ## 二、代码示例
 
-示例结构图待补充...
+![](https://raw.githubusercontent.com/tenji/ks/master/wiki/design%20pattern/behavioral%20patterns/template%20pattern/template-method-demo-structure.webp)
 
 #### BeverageMaker 类（Abstract Class）
 
