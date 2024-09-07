@@ -118,14 +118,14 @@ public class Main {
 
 我们可以利用回调函数（Callback）代替子类继承。比如使用回调函数来替代模板方法来完成 brew 这个步骤：
 
-类图待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/template%20pattern/template-pattern-callback.png)
 
 ```Java
 public interface Callback {
     void brew();
 }
 
-public class SubCallback implements Callback{
+public class SubCallback implements Callback {
     @Override
     public void brew() {
         System.out.println("SubCallback brew");
