@@ -139,9 +139,14 @@ public class Client {
 
 **相同点：**
 
-- 两种模式均基于组合：它们通过将一些工作委托给辅助对象来改变上下文的行为。
+- 两种模式均基于**组合**：它们通过将一些工作委托给辅助对象来改变上下文的行为。
 
 **不同点：**
+
+- 状态对象存储包含它们的上下文对象的引用。策略对象则不然；
+- 状态对象可以替换自身（即：将上下文对象的状态更改为其他状态），而策略对象则不允许；
+- 策略对象作为参数传递给上下文对象，而状态对象由上下文对象本身创建；
+- 策略对象仅处理单个特定任务，而状态对象为上下文对象所做的所有事情（或几乎所有事情）提供底层实现。
 
 时序图的对比待补充...
 
@@ -156,3 +161,4 @@ public class Client {
 - [Strategy](https://refactoring.guru/design-patterns/strategy)
 - [Strategy pattern](https://en.wikipedia.org/wiki/Strategy_pattern)
 - [Strategy Design Pattern](https://www.geeksforgeeks.org/strategy-pattern-set-1/)
+- [What is the difference between Strategy design pattern and State design pattern?](https://stackoverflow.com/questions/1658192/what-is-the-difference-between-strategy-design-pattern-and-state-design-pattern) stackoverflow
