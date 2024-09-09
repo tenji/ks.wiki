@@ -148,7 +148,13 @@ public class Client {
 - 策略对象作为参数传递给上下文对象，而状态对象由上下文对象本身创建；
 - 策略对象仅处理单个特定任务，而状态对象为上下文对象所做的所有事情（或几乎所有事情）提供底层实现。
 
-时序图的对比待补充...
+**策略模式时序图：**
+
+![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/strategy%20pattern/strategy-seq.svg)
+
+**状态模式时序图：**
+
+![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/strategy%20pattern/state-seq.svg)
 
 更多关于状态模式，[传送门](https://github.com/tenji/ks/wiki/State-Design-Pattern)
 
@@ -161,4 +167,4 @@ public class Client {
 - [Strategy](https://refactoring.guru/design-patterns/strategy)
 - [Strategy pattern](https://en.wikipedia.org/wiki/Strategy_pattern)
 - [Strategy Design Pattern](https://www.geeksforgeeks.org/strategy-pattern-set-1/)
-- [What is the difference between Strategy design pattern and State design pattern?](https://stackoverflow.com/questions/1658192/what-is-the-difference-between-strategy-design-pattern-and-state-design-pattern) stackoverflow
+- [What is the difference between Strategy design pattern and State design pattern](https://stackoverflow.com/questions/1658192/what-is-the-difference-between-strategy-design-pattern-and-state-design-pattern) stackoverflow
