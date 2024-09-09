@@ -6,11 +6,53 @@
 
 ## 结构
 
-待添加...
+![state-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/state%20pattern/state-structure.png)
 
 ## 代码样例
 
-代码示例待添加...
+![state-demo-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/state%20pattern/state-demo-structure.webp)
+
+### VendingMachineContext 类（Context）
+
+### VendingMachineState 类（State Interface）
+
+### ReadyState 类（ConcreteState1）
+
+### ProductSelectedState 类（ConcreteState2）
+
+### PaymentPendingState 类（ConcreteState3）
+
+### OutOfStockState 类（ConcreteState4）
+
+### Driver Program
+
+```Java
+public class Main {
+    public static void main(String[] args) {
+        // Create context
+        VendingMachineContext vendingMachine = new VendingMachineContext();
+        // Set initial state
+        vendingMachine.setState(new ReadyState());
+        // Request state change
+        vendingMachine.request();
+
+        // Change state
+        vendingMachine.setState(new ProductSelectedState());
+        // Request state change
+        vendingMachine.request();
+
+        // Change state
+        vendingMachine.setState(new PaymentPendingState());
+        // Request state change
+        vendingMachine.request();
+
+        // Change state
+        vendingMachine.setState(new OutOfStockState());
+        // Request state change
+        vendingMachine.request();
+    }
+}
+```
 
 ## 优点
 
