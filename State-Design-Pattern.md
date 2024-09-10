@@ -18,7 +18,7 @@
 
 ## 二、代码样例
 
-样例类图待补充...
+![state-demo-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/state%20pattern/state-pattern-demo-structure.drawio.png)
 
 Demo 跟 ConcreteState 是依赖关系；Demo 跟 Player 是关联关系。
 
