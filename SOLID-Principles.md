@@ -14,11 +14,11 @@ SOLID 代表：
 
 软件工程师兼讲师 Robert C. Martin 在他 2000 年关于软件 rot 的论文《设计原则和设计模式》中介绍了一系列原则。SOLID 缩写是 Michael Feathers 在 2004 年左右创造的。
 
-## Single-responsibility Principle
+## 二、Single-responsibility Principle
 
 单一职责原则：一个类发生变化的原因永远不应该超过一个。换句话说，每个类应该只有一个责任。
 
-### 1.1 Java 样例
+### 2.1 Java 样例
 
 **Bad Example**
 
@@ -71,21 +71,19 @@ public class Email {
 }
 ```
 
-### Java 样例
-
-## 二、Open-closed Principle (OCP)
+## 三、Open-closed Principle (OCP)
 
 开闭原则 (OCP) ：对象或实体应该对扩展开放，但对修改关闭。
 
-### 2.1 Java 样例
+### 3.1 Java 样例
 
 可以参考简单工厂模式的代码示例，就是违反 OCP 原则的，因为**每次添加新产品都需要修改工厂类**，[传送门](https://github.com/tenji/ks/wiki/Factory-Design-Pattern#12-%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B)
 
-## 三、Liskov Substitution Principle (LSP)
+## 四、Liskov Substitution Principle (LSP)
 
 里氏替换原则：它基于“可替代性”的概念——面向对象编程中的一个原则，指出一个对象（例如类）可以被子对象（例如扩展第一个类的类）替换，而不会破坏程序。
 
-### 3.1 Java 样例
+### 4.1 Java 样例
 
 **Bad Example**
 
@@ -111,15 +109,15 @@ public class Duck extends FlyingBird {}
 public class Ostrich extends Bird {}
 ```
 
-## 四、Interface Segregation Principle (ISP)
+## 五、Interface Segregation Principle (ISP)
 
 ...
 
-## 五、Dependency Inversion Principle (DIP)
+## 六、Dependency Inversion Principle (DIP)
 
 依赖倒置原则：实体必须依赖于抽象，而不是具体。它指出高级模块不能依赖于低级模块，但它们应该依赖于抽象。
 
-### 5.1 Java 样例
+### 6.1 Java 样例
 
 **Bad Example**
 
@@ -174,11 +172,11 @@ class PasswordReminder
 }
 ```
 
-### 5.2 DIP 就是多态吗？
+### 6.2 DIP 就是多态吗？
 
 多态性确实在该原理中发挥了作用，但是多态不等于 DIP，而是**多态是用来实现倒置的**。
 
-### 5.3 DIP vs IoC vs DI
+### 6.3 DIP vs IoC vs DI
 
 IoC (Inversion of Control) 是一个**设计原则**，它提倡我们反转面向对象设计中的各种控制，以达到各个类之间的解耦。这里“控制”的含义是除了一个类本职之外的其它所有工作，如整个软件流程的控制，依赖对象的创建或绑定等。
 
