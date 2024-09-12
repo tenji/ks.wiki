@@ -10,7 +10,7 @@
 - 状态模式（State Pattern）
 - 状态表（State Tables）
 
-三种实现方式的细节，[传送门](https://github.com/tenji/ks/wiki/State-Design-Pattern#%E7%8A%B6%E6%80%81%E6%9C%BA%E7%9A%84%E4%B8%89%E7%A7%8D%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F)
+三种实现方式的细节，[传送门](https://github.com/tenji/ks/wiki/State-Design-Pattern#%E4%B8%83%E7%8A%B6%E6%80%81%E6%9C%BA%E7%9A%84%E4%B8%89%E7%A7%8D%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F)
 
 ## 一、结构
 
