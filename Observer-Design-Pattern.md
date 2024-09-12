@@ -10,7 +10,7 @@
 
 ### 1.2 时序图（动态结构）
 
-待补充...
+![observer-pattern-seq-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/behavioral%20patterns/observer%20pattern/observer-pattern-seq-structure.drawio.png)
 
 ## 二、代码示例
 
