@@ -1,6 +1,6 @@
 # Non-blocking I/O (Java)
 
-java.nio（NIO 代表新输入/输出）是 Java 编程语言 API 的集合，提供**密集型 I/O 操作**的功能。它是由 Sun Microsystems 在 Java 的 J2SE 1.4 版本中引入的，以补充现有的标准 I/O。NIO 是在 Java Community Process 下开发的，称为 JSR 51。NIO 的扩展提供了新的文件系统 API，称为 NIO.2，与 Java SE 7（“Dolphin”）一起发布。NIO 的 API 旨在提供对现代操作系统的低级 I/O 操作的访问。
+java.nio（NIO 代表新输入/输出）是 Java 编程语言 API 的集合，提供**密集型 I/O 操作**的功能。它是由 Sun Microsystems 在 Java 的 J2SE 1.4 版本中引入的，以补充现有的标准 I/O。NIO 的 API 旨在提供对现代操作系统的低级 I/O 操作的访问。
 
 ## 一、核心组件
 
