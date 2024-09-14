@@ -10,7 +10,7 @@ NIO 读写数据都是通过缓冲区进行操作的。读操作的时候将 Cha
 
 **继承关系图：**
 
-待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/javaio/nio/Buffer.png)
 
 ### 1.2 Channels（通道）
 
@@ -18,7 +18,7 @@ Channel 是一个双向的、可读可写的数据传输通道，NIO 通过 Chan
 
 **继承关系图：**
 
-待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/javaio/nio/Channel-Hierarchy.png)
 
 ### 1.3 Selectors（选择器）
 
@@ -56,11 +56,11 @@ Java NIO 的非阻塞模式使线程能够请求从通道读取数据，并且�
 
 如果你**需要同时管理数千个打开的连接**，每个连接只发送一点数据，例如聊天服务器，那么在 NIO 中实现服务器可能是一个优势。同样，如果你需要与其他计算机保持大量开放连接，例如在 P2P 网络中，使用单个线程来管理所有出站连接可能是一个优势。这一单线程、多连接设计如下图所示：
 
-结构图待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/javaio/nio/nio-vs-io-3.png)
 
 如果你的**连接较少且带宽非常高**，一次发送大量数据，那么经典的 IO 服务器实现可能是最合适的。下图展示了经典的 IO 服务器设计：
 
-结构图待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/javaio/nio/nio-vs-io-4.png)
 
 > NIO 性能一定由于 BIO 吗？
 
