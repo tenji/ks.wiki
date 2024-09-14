@@ -18,17 +18,20 @@ Reactor 也称为：
 - Java NIO (New I/O)：提供非阻塞 I/O 操作，允许单个线程管理多个通道（Channels）。
 - ...
 
-## 结构
+## 一、结构
 
-### 类图（静态结构）
+### 1.1 类图（静态结构）
+
+![reactor-pattern-class-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/reactor-pattern-class-structure.drawio.png)
+
+- Demultiplexer 监听到句柄（Handle）存在事件时，根据事件类型选择对应的事件处理器来处理；
+- EventHandler 获取句柄（Handle）信息，并完成事件处理。
+
+### 1.2 时序图（动态结构）
 
 待补充...
 
-### 时序图（动态结构）
-
-待补充...
-
-## 样例代码（Reactor Pattern in Java NIO）
+## 二、样例代码（Reactor Pattern in Java NIO）
 
 待补充...
 
@@ -57,6 +60,8 @@ Reactor 也称为：
 - 确保线程安全和避免竞争条件方面存在潜在困难。
 
 ## Thread-Based vs Event-Driven
+
+## Reactor vs Proactor
 
 ## 反应器模式 vs 观察者模式
 
