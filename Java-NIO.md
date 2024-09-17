@@ -71,3 +71,4 @@ Java NIO 的非阻塞模式使线程能够请求从通道读取数据，并且�
 - [Non-blocking I/O (Java)](https://en.wikipedia.org/wiki/Non-blocking_I/O_(Java)) Wikipedia
 - [Java NIO vs. IO](https://jenkov.com/tutorials/java-nio/nio-vs-io.html)
 - [Introduction to Java NIO with Examples](https://www.geeksforgeeks.org/introduction-to-java-nio-with-examples/)
+- [Channel Hierarchy](https://www.falkhausen.de/Java-8/java.nio/channels/Channel-Hierarchy.html)
