@@ -90,3 +90,4 @@ Reactor 也称为：
 - [Scalable IO in Java](https://gee.cs.oswego.edu/dl/cpjslides/nio.pdf) Doug Lea 大师分享的 PPT
 - [Reactor Pattern in Java: Mastering Non-blocking Event-Driven Architectures](https://java-design-patterns.com/patterns/reactor/)
 - [Java NIO - Reactor](https://github.com/kasun04/nio-reactor/tree/master)
+- [reactor-siemens](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf)
