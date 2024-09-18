@@ -136,13 +136,9 @@ public class WeatherApp {
 
 ## 五、观察者模式 vs 反应器模式（Reactor Pattern）
 
-Reactor 使用观察者模式来处理事件，其中事件处理程序会收到更改通知。
+观察者模式与 Reactor 模式非常相似，个人认为，Reactor 模式算是观察者模式的**扩展**。Reactor 模式下，Handle 可以认为是生产者，Event Handler 可以认为是观察者，观察者模式和 Reactor 模式重要的区别在于，Reactor 模式使用中央请求处理程序（Central Request Handler），也就是 Reactor 来将生产者的消息通知给观察者，而观察者模式则让消费者直接与生产者对话。
 
-- 观察者模式与 Reactor 设计模式非常相似；
-- Reactor 设计模式将事件分解为多路复用（将单个流分解为多个流），并将它们分派给注册的对象处理程序；
-- 观察者模式只处理单个事件源（即具有多个订阅者的单个发布者），而反应器模式处理多个事件源（即具有多个订阅者的多个发布者）；
-- 观察者模式的目的是定义一对多的依赖关系，以便当一个对象（即发布者）改变其状态时，它的所有依赖者（即它的所有订阅者）都会得到通知并相应地更新；
-- Java NIO 使用的是反应器模式（非阻塞或 new IO）
+从 Reactor 样例代码以及结构图可以看出来，如果将 Reactor 作为生产者，Event Handler 作为观察者，那就是一个标准的观察者模式。
 
 更多关于反应器模式，[传送门](https://github.com/tenji/ks/wiki/Reactor-Pattern)
 
