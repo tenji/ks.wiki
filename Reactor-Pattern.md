@@ -33,7 +33,7 @@ Reactor 也称为：
 
 ### 1.2 时序图（动态结构）
 
-待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/reactor-pattern-seq-structure.webp)
 
 ## 二、样例代码（Reactor Pattern in Java NIO）
 
@@ -51,7 +51,7 @@ Reactor 也称为：
 
 ### Handler
 
-## 优点
+## 三、优点
 
 - 性能提升：通过有效处理多个同时连接来提高应用程序性能；
 - 减少资源消耗：通过使用少量线程处理大量 I/O 操作来减少资源消耗；
@@ -66,7 +66,7 @@ Reactor 也称为：
 3. 线程的切换成本是很高的。操作系统发生线程切换的时候，需要保留线程的上下文，然后执行系统调用。如果线程数过高，可能执行线程切换的时间甚至会大于线程执行的时间，这时候带来的表现往往是系统 load 偏高、CPU sy 使用率特别高（超过 20% 以上)，导致系统几乎陷入不可用的状态；
 4. 容易造成锯齿状的系统负载。因为系统负载是用活动线程数或 CPU 核心数，一旦线程数量高但外部网络环境不是很稳定，就很容易造成大量请求的结果同时返回，激活大量阻塞线程从而使系统负载压力过大。
 
-## 缺点
+## 四、缺点
 
 - 管理状态和事件处理的复杂性增加；
 - 调试和维护异步代码可能具有挑战性；
@@ -78,9 +78,9 @@ Reactor 也称为：
 
 ## 反应器模式 vs 观察者模式
 
-Reactor 使用观察者模式来处理事件，其中事件处理程序会收到更改通知。
+观察者模式与 Reactor 模式非常相似，个人认为，Reactor 模式算是观察者模式的**扩展**。Reactor 模式下，Handle 可以认为是生产者，Event Handler 可以认为是观察者，观察者模式和 Reactor 模式重要的区别在于，Reactor 模式使用中央请求处理程序（Central Request Handler），也就是 Reactor 来将生产者的消息通知给观察者，而观察者模式则让消费者直接与生产者对话。
 
-观察者模式与 Reactor 模式非常相似，个人认为，Reactor 模式算是观察者模式的扩展。重要的区别在于，反应堆模式使用中央请求处理程序（Central Request Handler），也就是 Reactor 来处理调度，而观察者模式则让消费者直接与生产者对话。
+从以上样例代码以及结构图可以看出来，如果将 Reactor 作为生产者，Event Handler 作为观察者，那就是一个标准的观察者模式。
 
 更多关于观察者模式，[传送门](https://github.com/tenji/ks/wiki/Observer-Design-Pattern)
 
