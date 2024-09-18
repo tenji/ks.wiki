@@ -24,6 +24,10 @@ Reactor 也称为：
 
 ![reactor-pattern-class-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/reactor-pattern-class-structure.drawio.png)
 
+- Initiation Dispatcher
+
+    `Initiation Dispatcher`（初始分发器）定义用于注册，取消注册，分发 `Event Handler`（事件处理器）的接口。
+
 - Demultiplexer 监听到句柄（Handle）存在事件时，根据事件类型选择对应的事件处理器来处理；
 - EventHandler 获取句柄（Handle）信息，并完成事件处理。
 
@@ -41,6 +45,8 @@ Reactor 也称为：
 
 ### Handle
 
+在 Java NIO 范围中，Reactor 模式中的 `Handle` 是以 `SelectionKey` 的形式实现的。更多关于 `SelectionKey`，[传送门]()
+
 ### Event
 
 ### Handler
@@ -52,6 +58,13 @@ Reactor 也称为：
 - 增强可伸缩性：通过允许应用程序以最少的线程为许多客户端提供服务来增强可伸缩性。
 
 > Reactor 模式为什么可以减少资源消耗？
+
+主要是**节省了线程的消耗**，因为可以用少量线程处理大量的 I/O 操作，线程是很“贵”的资源，主要体现在：
+
+1. 线程的创建和销毁成本很高。在 Linux 这样的操作系统中，线程本质上就是一个进程，创建和销毁都是重量级的系统函数；
+2. 线程本身占用较大内存。像 Java 的线程栈，一般至少分配 512K ~ 1M 的空间，如果系统中的线程数过千，恐怕整个 JVM 的内存都会被吃掉一半；
+3. 线程的切换成本是很高的。操作系统发生线程切换的时候，需要保留线程的上下文，然后执行系统调用。如果线程数过高，可能执行线程切换的时间甚至会大于线程执行的时间，这时候带来的表现往往是系统 load 偏高、CPU sy 使用率特别高（超过 20% 以上)，导致系统几乎陷入不可用的状态；
+4. 容易造成锯齿状的系统负载。因为系统负载是用活动线程数或 CPU 核心数，一旦线程数量高但外部网络环境不是很稳定，就很容易造成大量请求的结果同时返回，激活大量阻塞线程从而使系统负载压力过大。
 
 ## 缺点
 
@@ -67,11 +80,7 @@ Reactor 也称为：
 
 Reactor 使用观察者模式来处理事件，其中事件处理程序会收到更改通知。
 
-- 观察者模式与 Reactor 设计模式非常相似；
-- Reactor 设计模式将事件分解为多路复用（将单个流分解为多个流），并将它们分派给注册的对象处理程序；
-- 观察者模式只处理单个事件源（即具有多个订阅者的单个发布者），而反应器模式处理多个事件源（即具有多个订阅者的多个发布者）；
-- 观察者模式的目的是定义一对多的依赖关系，以便当一个对象（即发布者）改变其状态时，它的所有依赖者（即它的所有订阅者）都会得到通知并相应地更新；
-- Java NIO 使用的是反应器模式（非阻塞或 new IO）
+观察者模式与 Reactor 模式非常相似，个人认为，Reactor 模式算是观察者模式的扩展。重要的区别在于，反应堆模式使用中央请求处理程序（Central Request Handler），也就是 Reactor 来处理调度，而观察者模式则让消费者直接与生产者对话。
 
 更多关于观察者模式，[传送门](https://github.com/tenji/ks/wiki/Observer-Design-Pattern)
 
