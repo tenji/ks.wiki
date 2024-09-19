@@ -244,9 +244,11 @@ Reactor 模式是事件驱动架构的一种**实现技术**。简而言之，�
 
 关于这两种架构的详细对比、解析和演变，可以查看论文：[Scalable IO in Java](https://gee.cs.oswego.edu/dl/cpjslides/nio.pdf)
 
-## Reactor vs Proactor
+## 六、Reactor vs Proactor
 
-## 反应器模式 vs 观察者模式
+关于两者的详细对比，可以查看课件：[Reactor and Proactor](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/magistraleinformatica/tdp/tpd_reactor_proactor.pdf)
+
+## 七、反应器模式 vs 观察者模式
 
 观察者模式与 Reactor 模式非常相似，个人认为，Reactor 模式算是观察者模式的**扩展**。Reactor 模式下，Handle 可以认为是生产者，Event Handler 可以认为是观察者，观察者模式和 Reactor 模式重要的区别在于，Reactor 模式使用中央请求处理程序（Central Request Handler），也就是 Reactor 来将生产者的消息通知给观察者，而观察者模式则让消费者直接与生产者对话。
 
@@ -261,4 +263,4 @@ Reactor 模式是事件驱动架构的一种**实现技术**。简而言之，�
 - [Reactor Pattern in Java: Mastering Non-blocking Event-Driven Architectures](https://java-design-patterns.com/patterns/reactor/)
 - [Java NIO - Reactor](https://github.com/kasun04/nio-reactor/tree/master)
 - [reactor-siemens](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) 论文
-- [](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/magistraleinformatica/tdp/tpd_reactor_proactor.pdf) 课件
+- [Reactor and Proactor](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/magistraleinformatica/tdp/tpd_reactor_proactor.pdf) 课件
