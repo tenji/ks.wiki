@@ -30,7 +30,7 @@ Java NIO 选择器是一个组件，可以检查一个或多个 Java NIO 通道�
 
 ## 二、NIO vs BIO
 
-### Java NIO 和 IO 之间的主要区别
+### 2.1 Java NIO 和 IO 之间的主要区别
 
 **面向流（Stream Oriented）与面向缓冲区（Buffer Oriented）**
 
@@ -50,9 +50,37 @@ Java NIO 的非阻塞模式使线程能够请求从通道读取数据，并且�
 
 不是。当一个连接在处理 I/O 的时候，系统是阻塞的，但 CPU 是被释放出来的。
 
-### 使用方式不同
+### 2.2 使用方式不同
 
-### 适用场景不同
+在 BIO 设计中，你从 InputStream 或 Reader 中逐字节读取数据。想象一下你正在处理基于行的文本数据流。例如：
+
+```
+Name: Anna
+Age: 25
+Email: anna@mailserver.com
+Phone: 1234567890
+```
+
+该文本行流可以这样处理：
+
+```Java
+InputStream input = ... ; // get the InputStream from the client socket
+
+BufferedReader reader = new BufferedReader(new InputStreamReader(input));
+
+String nameLine   = reader.readLine();
+String ageLine    = reader.readLine();
+String emailLine  = reader.readLine();
+String phoneLine  = reader.readLine();
+```
+
+请注意处理状态是如何根据程序执行的程度来确定的。换句话说，一旦第一个 reader.readLine() 方法返回，你就可以确定已经读取了一整行文本。readLine() 会阻塞，直到读取整行，这就是原因。你还知道该行包含名称。类似地，当第二个 readLine() 调用返回时，您知道该行包含年龄等。下图说明了这一过程：
+
+![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/javaio/nio/nio-vs-io-1.png)
+
+
+
+### 2.3 适用场景不同
 
 如果你**需要同时管理数千个打开的连接**，每个连接只发送一点数据，例如聊天服务器，那么在 NIO 中实现服务器可能是一个优势。同样，如果你需要与其他计算机保持大量开放连接，例如在 P2P 网络中，使用单个线程来管理所有出站连接可能是一个优势。这一单线程、多连接设计如下图所示：
 
