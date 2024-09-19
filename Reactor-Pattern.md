@@ -48,13 +48,91 @@ Reactor 也称为：
 
 ![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/reactor-pattern-seq-structure.webp)
 
+Reactor 模式中模块的协作关系如下：
+
+- 应用注册 Concrete Event Handler 到 Initiation Dispatcher, 来向 Initiation Dispatcher 声明 Concrete Event Handler 感兴趣的事件类型, 当在事件处理器关联的 Handle 上有事件发生时, Initiation Dispatcher 通知到 Concrete Event Handler；
+- Initiation Dispatcher 请求每个 Event Handler 将其内部 Handle 传回。此 Handle 向操作系统标识 Event Handler；
+- 注册所有 Event Handlers 后，应用程序调用 handle_events 来启动 Initiation Dispatcher 的事件循环。此时，Initiation Dispatcher 将来自每个注册的 Event Handler 的 Handle 合并，并使用 Synchronous Event Demultiplexer 等待事件发生在这些 Handles 上。例如，TCP 协议层使用 select 同步事件解复用操作来等待客户端日志记录事件到达连接的套接字 Handle；
+- 当对应于事件源的 Handle 变得“就绪”时，Synchronous Event Demultiplexer 通知 Initiation Dispatcher，例如，TCP 套接字“就绪可读取”；
+- Initiation Dispatcher 会触发 Event Handler 钩子方法，以响应就绪 Handles 上的事件。当事件发生时，Initiation Dispatcher 使用由事件源激活的 Handles 作为“键”来定位和分派适当的 Event Handler 的钩子方法；
+- Initiation Dispatcher 回调 Event Handler 的 `handle_event` 钩子方法，以执行应用程序特定的功能以响应事件。发生的事件类型可以作为参数传递给方法，并由该方法在内部使用，以执行额外的特定于服务的解复用和调度。
+
 ## 二、样例代码（Reactor Pattern in Java NIO）
 
-待补充...
+样例类图待补充...
 
 ### Selector (demultiplexer)
 
+Selector 是 Java 的构建块，类似于 Reactor 模式中的多路分配器。选择器是你注册对各种 I/O 事件的兴趣的地方，对象会告诉你这些事件何时发生。
+
 ### Reactor/initiation dispatcher
+
+Reactor 包含 `java.nio.channels.Selector` 和注册 handlers 的映射。根据 Dispatcher/Reactor 的定义，`Reactor` 将在等待 IO 事件发生时调用 `Selector.select()`。
+
+```Java
+/* This is the Initiation Dispatcher or the Reactor */
+public class Reactor {
+    private Map<Integer, EventHandler> registeredHandlers = new ConcurrentHashMap<Integer, EventHandler>();
+    private Selector demultiplexer;
+
+    public Reactor() throws Exception {
+        demultiplexer = Selector.open();
+    }
+
+    public Selector getDemultiplexer() {
+        return demultiplexer;
+    }
+
+    public void registerEventHandler(
+            int eventType, EventHandler eventHandler) {
+        registeredHandlers.put(eventType, eventHandler);
+    }
+
+    public void registerChannel(
+            int eventType, SelectableChannel channel) throws Exception {
+        channel.register(demultiplexer, eventType);
+    }
+
+    public void run() {
+        try {
+            // Loop indefinitely
+            while (true) {
+                demultiplexer.select();
+
+                Set<SelectionKey> readyHandles = demultiplexer.selectedKeys();
+                Iterator<SelectionKey> handleIterator = readyHandles.iterator();
+
+                while (handleIterator.hasNext()) {
+                    SelectionKey handle = handleIterator.next();
+
+                    if (handle.isAcceptable()) {
+                        EventHandler handler =
+                                registeredHandlers.get(SelectionKey.OP_ACCEPT);
+                        handler.handleEvent(handle);
+                    }
+
+                    if (handle.isReadable()) {
+                        EventHandler handler =
+                                registeredHandlers.get(SelectionKey.OP_READ);
+                        handler.handleEvent(handle);
+                        handleIterator.remove();
+                    }
+
+                    if (handle.isWritable()) {
+                        EventHandler handler =
+                                registeredHandlers.get(SelectionKey.OP_WRITE);
+                        handler.handleEvent(handle);
+                        handleIterator.remove();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            ...
+        }
+
+    }
+}
+```
 
 ### Handle
 
@@ -62,7 +140,68 @@ Reactor 也称为：
 
 ### Event
 
+由各种 IO 事件触发的事件，包括：
+
+- SelectionKey.OP_ACCEPT
+- SelectionKey.OP_READ
+- SelectionKey.OP_WRITE
+
 ### Handler
+
+A handler is often implemented as runnable or callable in Java.
+
+```Java
+public interface EventHandler {
+
+    public void handleEvent(SelectionKey handle) throws Exception;
+}
+```
+
+```Java
+public class AcceptEventHandler implements EventHandler {
+    private Selector demultiplexer;
+    public AcceptEventHandler(Selector demultiplexer) {
+        this.demultiplexer = demultiplexer;
+    }
+
+    public void handleEvent(SelectionKey handle) throws Exception {
+        System.out.println("===== Accept Event Handler =====");
+        ServerSocketChannel serverSocketChannel = (ServerSocketChannel) handle.channel();
+        SocketChannel socketChannel = serverSocketChannel.accept();
+        if (socketChannel != null) {
+            socketChannel.configureBlocking(false);
+            socketChannel.register(demultiplexer, SelectionKey.OP_READ);
+        }
+    }
+}
+```
+
+### Client
+
+```Java
+public class Client {
+    public static void main(String[] args) throws Exception{
+        
+        String sentence;
+        String modifiedSentence;
+
+        BufferedReader inFromUser = new BufferedReader( new InputStreamReader(System.in));
+        Socket clientSocket = new Socket("localhost", 7070);
+
+        DataOutputStream outToServer = new DataOutputStream(clientSocket.getOutputStream());
+        
+        // BufferedReader inFromServer = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+        // sentence = inFromUser.readLine();
+        outToServer.writeBytes("Hello NIO Server!" + '\n');
+        BufferedReader inFromServer = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+        sentence = inFromServer.readLine();
+        System.out.println("Response from Server : " + sentence);
+        clientSocket.close();
+    }
+}
+```
+
+完整的样例，请参考：https://github.com/kasun04/nio-reactor/tree/master
 
 ## 三、优点
 
@@ -85,7 +224,25 @@ Reactor 也称为：
 - 调试和维护异步代码可能具有挑战性；
 - 确保线程安全和避免竞争条件方面存在潜在困难。
 
-## Thread-Based vs Event-Driven
+## 五、Thread-Based vs Event-Driven
+
+为了处理网络请求，有两种相互竞争的网络架构：基于线程（thread-based）的架构和事件驱动（event-driven）的架构。
+
+### 5.1 Thread-Based Architecture
+
+实现多线程服务器最直观的方法是遵循每个连接对应一个线程的方法。它适用于**连接较少且带宽非常高**的站点。
+
+### 5.2 Event-Driven Architecture
+
+事件驱动方法可以**将线程与连接分开**，仅将线程用于特定回调或处理程序上的事件。
+
+事件驱动架构由事件创建者（对应的以上的 Handle）和事件消费者（对应的以上的 Event Handler）组成。创建者，即事件的源头，只知道事件已经发生。消费者是需要知道事件已经发生的实体。他们可能参与处理事件，也可能只是受到事件的影响。
+
+> Event-Driven 架构和 Reactor 模式是什么关系？
+
+Reactor 模式是事件驱动架构的一种**实现技术**。简而言之，它使用单线程事件循环阻塞监听句柄（Handle）事件并将它们分派给相应的处理程序（Handler）和回调（Callback）。
+
+关于这两种架构的详细对比、解析和演变，可以查看论文：[Scalable IO in Java](https://gee.cs.oswego.edu/dl/cpjslides/nio.pdf)
 
 ## Reactor vs Proactor
 
@@ -104,3 +261,4 @@ Reactor 也称为：
 - [Reactor Pattern in Java: Mastering Non-blocking Event-Driven Architectures](https://java-design-patterns.com/patterns/reactor/)
 - [Java NIO - Reactor](https://github.com/kasun04/nio-reactor/tree/master)
 - [reactor-siemens](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) 论文
+- [](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/magistraleinformatica/tdp/tpd_reactor_proactor.pdf) 课件
