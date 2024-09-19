@@ -24,12 +24,25 @@ Reactor 也称为：
 
 ![reactor-pattern-class-structure](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/reactor-pattern-class-structure.drawio.png)
 
+- Handle
+
+    `Handle`（句柄）标识 OS 管理的资源。这些资源一般包括网络连接，打开的文件，定时器，同步对象等。日志服务器中的句柄标识 socket endpoints, 同步事件多路复用器（Synchronous Event Demultiplexer）在句柄上阻塞，等待事件的发生。日志服务关注的两种类型的事件是连接事件以及读事件，分别代表到来的客户端连接以及日志数据。日志服务器为每一个客户端维护一个独立的连接。每个连接由 socket 句柄表示。
+
+- Synchronous Event Demultiplexer
+
+    `Synchronous Event Demultiplexer`（同步事件多路复用器）在句柄集合上阻塞等待事件的发生。当其中一个句柄可以无阻塞地发起操作时，同步事件多路复用器从阻塞方法返回。一般的 IO 多路复用器是 select，一个由 UNIX 和 WIN32 提供的事件多路复用的系统调用。select 调用指示哪些句柄可以在不阻塞应用程序进程的情况下对其同步调用操作。
+
 - Initiation Dispatcher
 
-    `Initiation Dispatcher`（初始分发器）定义用于注册，取消注册，分发 `Event Handler`（事件处理器）的接口。
+    `Initiation Dispatcher`（初始分发器）定义用于注册，取消注册，分发 `Event Handler`（事件处理器）的接口。根本上，同步事件多路复用器（Synchronous Event Demultiplexer）负责等待新事件的发生。当多路复用器检测到新事件时，通知初始分发器回调事件处理器。通常事件包括连接接受事件（connection acceptance events），数据输入输出事件（data input and output events），以及超时事件（timeout events）。
 
-- Demultiplexer 监听到句柄（Handle）存在事件时，根据事件类型选择对应的事件处理器来处理；
-- EventHandler 获取句柄（Handle）信息，并完成事件处理。
+- Event Handler 获取句柄（Handle）信息，并完成事件处理。
+
+    `Event Handler`（事件处理程序）指定一个由钩子方法（hook method）组成的接口，该钩子方法抽象地表示服务特定事件的调度操作。钩子方法必须由应用特定的服务实现。
+
+- Concrete Event Handler
+
+    `Concrete Event Handler`（具体事件处理器）实现钩子方法，同样实现应用中处理这些事件的方法。应用将具体事件处理器注册到初始分发器，用以处理特定类型的事件。每当事件到达，初始分发器回调合适的具体事件处理器的钩子方法。
 
 ### 1.2 时序图（动态结构）
 
