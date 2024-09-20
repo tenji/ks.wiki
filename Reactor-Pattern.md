@@ -59,7 +59,7 @@ Reactor 模式中模块的协作关系如下：
 
 ## 二、样例代码（Reactor Pattern in Java NIO）
 
-样例类图待补充...
+![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/reactor-pattern-java-io-demo-class-structure.drawio.png)
 
 ### Selector (demultiplexer)
 
@@ -136,7 +136,7 @@ public class Reactor {
 
 ### Handle
 
-在 Java NIO 范围中，Reactor 模式中的 `Handle` 是以 `SelectionKey` 的形式实现的。更多关于 `SelectionKey`，[传送门]()
+在 Java NIO 范围中，Reactor 模式中的 `Handle` 是以 `SelectionKey` 的形式实现的。更多关于 `SelectionKey`，[传送门](https://github.com/tenji/ks/wiki/Java-NIO-Selector)
 
 ### Event
 
@@ -238,13 +238,40 @@ public class Client {
 
 事件驱动架构由事件创建者（对应的以上的 Handle）和事件消费者（对应的以上的 Event Handler）组成。创建者，即事件的源头，只知道事件已经发生。消费者是需要知道事件已经发生的实体。他们可能参与处理事件，也可能只是受到事件的影响。
 
-> Event-Driven 架构和 Reactor 模式是什么关系？
+#### 单 Reactor 单线程版本
 
-Reactor 模式是事件驱动架构的一种**实现技术**。简而言之，它使用单线程事件循环阻塞监听句柄（Handle）事件并将它们分派给相应的处理程序（Handler）和回调（Callback）。
+结构图待补充...
+
+#### 单 Reactor 多线程版本
+
+结构图待补充...
+
+#### 多 Reactor 多线程版本
+
+结构图待补充...
 
 关于这两种架构的详细对比、解析和演变，可以查看论文：[Scalable IO in Java](https://gee.cs.oswego.edu/dl/cpjslides/nio.pdf)
 
+> Event-Driven 架构和 Reactor 模式是什么关系？
+
+Reactor 模式是事件驱动架构的一种**实现技术**，事件驱动架构有很多种实现技术，比如 `Proactor` 模式也是一种实现技术。简而言之，它使用单线程事件循环阻塞监听句柄（Handle）事件并将它们分派给相应的处理程序（Handler）和回调（Callback）。
+
 ## 六、Reactor vs Proactor
+
+Reactor 和 Proactor 模式最大的区别在于 Reactor 是主动模式，基于同步 I/O 的；而 Proactor 是被动模式，基于异步 I/O 的。也就是说，Reactor 模式是在事件发生时就通知事先注册的事件（读写在应用程序线程中处理完成），而 Proactor 是在事件发生时基于异步 I/O 完成读写操作（由内核完成），待 I/O 操作完成后才回调应用程序的处理器来进行业务处理。
+
+关于同步 I/O 和异步 I/O 的差异，查看：[JAVA-IO](https://github.com/tenji/ks/wiki/JAVA-IO)
+
+由于 Proactor 模式**编程复杂性高**，且**操作系统支持不好**（Windows 下通过 IOCP 实现了真正的异步 I/O，而在 Linux 系统下，Linux 2.6 才引入，目前异步 I/O 还不完善），因此在 Linux 下实现高并发网络编程都是以 Reactor 模型为主。
+
+Proactor 的结构图：
+
+![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/proactor-pattern-class-structure.png)
+
+- 用户线程将 `AsynchronousOperation`（读/写等）、Proactor 以及操作完成时的 `CompletionHandler` 注册到 `AsynchronousOperationProcessor`；
+- `AsynchronousOperationProcessor` 使用 Facade 模式提供了一组异步操作 API（读/写等）供用户使用，当用户线程调用异步 API 后，便继续执行自己的任务；
+- `AsynchronousOperationProcessor` 会开启独立的内核线程执行异步操作，实现真正的异步。当异步 IO 操作完成时，`AsynchronousOperationProcessor` 将用户线程与 `AsynchronousOperation` 一起注册的 Proactor 和 `CompletionHandler` 取出，然后将 `CompletionHandler` 与 IO 操作的结果数据一起转发给 Proactor；
+- Proactor 负责回调每一个异步操作的事件完成处理函数 `handle_event`。
 
 关于两者的详细对比，可以查看课件：[Reactor and Proactor](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/magistraleinformatica/tdp/tpd_reactor_proactor.pdf)
 
