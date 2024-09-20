@@ -63,7 +63,7 @@ Reactor 模式中模块的协作关系如下：
 
 ### Selector (demultiplexer)
 
-Selector 是 Java 的构建块，类似于 Reactor 模式中的多路分配器。选择器是你注册对各种 I/O 事件的兴趣的地方，对象会告诉你这些事件何时发生。
+Selector 是 Java 的构建块，类似于 Reactor 模式中的多路分配器。你可以通过选择器注册感兴趣的各种 I/O 事件，选择器会告诉你这些事件何时发生（Selector 会不断地轮询注册在其上的 Channel）。
 
 ### Reactor/initiation dispatcher
 
@@ -264,7 +264,7 @@ Reactor 和 Proactor 模式最大的区别在于 Reactor 是主动模式，基�
 
 由于 Proactor 模式**编程复杂性高**，且**操作系统支持不好**（Windows 下通过 IOCP 实现了真正的异步 I/O，而在 Linux 系统下，Linux 2.6 才引入，目前异步 I/O 还不完善），因此在 Linux 下实现高并发网络编程都是以 Reactor 模型为主。
 
-Proactor 的结构图：
+**Proactor 的结构图：**
 
 ![](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/proactor-pattern-class-structure.png)
 
