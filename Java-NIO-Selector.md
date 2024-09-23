@@ -28,7 +28,7 @@ channel.configureBlocking(false);
 SelectionKey key = channel.register(selector, SelectionKey.OP_READ);
 ```
 
-## SelectionKey
+## 四、SelectionKey
 
 当你向 Selector 注册 Channel 时，register() 方法会返回 SelectionKey 对象。SelectionKey 一直有效，直到通过调用它的 `cancel` 方法、关闭它的通道或关闭它的选择器来取消它。取消 Key 不会立即将其从其选择器中删除；而是将其添加到选择器的取消键集（cancelled-key set）中，以便在下一次选择操作中删除。可以通过调用 Key 的 `isValid` 方法来测试 Key 的有效性。
 
@@ -40,7 +40,7 @@ SelectionKey key = channel.register(selector, SelectionKey.OP_READ);
 - The Selector
 - An attached object (optional)
 
-### The interest set
+### 4.1 The interest set
 
 兴趣集（Interest Set）是你对“selecting”感兴趣的事件集，如上面“注册通道”部分中所述。你可以通过 SelectionKey 读取和写入该兴趣集，如下所示：
 
@@ -55,7 +55,7 @@ boolean isInterestedInWrite   = SelectionKey.OP_WRITE   == (interests & Selectio
 
 正如你所看到的，你可以将兴趣集（Interest Set）与给定的 SelectionKey 常量进行 AND 操作，以查明某个事件是否在兴趣集中。
 
-### The ready set
+### 4.2 The ready set
 
 就绪集（Ready Set）是通道已准备好的操作集。你将主要在选择后访问准备好的集合。你可以像这样访问 Ready Set：
 
@@ -72,7 +72,7 @@ selectionKey.isReadable();
 selectionKey.isWritable();
 ```
 
-### Channel + Selector
+### 4.3 Channel + Selector
 
 从 SelectionKey 访问通道 + 选择器非常简单。其实现方式如下：
 
@@ -82,7 +82,7 @@ Channel  channel  = selectionKey.channel();
 Selector selector = selectionKey.selector();
 ```
 
-### An attached object (optional)
+### 4.4 An attached object (optional)
 
 以下是 attach 对象的方法：
 
@@ -102,7 +102,7 @@ SelectionKey key = channel.register(selector, SelectionKey.OP_READ, theObject);
 
 Channels 相当于 Reactor 模式中的句柄（Handle）的角色？SelectionKey 句柄（Handle）事件载体的角色吗？
 
-## 通过选择器选择通道
+## 五、通过选择器选择通道
 
 如果你对可读的通道感兴趣，您将从 select() 方法接收可读的通道。以下是 select() 方法：
 
@@ -120,7 +120,7 @@ Channels 相当于 Reactor 模式中的句柄（Handle）的角色？SelectionKe
 
 select() 方法返回的 int 表明有多少个通道已准备好。也就是说，自上次调用 select() 以来有多少个通道已准备就绪。
 
-### selectedKeys()
+### 5.1 selectedKeys()
 
 一旦调用了 select() 方法之一并且其返回值表明一个或多个通道已准备就绪，你就可以通过调用选择器 `selectedKeys()` 方法通过 "selected key set" 访问就绪通道。如下：
 
@@ -128,11 +128,11 @@ select() 方法返回的 int 表明有多少个通道已准备好。也就是说
 Set<SelectionKey> selectedKeys = selector.selectedKeys();
 ```
 
-## wakeUp()
+## 六、wakeUp()
 
 当调用 select() 方法的线程被阻塞（blocked），有方法可以使其退出 select() 方法，即使当前没有通道处于就绪状态。这是通过让另一个线程在第一个线程调用 select() 的 Selector 上调用 Selector.wakeup() 方法来完成的。然后，在 select() 内等待的线程将立即返回。
 
-## 代码示例
+## 七、代码示例
 
 ```Java
 Selector selector = Selector.open();
