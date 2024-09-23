@@ -240,15 +240,27 @@ public class Client {
 
 #### 单 Reactor 单线程版本
 
-结构图待补充...
+![single-reactor-single-thread-arch](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/single-reactor-single-thread-arch.png)
+
+只有一个 Selector 循环接受请求，客户端注册进来由 Reactor 接收注册事件，然后再由 Reactor 分发出去，由对应的 Handler 进行业务逻辑处理。
+
+单线程的问题实际上是很明显的。**只要其中一个 Handler 方法阻塞了，那就会导致所有的 client 的 Handler 都被阻塞**，也会导致注册事件也无法处理，无法接收新的请求。所以这种模式用的比较少，因为不能充分利用到多核的资源。因此，这种模式仅仅只能处理 Handler 比较快速完成的场景。 
 
 #### 单 Reactor 多线程版本
 
-结构图待补充...
+![single-reactor-multi-thread-arch](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/single-reactor-multi-thread-arch.png)
+
+在多线程 Reactor 中，注册接收事件都是由 Reactor 来做，其它的计算，编解码由一个线程池来做。从图中可以看出工作线程是多线程的，监听注册事件的 Reactor 还是单线程。
+
+对比单 Reactor 单线程模型，多线程 Reactor 模式在 Handler 读写处理时，交给工作线程池处理，可以充分利用多核cpu的处理能力，因为 Reactor 分发和 Handler 处理是分开的，不会导致 Reactor 无法执行。从而提升应用的性能。缺点是 Reactor 只在主线程中运行，承担所有事件的监听和响应，**如果短时间的高并发场景下，依然会造成性能瓶颈**。
 
 #### 多 Reactor 多线程版本
 
-结构图待补充...
+![multi-reactor-multi-thread-arch](https://github.com/tenji/ks/blob/master/wiki/design%20pattern/reactor%20pattern/multi-reactor-multi-thread-arch.png)
+
+也称为主从 Reactor 模式，在这种模式下，一般会有两个 Reactor：`mainReactor` 和 `subReactor`。`mainReactor` 负责监听客户端请求，专门处理新连接的建立，再将建立好的连接注册到 `subReactor`。`subReactor` 将分配的连接加入到队列进行监听，当有新的事件发生时，会调用连接相对应的 Handler 进行业务处理。
+
+这样的模型使得每个模块更加专一，**耦合度更低，能支持更高的并发量**。许多框架也使用这种模式。
 
 关于这两种架构的详细对比、解析和演变，可以查看论文：[Scalable IO in Java](https://gee.cs.oswego.edu/dl/cpjslides/nio.pdf)
 
@@ -277,7 +289,9 @@ Reactor 和 Proactor 模式最大的区别在于 Reactor 是主动模式，基�
 
 ## 七、反应器模式 vs 观察者模式
 
-观察者模式与 Reactor 模式非常相似，个人认为，Reactor 模式算是观察者模式的**扩展**。Reactor 模式下，Handle 可以认为是生产者，Event Handler 可以认为是观察者，观察者模式和 Reactor 模式重要的区别在于，Reactor 模式使用中央请求处理程序（Central Request Handler），也就是 Reactor 来将生产者的消息通知给观察者，而观察者模式则让消费者直接与生产者对话。
+观察者模式与 Reactor 模式非常相似，个人认为，Reactor 模式算是观察者模式的**扩展**。
+
+Reactor 模式下，Handle 可以认为是生产者，Event Handler 可以认为是观察者，观察者模式和 Reactor 模式重要的区别在于，Reactor 模式使用中央请求处理程序（Central Request Handler），也就是 Reactor 来将生产者的消息通知给观察者，而观察者模式则让消费者直接与生产者对话。
 
 从以上样例代码以及结构图可以看出来，如果将 Reactor 作为生产者，Event Handler 作为观察者，那就是一个标准的观察者模式。
 
