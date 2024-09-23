@@ -52,7 +52,7 @@ Java NIO 的非阻塞模式使线程能够请求从通道读取数据，并且�
 
 ### 2.2 使用方式不同
 
-在 BIO 设计中，你从 InputStream 或 Reader 中逐字节读取数据。想象一下你正在处理基于行的文本数据流。例如：
+**在 BIO 设计中，你从 InputStream 或 Reader 中逐字节读取数据**。想象一下你正在处理基于行的文本数据流。例如：
 
 ```
 Name: Anna
@@ -78,7 +78,35 @@ String phoneLine  = reader.readLine();
 
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/javaio/nio/nio-vs-io-1.png)
 
+**NIO 实现看起来会有所不同，我们先将从通道读取数据到 Buffer，再从 Buffer 中读取数据**。这是一个简化的示例：
 
+```Java
+ByteBuffer buffer = ByteBuffer.allocate(48);
+
+int bytesRead = inChannel.read(buffer);
+```
+
+请注意第二行，它将字节从通道读取到 ByteBuffer 中。当该方法调用返回时，你不知道所需的所有数据是否都在缓冲区内。你只知道缓冲区包含一些字节。这使得处理变得有些困难。
+
+想象一下，如果在第一次 read(buffer) 调用之后，读入缓冲区的所有内容都是半行。例如，“Name: An”。你能处理这些数据吗？不可以。你需要等待至少一整行数据进入缓冲区，然后才有意义处理任何数据。
+
+那么，你如何知道缓冲区是否包含足够的数据来进行处理呢？好吧，你不知道。找出答案的唯一方法是查看缓冲区中的数据。结果是，你可能必须多次检查缓冲区中的数据才能知道所有数据是否都在其中。这不仅效率低下，而且在程序设计方面可能会变得混乱。例如：
+
+```Java
+ByteBuffer buffer = ByteBuffer.allocate(48);
+
+int bytesRead = inChannel.read(buffer);
+
+while(! bufferFull(bytesRead) ) {
+    bytesRead = inChannel.read(buffer);
+}
+```
+
+如果缓冲区已满，则可以进行处理。如果它未满，你可能能够部分处理其中的任何数据（如果这在你的特定情况下有意义）。在很多情况下，事实并非如此。
+
+下图说明了 is-data-in-buffer-ready 循环：
+
+![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/javaio/nio/nio-vs-io-2.png)
 
 ### 2.3 适用场景不同
 
