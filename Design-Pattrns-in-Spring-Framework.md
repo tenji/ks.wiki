@@ -7,7 +7,6 @@ Spring 框架中广泛应用了各种设计模式，比如：
 - Dependency Injection (DI)
 - Builder Pattern
 - Proxy Pattern (used heavily in `AOP`)
-- Decorator Pattern
 - Chain of Responsibility Pattern
 - Observer Pattern
 - Strategy Pattern
