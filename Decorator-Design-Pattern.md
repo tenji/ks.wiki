@@ -18,6 +18,6 @@
 
 ## ∞、参考链接
 
-- [Decorator pattern](https://en.wikipedia.org/wiki/Decorator_pattern#:~:text=In%20object%2Doriented%20programming%2C%20the,instances%20of%20the%20same%20class.)
+- [Decorator pattern](https://en.wikipedia.org/wiki/Decorator_pattern#:~:text=In%20object%2Doriented%20programming%2C%20the,instances%20of%20the%20same%20class.) Wikipedia
 - [Decorator](https://refactoring.guru/design-patterns/decorator)
 - [Decorator Design Pattern](https://www.geeksforgeeks.org/decorator-pattern/)
