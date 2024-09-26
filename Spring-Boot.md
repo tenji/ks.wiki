@@ -10,6 +10,10 @@ Spring Boot 可用于构建微服务、Web 应用程序和控制台应用程序�
 2. Spring Boot 和 Spring MVC 都是一种框架，同时它们的核心都是 Spring；
 3. Spring Boot 包含了 Spring MVC，同时能**简化配置**。
 
+> 有了 Spring MVC，为啥还需要 Spring Boot？
+
+简单来说，简化配置 + 继承容器（Tomcat, Netty 等） + 加速开发。
+
 ## 二、Spring Boot 为 Spring 框架添加了什么？
 
 ### 2.1 Autoconfiguration
