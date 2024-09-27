@@ -1,93 +1,90 @@
 # JAVA IO
-*   [一、IO模型](#一io模型)
-    *   [1.1 阻塞IO（Blocking IO）](#11-阻塞ioblocking-io)
-    *   [1.2 非阻塞IO（Non-Blocking IO）](#12-非阻塞ionon-blocking-io)
-    *   [1.3 IO多路复用（IO Multiplexing，事件驱动IO）](#13-io多路复用io-multiplexing事件驱动io)
-    *   [1.4 信号驱动IO](#14-信号驱动io)
-    *   [1.5 异步IO（Asynchronous I/O）](#15-异步ioasynchronous-io)
-*   [二、网络编程模型](#二网络编程模型)
-    *   [2.1 BIO](#21-bio)
-    *   [2.2 NIO](#22-nio)
-    *   [2.3 AIO](#23-aio)
-    *   [2.4 模型对比](#24-模型对比)
-*   [三、网络IO的设计模式](#三网络io的设计模式)
-    *   [3.1 Reactor 模式](#31-reactor-模式)
-    *   [3.2 Preactor模式](#32-preactor模式)
-*   [四、epoll 编程模型 - 3个阶段](#四epoll-编程模型---3个阶段)
-*   [五、LT & ET 模式](#五lt--et-模式)
-    *   [connect 事件的注册](#connect-事件的注册)
-    *   [connect 事件的取消](#connect-事件的取消)
-    *   [read 事件的注册](#read-事件的注册)
-    *   [read 事件的取消](#read-事件的取消)
-    *   [write 事件的注册](#write-事件的注册)
-    *   [write 事件的取消](#write-事件的取消)
 
-IO有内存IO、*网络IO*和*磁盘IO*三种，通常我们说的IO指的是后两者（网络IO把磁盘换做网卡即可）。
+IO 有内存 IO、**网络 IO**和**磁盘 IO**三种，通常我们说的 IO 指的是后两者（网络 IO 把磁盘换做网卡即可）。
 
 ## Terminologies
-> - 同步IO（Synchronous I/O）：A synchronous I/O operation causes the requesting process to be blocked until that I/O operation completes.
-> - 异步IO（Asynchronous I/O）：An asynchronous I/O operation does not cause the requesting process to be blocked.
-> - 阻塞IO（Blocking I/O）：
-> - 非阻塞IO（Non-Blocking I/O）：
-## 一、IO模型
-对于一个network IO (这里我们以read举例)，它会涉及到两个系统对象，一个是调用这个IO的Process (or Thread)，另一个就是系统内核(Kernel)。当一个read操作发生时，它会经历**两个阶段**（阶段一由操作系统决定，阶段二由用户程序决定？？？）：
 
-    1. 等待Kernel准备好数据 （Waiting for the data to be ready）
+- 同步IO（Synchronous I/O）：A synchronous I/O operation causes the requesting process to be blocked until that I/O operation completes.
+- 异步IO（Asynchronous I/O）：An asynchronous I/O operation does not cause the requesting process to be blocked.
+- 阻塞IO（Blocking I/O）：
+- 非阻塞IO（Non-Blocking I/O）：
 
-    2. Process将数据从Kernel拷贝到Process中（Copying the data from the kernel to the process）
-#### 1.1 阻塞IO（Blocking IO）
+## 一、IO 模型
+
+对于一个 Network IO（这里我们以 read 举例），它会涉及到两个系统对象，一个是调用这个 IO 的 Process (or Thread)，另一个就是系统内核（Kernel）。当一个 read 操作发生时，它会经历**两个阶段**（阶段一由操作系统决定，阶段二由用户程序决定？？？）：
+
+1. 等待 Kernel 准备好数据 （Waiting for the data to be ready）
+2. Process 将数据从 Kernel 拷贝到 Process 中（Copying the data from the kernel to the process）
+
+### 1.1 阻塞 IO（Blocking IO）
+
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/bio.png)
 
-去餐馆吃饭，点一个自己最爱吃的盖浇饭，然后在原地等着一直到盖浇饭做好，自己端到餐桌就餐。这就是典型的阻塞IO。当厨师给你做饭的时候，你需要一直在那里等着。
+去餐馆吃饭，点一个自己最爱吃的盖浇饭，然后在原地等着一直到盖浇饭做好，自己端到餐桌就餐。这就是典型的阻塞 IO。当厨师给你做饭的时候，你需要一直在那里等着。
 
-Netty包的`Socket`类中定义的`recvFrom`方法：
+Netty 包的 `Socket` 类中定义的 `recvFrom` 方法：
 
-    private static native DatagramSocketAddress recvFrom(
-            int fd, ByteBuffer buf, int pos, int limit) throws IOException;
+```Java
+private static native DatagramSocketAddress recvFrom(
+        int fd, ByteBuffer buf, int pos, int limit) throws IOException;
+```
 
-阻塞IO模式下，阶段一和阶段二都是Blocked的。
-#### 1.2 非阻塞IO（Non-Blocking IO）
+阻塞 IO 模式下，阶段一和阶段二都是 Blocked 的。
+
+### 1.2 非阻塞 IO（Non-Blocking IO）
+
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/nio.png)
 
-接着上面的例子，你每次点完饭就在那里等着，突然有一天你发现自己真傻。于是，你点完之后，就回桌子那里坐着，然后估计差不多了，就问老板饭好了没，如果好了就去端，没好的话就等一会再去问，依次循环直到饭做好。这就是非阻塞IO。
+接着上面的例子，你每次点完饭就在那里等着，突然有一天你发现自己真傻。于是，你点完之后，就回桌子那里坐着，然后估计差不多了，就问老板饭好了没，如果好了就去端，没好的话就等一会再去问，依次循环直到饭做好。这就是非阻塞 IO。
 
-这种方式在编程中对socket设置`O_NONBLOCK`即可。但此方式仅仅针对网络IO有效，对磁盘IO并没有作用。因为**本地文件IO就没有被认为是阻塞的**，我们所说的网络IO的阻塞是因为网路IO有无限阻塞的可能，而本地文件除非是被锁住，否则是不可能无限阻塞的，因此只有锁这种情况下，`O_NONBLOCK`才会有作用。而且，磁盘IO时要么数据在内核缓冲区中直接可以返回，要么需要调用物理设备去读取，这时候进程的其他工作都需要等待。因此，后续的IO复用和信号驱动IO对文件IO也是没有意义的。
+这种方式在编程中对 socket 设置 `O_NONBLOCK` 即可。但此方式仅仅针对网络 IO 有效，对磁盘 IO 并没有作用。因为**本地文件 IO 就没有被认为是阻塞的**，我们所说的网络 IO 的阻塞是因为网路 IO 有无限阻塞的可能，而本地文件除非是被锁住，否则是不可能无限阻塞的，因此只有锁这种情况下，`O_NONBLOCK`才会有作用。而且，磁盘 IO 时要么数据在内核缓冲区中直接可以返回，要么需要调用物理设备去读取，这时候进程的其他工作都需要等待。因此，后续的 IO 复用和信号驱动 IO 对文件 IO 也是没有意义的。
 
-非阻塞IO模式下，阶段一是Non-Blocked，而阶段二是Blocked的。
-#### 1.3 IO多路复用（IO Multiplexing，事件驱动IO）
+非阻塞 IO 模式下，阶段一是 Non-Blocked，而阶段二是 Blocked 的。
+
+### 1.3 IO 多路复用（IO Multiplexing，事件驱动 IO）
+
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/mulio.png)
 
-IO 复用的实现方式目前主要有`select`、`poll`和`epoll`。
+IO 复用的实现方式目前主要有：
 
+- `select`
+- `poll`
+- `epoll`
 
+IO 多路复用模式下，阶段一是 Non-Blocked，而阶段二是 Blocked 的。
 
-IO多路复用模式下，阶段一是Non-Blocked，而阶段二是Blocked的。
-#### 1.4 信号驱动IO
+### 1.4 信号驱动 IO
+
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/sigio.png)
-#### 1.5 异步IO（Asynchronous I/O）
+
+### 1.5 异步IO（Asynchronous I/O）
+
 ![](https://github.com/tenji/ks/blob/master/wiki/network%20programming/io/aio.png)
 
 Linux 上没有，Windows 上对应的是 IOCP。
 
-异步IO模式下，阶段一和阶段二都是Non-Blocked的。
+异步 IO 模式下，阶段一和阶段二都是 Non-Blocked 的。
 
-按照上面的定义，之前所述的**Blocking IO，Non-Blocking IO，IO multiplexing都属于Synchronous IO**。
+按照上面的定义，之前所述的 **Blocking IO, Non-Blocking IO, IO multiplexing 都属于 Synchronous IO**。
 
-有人可能会说，Non-Blocking IO并没有被Blocked啊。这里有个非常“狡猾”的地方，定义中所指的”IO operation”是指真实的IO操作，就是例子中的`recvfrom`这个System Call。Non-Blocking IO在执行`recvfrom`这个System Call的时候，如果Kernel的数据没有准备好，这时候不会Block进程。但是，当kernel中数据准备好的时候，`recvfrom`会将数据从Kernel拷贝到用户内存中，这个时候进程是被Blocked了，在这段时间内，进程是被Block的。而Asynchronous IO则不一样，当进程发起IO 操作之后，就直接返回再也不理睬了，直到Kernel发送一个信号，告诉进程说IO完成。在这整个过程中，进程完全没有被Block。
+有人可能会说，Non-Blocking IO 并没有被 Blocked 啊。这里有个非常“狡猾”的地方，定义中所指的”IO operation”是指真实的IO操作，就是例子中的`recvfrom`这个System Call。Non-Blocking IO在执行`recvfrom`这个System Call的时候，如果Kernel的数据没有准备好，这时候不会Block进程。但是，当kernel中数据准备好的时候，`recvfrom`会将数据从 Kernel 拷贝到用户内存中，这个时候进程是被 Blocked 了，在这段时间内，进程是被 Block 的。而 Asynchronous IO 则不一样，当进程发起 IO 操作之后，就直接返回再也不理睬了，直到 Kernel 发送一个信号，告诉进程说 IO 完成。在这整个过程中，进程完全没有被 Block。
 
 ## 二、网络编程模型
-上文讲述了 UNIX 环境的五种 IO 模型。基于这五种模型，在 Java 中，随着 NIO 和 NIO2.0(AIO) 的引入，一般具有以下几种网络编程模型：
+
+上文讲述了 UNIX 环境的五种 IO 模型。基于这五种模型，在 Java 中，随着 NIO 和 NIO2.0 (AIO) 的引入，一般具有以下几种网络编程模型：
 
 #### 2.1 BIO
+
 BIO 是一个典型的网络编程模型，是通常我们实现一个服务端程序的过程，步骤如下：
 
-- 主线程accept请求阻塞；
+- 主线程 accept 请求阻塞；
 - 请求到达，创建新的线程来处理这个套接字，完成对客户端的响应；
-- 主线程继续accept下一个请求
+- 主线程继续 accept 下一个请求
 
 这种模型有一个很大的问题是：当客户端连接增多时，服务端创建的线程也会暴涨，系统性能会急剧下降。因此，在此模型的基础上，类似于 Tomcat 的`bio connector`，采用的是线程池来避免对于每一个客户端都创建一个线程。有些地方把这种方式叫做伪异步IO（把请求抛到线程池中异步等待处理）。
 
 #### 2.2 NIO
+
 JDK1.4 开始引入了 NIO 类库，这里的 NIO 指的是 Non-blcok IO，主要是使用`Selector`多路复用器来实现。`Selector`在 Linux 等主流操作系统上是通过`epoll`实现的。
 
 - 适用场景：NIO 方式适用于连接数目多且连接比较短（轻操作）的架构，比如聊天服务器，并发局限于应用中，编程比较复杂，JDK1.4 开始支持。
@@ -98,13 +95,19 @@ JDK1.4 开始引入了 NIO 类库，这里的 NIO 指的是 Non-blcok IO，主�
 
 #### 2.4 模型对比
 
-## 三、网络IO的设计模式
+更多关于 BIO vs NIO，[传送门](https://github.com/tenji/ks/wiki/Java-NIO#%E4%BA%8Cnio-vs-bio)
+
+## 三、网络 IO 的设计模式
 
 #### 3.1 Reactor 模式
-主动模式，所谓主动，是指应用程序不断去轮询，问操作系统，IO是否就绪。Linux 下的`select/poll/epoll`就属于主动模式，需要应用程序中有个循环，一直去 poll。在这种模式下，实际的IO操作还是应用程序做的。
+
+主动模式，所谓主动，是指应用程序不断去轮询，问操作系统，IO 是否就绪。Linux 下的 `select/poll/epoll` 就属于主动模式，需要应用程序中有个循环，一直去 poll。在这种模式下，实际的 IO 操作还是应用程序做的。
+
+更多关于 Reactor 模式，[Reactor Pattern](https://github.com/tenji/ks/wiki/Reactor-Pattern)
 
 #### 3.2 Preactor模式
-被动模式，你把`read/write`全部交给操作系统，实际的IO操作由操作系统完成，完成之后，再 Callback 你的应用程序。Windows 下的 IOCP 就属于这种模式，再比如 C++ Boost 中的 Asio 库，就是典型的 Proactor 模式。
+
+被动模式，你把 `read/write` 全部交给操作系统，实际的 IO 操作由操作系统完成，完成之后，再 Callback 你的应用程序。Windows 下的 IOCP 就属于这种模式，再比如 C++ Boost 中的 Asio 库，就是典型的 Proactor 模式。
 
 ## 四、epoll 编程模型 - 3个阶段
 在 Linux 平台上，Java NIO 就是基于`epoll`来实现的。所有基于`epoll`的框架，都有3个阶段：
@@ -113,6 +116,7 @@ JDK1.4 开始引入了 NIO 类库，这里的 NIO 指的是 Non-blcok IO，主�
 3. 执行实际IO操作。
 
 下面的代码展示了在 Linux 下，用 C语言`epoll`编程的基本框架：
+
 ```C
 // 阶段1： 调用epoll_ctl(xx) 注册事件
 
