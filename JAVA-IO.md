@@ -379,5 +379,4 @@ write 事件： 每调用一次 send，注册1次，send 成功，取消注册
 ## 参考链接
 - [JAVA 中BIO,NIO,AIO的理解](http://qindongliang.iteye.com/blog/2018539)
 - [IO - 同步，异步，阻塞，非阻塞 （亡羊补牢篇）](http://blog.csdn.net/historyasamirror/article/details/5778378)
-- [也谈IO模型](http://www.rowkey.me/blog/2016/01/18/io-model/#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99)
 - [Kafka源码深度解析－序列3 －Producer －Java NIO](https://blog.csdn.net/chunlongyu/article/details/52636762)
