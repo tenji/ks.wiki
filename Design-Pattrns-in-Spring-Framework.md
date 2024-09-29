@@ -18,13 +18,86 @@ Spring 框架中广泛应用了各种设计模式，比如：
 
 ## Singleton Pattern
 
+Spring Boot 广泛利用 Singleton 模式来管理和控制 Bean（由 Spring 容器管理的组件）的创建。默认情况下，除非另有规定，Spring 将对象作为容器内的单例进行管理。
+
+当你在 Spring 中定义一个 Bean（例如，使用 `@Component`、`@Service`、`@Repository` 或 `@Controller` 等注释）时，Spring IoC 容器会管理这些 Bean 的生命周期。默认情况下，Spring 在其容器中将这些 bean 作为单例进行管理，这意味着 Spring 只创建该 bean 的一个实例，并在注入或需要该 bean 的任何地方重用它。
+
+### 使用示例
+
+```Java
+@Service  
+public class DemoService {  
+    // Your service logic here  
+}
+```
+
+在此示例中，`@Service` 注释将 `DemoService` 标记为 Spring 管理的 bean。每当您从 Spring 应用程序上下文请求 `DemoService` 实例时，Spring 容器默认每次都会返回相同的实例，遵循单例模式。
+
+但需要注意的是，虽然 Spring 默认以单例方式管理 bean，但开发人员可以配置 bean 的作用域。他们可以根据具体需求使用其他作用域，如原型（prototype，为每个请求创建一个新实例）、会话作用域（session scope）、请求作用域（request scope）等。
+
+例如，使用 `@Scope` 注释允许开发人员指定不同的 bean 范围：
+
+```Java
+@Service
+@Scope("prototype")
+public class DemoPrototype {
+    // Your service logic here
+}
+```
+
+在这种情况下，每次从 Spring 应用程序上下文请求时，`DemoPrototype` bean 都会作为新实例创建，这与默认的 Singleton 行为不同。
+
+### 原理
+
+...
+
 更多关于单例模式，[Singleton Design Pattern](https://github.com/tenji/ks/wiki/Singleton-Design-Pattern)
 
 ## Factory Pattern
 
 ### 使用示例
 
+在 Spring Boot 中，工厂模式应用于各种场景，以创建对象并管理其实例化。以下是一个例子：
+
+FactoryBean 接口：Spring Boot 中的 FactoryBean 接口允许你定义用于创建 bean 的自定义工厂逻辑。此接口使您可以控制特定类型 bean 的创建过程。
+
+```Java
+import org.springframework.beans.factory.FactoryBean;  
+  
+public class MyFactoryBean implements FactoryBean<MyBean> {  
+    @Override  
+    public MyBean getObject() throws Exception {  
+        // Custom logic to create and return MyBean instance  
+        return new MyBean();  
+    }  
+  
+    @Override  
+    public Class<?> getObjectType() {  
+        return MyBean.class;  
+    }  
+  
+    @Override  
+    public boolean isSingleton() {  
+        return true; // Or false, depending on your bean's scope  
+    }  
+}
+```
+
+通过实现 `FactoryBean`，您可以在 `getObject()` 方法中定义创建 `MyBean` 实例的逻辑。这样，Spring Boot 就可以管理 `MyBean` 实例的创建和生命周期。
+
 ### 原理
+
+...
+
+> BeanFactory 和 FactoryBean 的区别？
+
+The root interface for accessing a Spring bean container.
+
+这句话指明了 `BeanFactory` 在 Spring 家族中的地位，**它是操作 Spring 容器、获取 Spring Bean 的根接口**。从字面意思可以看出它是一个 Bean 工厂，**其内部采用了工厂模式**，通过它们我们可进行创建 Bean、获取 Bean 等操作。
+
+`FactoryBean` 不是一个普通的 Bean，它实际上是一个用于创建特定 bean 的工厂，主要用于**构建一些实例化过程较为复杂或有配置依赖的对象（即非普通 POJO），并将其交给 Spring 容器管理**，这可以提高 Spring 框架扩展能力。FactoryBean 的示例可以查看：[SqlSessionFactoryBean](https://github.com/mybatis/spring/blob/master/src/main/java/org/mybatis/spring/SqlSessionFactoryBean.java)
+
+更多关于工厂模式，[Factory Design Pattern](https://github.com/tenji/ks/wiki/Factory-Design-Pattern)
 
 ## Builder Pattern
 
@@ -180,6 +253,8 @@ public class LoggingAspect {
     使用 `@Service`、`@Repository` 或 `@Controller` 等注释来注释目标组件或方法，以便让 Spring 知道该方面应该应用于哪些 bean。
 
 ### 原理
+
+...
 
 更多关于代理模式，[Proxy Design Pattern](https://github.com/tenji/ks/wiki/Proxy-Design-Pattern)
 
