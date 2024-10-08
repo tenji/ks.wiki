@@ -24,6 +24,7 @@
 1. [LogManager 的设计与实现](https://github.com/tenji/ks/wiki/Kafka-LogManager)
 
 ### 3.3. Controller
+
 1. Controller 选举及服务启动流程
 2. 副本状态机与分区状态机
 3. Partition 副本迁移实现
@@ -33,10 +34,14 @@
 7. LeaderAndIsr 请求的处理
 
 ## 四、其它
+
 ### 4.1. Exactly Once Delivery and Transactional Messaging
 
-### 4.2. Kafka 中的时间轮
+### 4.2. Kafka 中的时间轮（TimingWheel）
 
 ## 五、参考链接
-- [Kafka源码分析](https://www.jianshu.com/p/aa274f8fe00f)
+
+- [Kafka 源码分析](https://www.jianshu.com/p/aa274f8fe00f)
 - [Kafka 源码分析系列](https://github.com/wangzzu/awesome/issues/7)
+- [Kafka 解惑之时间轮（TimingWheel）](https://blog.csdn.net/u013256816/article/details/80697456)
+- [GroupCoordinator joingroup 源码解析](https://www.cnblogs.com/dongxiao-yang/p/7463693.html)
