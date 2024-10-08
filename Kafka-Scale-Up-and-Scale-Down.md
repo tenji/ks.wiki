@@ -1,6 +1,6 @@
 # Kafka 扩容和缩容
 
-## 扩容
+## 一、扩容
 
 ### 扩容后的数据均衡
 
@@ -22,8 +22,10 @@ Broker 扩容之后，会存在数据倾斜问题，需要通过执行 `kafka-re
     $ bin/kafka-reassign-partitions.sh --zookeeper myhost:2181--execute --reassignment-json-file bigger-cluster.json —throttle 50000000
     ```
 
-## 缩容
+## 二、缩容
 
 ## 参考链接
-- [Kafka的扩容和缩容](https://niyanchun.com/expand-or-decommissioning-kafka-cluster.html)
-- [kafka在数据迁移期间限制带宽的使用](https://www.orchome.com/510)
+
+- [Kafka 的扩容和缩容](https://niyanchun.com/expand-or-decommissioning-kafka-cluster.html)
+- [kafka 在数据迁移期间限制带宽的使用](https://www.orchome.com/510)
+- [Kafka 集群缩容实战](https://xie.infoq.cn/article/c0d28a5e6c9ccb18e72faca2e)
