@@ -35,7 +35,17 @@
 
 ### 2.4 移动一整行
 
-    CTRL + SHIFT + ↑, CTRL + SHIFT + ↓
+Win：
+
+```
+CTRL + SHIFT + ↑, CTRL + SHIFT + ↓
+```
+
+Mac：
+
+```
+CTRL + COMMAND + ↑, CTRL + COMMAND + ↓
+```
 
 ## 三、搜索类
 ### 3.1 输入当前项目中的文件名，快速搜索文件
